@@ -3,12 +3,16 @@
 	"type": "module",
 	"version": "0.0.1",
 	"private": true,
+	"engines": {
+		"node": ">=24"
+	},
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build && node scripts/add-csp.mjs",
 		"check": "npm run lint && npm run check:tokens && npm run check:contrast && npm run format:check && npm run build",
 		"check:contrast": "node scripts/check-contrast.mjs",
 		"check:tokens": "node scripts/check-tokens.mjs",
+		"test": "playwright test",
 		"lint": "eslint .",
 		"format": "prettier --write .",
 		"format:check": "prettier --check ."
@@ -20,6 +24,8 @@
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
+		"@playwright/test": "^1.66.0",
 		"@tailwindcss/turbopack": "^4.3.5",
 		"@types/node": "^24.19.5",
 		"@types/react": "^19.3.3",
@@ -30,6 +36,7 @@
 		"prettier": "^3.10.2",
 		"prettier-plugin-tailwindcss": "^0.8.1",
 		"tailwindcss": "^4.3.5",
-		"typescript": "^6.0.3"
+		"typescript": "^6.0.3",
+		"wrangler": "^4.173.1"
 	}
 }

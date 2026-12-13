@@ -32,8 +32,11 @@ npm run check:tokens    # no raw colors or sizes outside the token file
 npm run check:contrast  # WCAG AA contrast for every color pair, both themes
 npm run format:check    # Prettier, check only (npm run format writes changes)
 npm run build           # static export to dist/, then the script hashes
+npm test                # browser tests against the last build
 npx serve dist          # check the exported build locally
 ```
+
+GitHub Actions runs `npm run check` and `npm test` on every push. The first time, run `npx playwright install` to download the test browsers.
 
 `npm run dev` also writes to `dist/`, so run a fresh `npm run build` before checking the export.
 

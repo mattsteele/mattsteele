@@ -34,3 +34,7 @@ pnpm-debug.log*
 
 # private notes for Claude
 CLAUDE.local.md
+
+# test output
+test-results/
+playwright-report/

@@ -13,6 +13,7 @@ Run from the root of the project:
 | `npm run build`        | Build the static site to `./dist/`       |
 | `npx serve dist`       | Preview the build locally                |
 | `npm run check`        | Run every check and the build            |
+| `npm test`             | Run the browser tests on the last build  |
 | `npm run lint`         | Check the code with ESLint               |
 | `npm run format`       | Format files with Prettier               |
 | `npm run format:check` | Check formatting without changing files  |
