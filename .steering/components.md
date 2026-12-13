@@ -38,8 +38,10 @@
 ## Page sections
 
 - `SectionHeading` is the small mono label, the `h2` and an optional intro. `TextLink` is for links in or near text; pass `arrow` for "All notes →".
-- Home's sections are in `src/components/home/`, in page order in `src/app/page.tsx`.
-- The system stack is one image to screen readers (`role="img"` with a label). If its steps change, change the label too.
+- Each page's sections are in `src/components/<page>/`, and its `page.tsx` lists them in order.
+- `LinkCard` is a card that is one large link. Only its title is the link's name. Cards that aren't links get no hover effect.
+- Note titles and links are in `src/lib/notes.ts`, shared by Home and Work.
+- The system stack and the review loop are each one image to screen readers (`role="img"` with a label). If the steps change, change the label too.
 
 ## Footer ladder
 

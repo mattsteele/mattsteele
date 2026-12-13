@@ -91,7 +91,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - Home: hero (system stack as an outlined, stepped diagram) · what I work on · the short version (timeline) · notes (2 launch posts) · contact.
 - Phones show the same copy as desktop (decided 2026-12-13). The phone boards have shorter text in places; the desktop boards win.
 - Section labels are bare mono words (no numbers). AI is named in the Home headline, the case study and /system/agents; not in the contact band.
-- Work: featured case study (steering AI), Notes on how I work (cards that link into /notes; one content type, no /work/[slug]), Built in public (2×2, incl. GitHub source), Earlier work (Clover Partners 2016–2017; old URLs 301 here).
+- Work: featured case study (steering AI, at `/work/steering-ai/`), Notes on how I work (cards that link into /notes; one content type, no /work/[slug]), Built in public (2×2, incl. GitHub source), Earlier work (Clover Partners 2016–2017; old URLs 301 here).
 - About: intro, sketchbook (Design, by hand), career chapters, How I work with people, What I bring (9 items).
 - /system: the site's own design system, versioned (v10.0.0: the tenth version of the site; changelog starts at 10.0.0; Earlier versions strip shows v5–v9, v1–v4 on matt-steele.com 2012–2013), with Quality, measured + accessibility statement, /system/icons (24 icons, 24 px grid, 1.5 px stroke) and /system/agents (AGENTS.md + .steering/, North Star).
 - Every page mockup exists in both light and dark; Home, Work, About and System also have phone layouts.

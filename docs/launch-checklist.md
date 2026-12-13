@@ -37,9 +37,12 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Neutrals switched from gray to slate; rose is the only accent
 - [x] Motion: hover states and tokens (250 / 400 / 750 ms), off under reduced motion
 - [ ] Design-background chapter: one or two sentences (About card 01). Possible material: the move from TV/video to the web ("A note to those making a career change", spring 2013; the 2012 site said "I work in video and Web")
+- [x] Work page built (2026-12-13), except the items below
+- [ ] Work: the case study's outcome line (`src/components/work/featured-case-study.tsx`)
+- [ ] Work: remove the developer-experience note card if its post isn't written by launch
 - [ ] Steering-AI case study written: problem, approach, a verifiable outcome; Method diagram labels matched to your real setup
 - [x] Home page built (2026-12-13), except the notes below
-- [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat". Then, in `src/components/home/notes-list.tsx`, link each to its post and add the dates
+- [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat". Then, in `src/lib/notes.ts`, link each to its post and add the dates
 - [ ] Designs still to mock up (both themes): case study page, Notes index + post template, /resume/, 404, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
 - [ ] Update the /system/agents board to match the real files: North Star (now seven rules, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
@@ -49,13 +52,13 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
 - [ ] Replace v9's `public/robots.txt`, which hides /work/ and /resume/, with `app/robots.ts` and the new sitemap
 - [ ] Social sharing tags (Open Graph) on every page
-- [ ] Site repo public on GitHub; point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
+- [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
 - [ ] Every bare page replaced with the real one (case study, About, Notes, System, Icons, Steering files, Résumé), then delete `src/components/bare-page.tsx`
 - [ ] Icon set finalized (redraw or approve the 24), SVG zip built
 - [ ] Self-portrait drawn by you (About), plus 2–4 sketches or process images for the About sketchbook
 - [ ] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release
 - [ ] Résumé: keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
-- [ ] 301 redirects from `/work/<old-project>/` to `/work#earlier-work`
+- [x] 301 redirects from `/work/<old-project>/` to `/work#earlier-work`
 - [ ] v9 card on /system links to `archive/v9` (branch pushed before the build)
 - [ ] Employer's social media / outside-publication policy checked for the case study, posts and About copy
 - [ ] North Star pass: tokens only, both themes, WCAG 2.2 AA, latest stable deps, docs + changelog updated
