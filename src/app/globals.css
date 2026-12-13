@@ -223,6 +223,26 @@
 	word-spacing: var(--word-spacing-display);
 }
 
+/*
+ * A color that wipes in from the left on hover, such as wipe-hover-on-bg.
+ * It slides the element's own background. Scaling a layer behind the label
+ * gives the label its own layer too, and the text jumps in Chromium.
+ */
+@utility wipe-* {
+	--wipe: --value(--color-*);
+	background-image: linear-gradient(to right, var(--wipe) 50%, transparent 50%);
+	/* Over 200%, so the hidden half never shows at the edge. */
+	background-size: 205% 100%;
+	background-position: 100% 0;
+	transition-property: background-position;
+	transition-duration: var(--default-transition-duration);
+	transition-timing-function: var(--default-transition-timing-function);
+
+	@variant hover {
+		background-position: 0 0;
+	}
+}
+
 /* For the footer ladder and inverse areas, where the rose ring can't be seen. */
 @utility focus-ring-inverse {
 	--focus-ring: var(--color-focus-ring-inverse);
