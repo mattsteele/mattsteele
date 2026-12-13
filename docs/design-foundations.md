@@ -28,7 +28,7 @@ Next.js 16 (App Router) + React + Tailwind CSS v4, TypeScript, hosted on Cloudfl
 | focus-ring | rose-400 #fb7185 | rose-700 #be123c |
 | focus-ring-inverse | white | white |
 | on-inverse | slate-200 #e2e8f0 | slate-200 #e2e8f0 |
-| hover-on-accent | white at 18% | white at 18% |
+| hover-on-accent | white at 18% | black at 18% |
 | hover-on-bg | slate-400 at 20% | slate-400 at 20% |
 
 Added 2026-12-13 from the boards: border-medium, text-secondary, accent-text-hover, the two hover fills. on-inverse is for text on surface-inverse, where the light theme's text color can't be seen. focus-ring-inverse replaces the rose ring on the footer ladder and inverse areas: rose against the ladder steps drops to 1.0:1, white is at least 4.7:1. border and border-medium are decorative only (under 3:1); anything that marks a control uses border-strong.
@@ -55,7 +55,7 @@ The stepped footer and its growing hover bar date back to v7 (2015, WordPress): 
 - Tokens: duration-sm 250ms · duration-md 400ms · duration-lg 750ms · easing cubic-bezier(0.2, 0.7, 0.2, 1).
 - Footer steps: a 4px bar (white at 55%) grows left to right along the bottom of the step, 400ms. Also on keyboard focus.
 - Header nav: a 2px accent bar grows left to right under the link, 400ms. The current page keeps its static underline.
-- Buttons: the fill wipes in from the left, 250ms (primary: white at 18% over rose; secondary: slate tint).
+- Buttons: the fill wipes in from the left, 250ms (primary: white at 18% over rose in light, black at 18% in dark; secondary: slate tint). The boards use white in both, but in dark that drops the label to 3.9:1 (changed 2026-12-13).
 - Text links: thin underline at rest; a 2px underline grows in on hover, 250ms.
 - Cards: the border turns to the accent, 250ms.
 - Page load: the first section fades up 20px, 750ms.

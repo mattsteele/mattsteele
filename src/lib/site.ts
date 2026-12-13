@@ -1,3 +1,6 @@
+export const EMAIL = "mattsteele@outlook.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/mattwsteele";
+
 /** The pages in the footer ladder. The header adds the résumé. */
 export const PAGES = [
 	{ href: "/work/", label: "Work" },

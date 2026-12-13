@@ -8,6 +8,7 @@ const GROUNDS = ["bg", "surface"];
 const LADDER = [1, 2, 3, 4, 5, 6].map((step) => `ladder-${step}`);
 
 // [foreground tokens, background tokens, minimum ratio]
+// "a + b" is the see-through color b on top of a.
 const PAIRS = [
 	[
 		[
@@ -22,7 +23,8 @@ const PAIRS = [
 		TEXT,
 	],
 	[["on-inverse"], ["surface-inverse"], TEXT],
-	[["on-accent"], ["accent-fill"], TEXT],
+	[["on-accent"], ["accent-fill", "accent-fill + hover-on-accent"], TEXT],
+	[["text"], GROUNDS.map((ground) => `${ground} + hover-on-bg`), TEXT],
 	[["on-ladder"], LADDER, TEXT],
 	[["border-strong", "focus-ring"], GROUNDS, NON_TEXT],
 	[["focus-ring-inverse"], ["surface-inverse", ...LADDER], NON_TEXT],
@@ -37,19 +39,45 @@ const variables = new Map(
 );
 
 function resolve(value, theme) {
-	const pair = value.match(/^light-dark\((var\([^)]+\)),\s*(var\([^)]+\))\)$/);
+	const pair = value.match(/^light-dark\(\s*(.+\)),\s*(.+\))\s*\)$/);
 	if (pair) return resolve(pair[theme === "light" ? 1 : 2], theme);
 
 	const name = value.match(/^var\((--[\w-]+)\)$/)?.[1];
 	if (name && variables.has(name)) return resolve(variables.get(name), theme);
 
-	if (/^#[\da-f]{6}$/i.test(value)) return value;
+	if (/^#[\da-f]{6}$/i.test(value)) {
+		const channels = [1, 3, 5].map((start) =>
+			parseInt(value.slice(start, start + 2), 16),
+		);
+		return { channels, alpha: 1 };
+	}
+
+	const rgb = value.match(/^rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)$/);
+	if (rgb) {
+		const [red, green, blue, alpha] = rgb.slice(1).map(Number);
+		return { channels: [red, green, blue], alpha };
+	}
+
 	throw new Error(`Can't read the color "${value}"`);
 }
 
-function luminance(hex) {
-	const [red, green, blue] = [1, 3, 5].map((start) => {
-		const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+/** The color you see when every layer is painted, bottom one first. */
+function flatten(tokens, theme) {
+	return tokens
+		.split(" + ")
+		.map((token) => resolve(`var(--color-${token})`, theme))
+		.reduce(
+			(below, { channels, alpha }) =>
+				channels.map(
+					(channel, index) => channel * alpha + below[index] * (1 - alpha),
+				),
+			[0, 0, 0],
+		);
+}
+
+function luminance(channels) {
+	const [red, green, blue] = channels.map((value) => {
+		const channel = value / 255;
 		return channel <= 0.04045
 			? channel / 12.92
 			: ((channel + 0.055) / 1.055) ** 2.4;
@@ -70,10 +98,7 @@ const results = ["light", "dark"].flatMap((theme) =>
 			backgrounds.map((background) => ({
 				label: `${theme}: ${foreground} on ${background}`,
 				minimum,
-				ratio: contrast(
-					resolve(`var(--color-${foreground})`, theme),
-					resolve(`var(--color-${background})`, theme),
-				),
+				ratio: contrast(flatten(foreground, theme), flatten(background, theme)),
 			})),
 		),
 	),

@@ -1,0 +1,28 @@
+import { ButtonLink } from "@/components/button-link";
+import { Container } from "@/components/container";
+import { ExternalArrow } from "@/components/external-arrow";
+import { EMAIL, LINKEDIN_URL } from "@/lib/site";
+
+export function ContactBand() {
+	return (
+		<section aria-label="Contact" className="border-t border-border bg-surface">
+			<Container className="flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-20">
+				<div className="flex flex-col gap-3">
+					<h2 className="text-h2-compact text-text-strong">Let&apos;s talk</h2>
+					<p className="text-text-secondary">
+						Working on a design system? I&apos;m glad to hear from you.
+					</p>
+				</div>
+				<div className="flex flex-wrap gap-3">
+					<ButtonLink variant="primary" href={`mailto:${EMAIL}`}>
+						Email me
+					</ButtonLink>
+					<ButtonLink variant="secondary" href={LINKEDIN_URL}>
+						LinkedIn
+						<ExternalArrow />
+					</ButtonLink>
+				</div>
+			</Container>
+		</section>
+	);
+}

@@ -29,6 +29,12 @@
 - The menu is a native popover. The browser handles Escape, taps outside, focus and the open or closed state, so it works without JavaScript. The button is always named "Menu".
 - `Container` sets the page width and side padding. Use it for every full-width section.
 
+## Contact band and buttons
+
+- The root layout adds the contact band (`src/components/contact-band.tsx`) after `<main>`.
+- `ButtonLink` is a link that looks like a button: `primary` (one per group) or `secondary`, 48 px tall.
+- Links to another site end with `ExternalArrow`, which screen readers skip. They open in the same tab.
+
 ## Footer ladder
 
 - The ladder is the footer only. One per page.

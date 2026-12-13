@@ -64,7 +64,11 @@
 	--color-accent-fill: light-dark(var(--rose-700), var(--rose-600));
 	--color-on-accent: var(--white);
 
-	--color-hover-on-accent: rgb(255 255 255 / 0.18);
+	/* Darker in dark: a lighter fill drops the label below 4.5:1. */
+	--color-hover-on-accent: light-dark(
+		rgb(255 255 255 / 0.18),
+		rgb(0 0 0 / 0.18)
+	);
 	--color-hover-on-bg: rgb(148 163 184 / 0.2);
 
 	--color-focus-ring: light-dark(var(--rose-700), var(--rose-400));
