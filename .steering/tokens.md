@@ -17,6 +17,8 @@ Values live in `docs/design-foundations.md`. The code source is `src/app/globals
 - Two ramps: slate for grounds, text and borders, rose as the only accent.
 - Text contrast is at least 4.5:1, and meaningful borders and icons at least 3:1, in both themes. `npm run check:contrast` tests every pair listed in `scripts/check-contrast.mjs`. Using a new pair? Add it there.
 
+- One exception: the swatches on /system use the palette (`--slate-100`) directly, because they show it.
+
 ## Type and space
 
 - Geist for reading. Geist Mono for the name, labels, dates and the ladder. Weights 400 and 600 only.

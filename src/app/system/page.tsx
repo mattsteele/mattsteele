@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
-import { BarePage } from "@/components/bare-page";
+import { Color } from "@/components/system/color";
+import { SystemIntro } from "@/components/system/system-intro";
+import { TypeAndSpacing } from "@/components/system/type-and-spacing";
 
 export const metadata: Metadata = { title: "System" };
 
 export default function SystemPage() {
-	return <BarePage title="System" />;
+	return (
+		<>
+			<SystemIntro />
+			<Color />
+			<TypeAndSpacing />
+		</>
+	);
 }
