@@ -43,6 +43,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
 - [ ] Update the /system/agents board to match the real files: North Star (now seven rules, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
+- [ ] Update the boards with the tokens added in the build: white focus ring on the footer ladder and the new color names (see `docs/design-foundations.md`)
 - [ ] Accessibility check script (`check:a11y`), once there are real pages to test
 - [ ] Site repo public on GitHub; point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
 - [ ] Icon set finalized (redraw or approve the 24), SVG zip built
@@ -112,7 +113,7 @@ Old versions live in git history only. No archive subdomain: the old site is not
 - Tags during the build: pre-releases on `v10` as milestones land, e.g. `v10.0.0-alpha.1` (scaffold + tokens), `v10.0.0-beta.1` (every page built), `v10.0.0-rc.1` (content final, quality numbers in).
 - Launch: merge `v10` into `main`, tag `v10.0.0`, delete `v10`.
 - After launch: trunk-based on `main`. Tag each release `v10.x.y` with a changelog entry.
-- First steps on `v10` (scaffold done 2026-12-13; tokens and the shell are next): remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'`, `distDir: 'dist'` and `trailingSlash: true`, add `.next/` to `.gitignore`, confirm the build writes `dist/`, then tokens and the shell.
+- First steps on `v10` (scaffold, tokens and theme toggle done 2026-12-13; the header, footer and skip link are next): remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'`, `distDir: 'dist'` and `trailingSlash: true`, add `.next/` to `.gitignore`, confirm the build writes `dist/`, then tokens and the shell.
 - Cloudflare during the build (decided 2026-12-13): one Pages project. Build `npm run build`, output `dist` for every branch, so `main` keeps deploying v9 and `v10` gets a preview at `<branch>.mattsteele.pages.dev`. Preview branches: custom, include `*`, exclude `archive/*`. Variables: `PUBLIC_GA_ID` (v9) and `NEXT_PUBLIC_GA_ID` (v10), same value. At launch: merge `v10` into `main`; no settings change. (A second Pages project was planned first but dropped: the dashboard's Create menu no longer offers Pages directly, and `distDir` makes it unnecessary.)
 - Content Security Policy (decided 2026-12-13): hashes per page, added after each build by `scripts/add-csp.mjs`. Details in `.steering/release.md`.
 - Handoff package built 2026-12-13: `CLAUDE.md`, `docs/`, `design/` (unzip at the repo root on the `v10` branch).

@@ -25,13 +25,14 @@ Personal site of Matt Steele, Senior Software Engineer. Version 10 is a full red
 ## Commands
 
 ```sh
-npm run dev           # local dev server (localhost:3000)
-npm run check         # everything below, in order; must pass before a commit
-npm run lint          # ESLint
-npm run check:tokens  # no raw colors or sizes outside the token file
-npm run format:check  # Prettier, check only (npm run format writes changes)
-npm run build         # static export to dist/
-npx serve dist        # check the exported build locally
+npm run dev             # local dev server (localhost:3000)
+npm run check           # everything below, in order; must pass before a commit
+npm run lint            # ESLint
+npm run check:tokens    # no raw colors or sizes outside the token file
+npm run check:contrast  # WCAG AA contrast for every color pair, both themes
+npm run format:check    # Prettier, check only (npm run format writes changes)
+npm run build           # static export to dist/, then the script hashes
+npx serve dist          # check the exported build locally
 ```
 
 `npm run dev` also writes to `dist/`, so run a fresh `npm run build` before checking the export.

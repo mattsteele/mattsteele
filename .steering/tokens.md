@@ -15,7 +15,7 @@ Values live in `docs/design-foundations.md`. The code source is `src/app/globals
 - On the footer ladder and inverse areas, add `focus-ring-inverse`. The rose ring can't be seen there.
 - `border` and `border-medium` are decorative. Controls use `border-strong`.
 - Two ramps: slate for grounds, text and borders, rose as the only accent.
-- Text contrast is at least 4.5:1, and meaningful borders and icons at least 3:1, in both themes.
+- Text contrast is at least 4.5:1, and meaningful borders and icons at least 3:1, in both themes. `npm run check:contrast` tests every pair listed in `scripts/check-contrast.mjs`. Using a new pair? Add it there.
 
 ## Type and space
 
