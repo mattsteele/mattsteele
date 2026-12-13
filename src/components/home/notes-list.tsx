@@ -2,20 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
 import { TextLink } from "@/components/text-link";
-
-// Placeholders: the posts aren't written, so both lead to the Notes page.
-const NOTES = [
-	{
-		href: "/notes/",
-		title: "Documentation is part of the product",
-		topic: "docs",
-	},
-	{
-		href: "/notes/",
-		title: "Design, prototype, test, repeat",
-		topic: "prototyping",
-	},
-];
+import { NOTES } from "@/lib/notes";
 
 export function NotesList() {
 	return (
@@ -28,8 +15,8 @@ export function NotesList() {
 					</TextLink>
 				</div>
 				<ul className="border-t border-border">
-					{NOTES.map(({ href, title, topic }) => (
-						<li key={title}>
+					{[NOTES.docs, NOTES.prototyping].map(({ href, title, topic }) => (
+						<li key={topic}>
 							<Link
 								href={href}
 								className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border py-4 text-body text-text-strong transition-colors hover:border-accent-text md:py-6 md:text-lead"
