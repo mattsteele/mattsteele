@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Container } from "@/components/container";
 
 export const metadata: Metadata = {
 	title: "Page not found",
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
 	return (
-		<div className="mx-auto flex max-w-page flex-col gap-3 px-gutter py-section">
+		<Container className="flex flex-col gap-3 py-section">
 			<h1 className="text-h1 text-text-strong">Page not found</h1>
 			<p>
 				<Link
@@ -17,6 +18,6 @@ export default function NotFound() {
 					Home
 				</Link>
 			</p>
-		</div>
+		</Container>
 	);
 }

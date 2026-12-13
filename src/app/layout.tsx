@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import { SiteHeader } from "@/components/site-header";
+import { SkipLink } from "@/components/skip-link";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -35,6 +37,8 @@ export default function RootLayout({
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
 			<body>
+				<SkipLink />
+				<SiteHeader />
 				<main id="main">{children}</main>
 			</body>
 		</html>

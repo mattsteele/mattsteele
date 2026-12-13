@@ -21,6 +21,14 @@
 - An inline script in the root layout sets the class before first paint, so the wrong theme never flashes.
 - The toggle (`src/components/theme-toggle.tsx`) is 44 px, and its name says what it will do: "Switch to dark theme".
 
+## Header and phone menu
+
+- The root layout adds the skip link and the header (`src/components/site-header.tsx`). The page list is in `src/lib/site.ts`.
+- `NavLink` marks the current page with `aria-current="page"`, and the parent section of a deeper page with `aria-current="true"`.
+- Below 768 px the links move into the phone menu: a full-width `surface` panel under the header, with 48 px rows and dividers. The page stays visible below it.
+- The menu is a native popover. The browser handles Escape, taps outside, focus and the open or closed state, so it works without JavaScript. The button is always named "Menu".
+- `Container` sets the page width and side padding. Use it for every full-width section.
+
 ## Footer ladder
 
 - The ladder is the footer only. One per page.

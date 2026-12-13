@@ -16,7 +16,7 @@ const RULES = [
 	["hex color", /(?<![\w&])#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])/gi],
 	["color function", /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/gi],
 	["raw size", /(?<![\w.-])-?\d*\.?\d+(?:px|rem)\b/gi],
-	["arbitrary value", /(?<=[a-z])-\[[^\]\s]+\](?!:)/gi],
+	["arbitrary value", /(?<=[a-z])-\[[^\]\s]+\](?!(?:\/[\w-]+)?:)/gi],
 	[
 		"Tailwind palette class",
 		new RegExp(

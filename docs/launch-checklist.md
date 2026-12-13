@@ -39,7 +39,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Design-background chapter: one or two sentences (About card 01). Possible material: the move from TV/video to the web ("A note to those making a career change", spring 2013; the 2012 site said "I work in video and Web")
 - [ ] Steering-AI case study written: problem, approach, a verifiable outcome; Method diagram labels matched to your real setup
 - [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat"
-- [ ] Designs still to mock up (both themes): case study page, Notes index + post template, /resume/, phone menu open, 404, one component page
+- [ ] Designs still to mock up (both themes): case study page, Notes index + post template, /resume/, 404, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
 - [ ] Update the /system/agents board to match the real files: North Star (now seven rules, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
