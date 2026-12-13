@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { BarePage } from "@/components/bare-page";
+import { FeaturedCaseStudy } from "@/components/work/featured-case-study";
+import { WorkIntro } from "@/components/work/work-intro";
 
 export const metadata: Metadata = { title: "Work" };
 
 export default function WorkPage() {
-	return <BarePage title="Work" />;
+	return (
+		<>
+			<WorkIntro />
+			<FeaturedCaseStudy />
+		</>
+	);
 }
