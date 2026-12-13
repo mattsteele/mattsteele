@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps } from "react";
 
 const VARIANTS = {
@@ -5,14 +6,14 @@ const VARIANTS = {
 	secondary: "border border-border-strong text-text wipe-hover-on-bg",
 };
 
-type ButtonLinkProps = Omit<ComponentProps<"a">, "className"> & {
+type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "className"> & {
 	variant: keyof typeof VARIANTS;
 };
 
 /** A link that looks like a button. On hover a fill wipes in from the left. */
 export function ButtonLink({ variant, ...props }: ButtonLinkProps) {
 	return (
-		<a
+		<Link
 			className={`inline-flex min-h-12 items-center justify-center rounded-md px-6 text-ui ${VARIANTS[variant]}`}
 			{...props}
 		/>

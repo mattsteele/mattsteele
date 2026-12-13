@@ -42,7 +42,7 @@ for (const { name, path, status } of PAGES) {
 
 	for (const colorScheme of THEMES) {
 		test(`${name}: has no axe issues in ${colorScheme}`, async ({ page }) => {
-			await page.emulateMedia({ colorScheme });
+			await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
 			await page.goto(path);
 
 			const { violations } = await new AxeBuilder({ page }).analyze();

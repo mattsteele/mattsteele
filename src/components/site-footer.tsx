@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ExternalArrow } from "@/components/external-arrow";
 import { GITHUB_URL, LINKEDIN_URL, PAGES } from "@/lib/site";
-import packageJson from "../../package.json";
+import { VERSION } from "@/lib/version";
 
 const STEPS = [
 	...PAGES,
@@ -43,13 +43,9 @@ export function SiteFooter() {
 					href="/system/"
 					className="text-accent-text underline transition-colors hover:text-accent-text-hover"
 				>
-					v{packageJson.version}
+					{VERSION}
 				</Link>
-				{" · "}
-				<span className="max-md:hidden">Built with </span>Next.js + Tailwind
-				{" · "}
-				<span className="max-md:hidden">hosted on </span>Cloudflare
-				{" · "}
+				{" · Built with Next.js + Tailwind · hosted on Cloudflare · "}
 				<a href="https://westerncode.com/" className="underline">
 					Western Code
 					<ExternalArrow />
