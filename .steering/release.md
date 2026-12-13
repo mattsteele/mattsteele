@@ -3,7 +3,7 @@
 ## A change is done when
 
 - It matches its board in `design/`, in both themes and at 390 px.
-- `npm run check` passes and the exported page works from `dist/`.
+- `npm run check` passes, then `npm test` passes in Chromium, Firefox and WebKit. New pages are listed in `tests/pages.spec.ts`, and new behavior has its own test.
 - Anything interactive has been tested by keyboard and for its screen reader name and role, with reduced motion on and off.
 - Its docs are updated: /system, `docs/` or `.steering/`.
 - The commit message follows the format in `AGENTS.md`. The changelog on /system is written from these messages at release.
@@ -18,9 +18,10 @@ Report what was checked and what wasn't. Never call something done that wasn't t
 
 ## Hosting
 
+- `.nvmrc` pins the Node version for local work, GitHub Actions and Cloudflare.
 - Cloudflare Pages runs `npm run build` and serves `dist/`. Each pushed branch gets a preview at `<branch>.mattsteele.pages.dev`, except `archive/*`. Agents never change Cloudflare settings.
 - No vinext (beta) and no OpenNext adapter (only for server features).
-- `public/_redirects`: www to the apex, and the old `/work/<slug>/` pages to `/work/#earlier-work` (aces-editors, fly-brothers, orea, united-slings, white-weddle), all 301.
+- `public/_redirects`: paths on this site only. The old `/work/<slug>/` pages to `/work/#earlier-work` (aces-editors, fly-brothers, orea, united-slings, white-weddle) with a 301. Redirecting www to the apex needs a redirect rule in the Cloudflare dashboard, which Matt sets.
 - `public/_headers`: keep X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS with preload and `frame-ancestors 'none'`. HTML is `max-age=0, must-revalidate`; hashed assets (`/_next/static/*`, fonts, images) are `max-age=31536000, immutable`.
 - Sitemap: `app/sitemap.ts` with `dynamic = 'force-static'`, listing every public page, /work/ and /resume/ included. Leave out anything under "Hide until ready" in the checklist. `app/robots.ts` points to it.
 
