@@ -34,7 +34,9 @@ export default function RootLayout({
 			<head>
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
-			<body>{children}</body>
+			<body>
+				<main id="main">{children}</main>
+			</body>
 		</html>
 	);
 }

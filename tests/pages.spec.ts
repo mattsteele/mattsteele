@@ -4,6 +4,11 @@ import { expect, test } from "@playwright/test";
 // Add every new page here.
 const PAGES = [
 	{ name: "home", path: "/", status: 200 },
+	{ name: "work", path: "/work/", status: 200 },
+	{ name: "about", path: "/about/", status: 200 },
+	{ name: "notes", path: "/notes/", status: 200 },
+	{ name: "system", path: "/system/", status: 200 },
+	{ name: "resume", path: "/resume/", status: 200 },
 	{ name: "404", path: "/no-such-page/", status: 404 },
 ];
 const THEMES = ["light", "dark"] as const;

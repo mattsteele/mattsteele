@@ -2,7 +2,7 @@
 
 ## Every page has
 
-- A skip link to `#main`, and one `<main id="main">`.
+- A skip link to `#main`, and one `<main id="main">`. The root layout adds `<main>`, so pages never do.
 - One `h1`, with headings in order.
 - The header with navigation and the theme toggle, the contact band and the footer ladder.
 
