@@ -36,6 +36,8 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Practice notes merged into Notes (one content type); Notes in the header nav
 - [x] Neutrals switched from gray to slate; rose is the only accent
 - [x] Motion: hover states and tokens (250 / 400 / 750 ms), off under reduced motion
+- [x] About page built (2026-12-13), except the images and copy below
+- [ ] Fresh pass at all copy, on every page (decided 2026-12-13)
 - [ ] Design-background chapter: one or two sentences (About card 01). Possible material: the move from TV/video to the web ("A note to those making a career change", spring 2013; the 2012 site said "I work in video and Web")
 - [x] Work page built (2026-12-13), except the items below
 - [ ] Work: the case study's outcome line (`src/components/work/featured-case-study.tsx`)
@@ -53,9 +55,9 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Replace v9's `public/robots.txt`, which hides /work/ and /resume/, with `app/robots.ts` and the new sitemap
 - [ ] Social sharing tags (Open Graph) on every page
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
-- [ ] Every bare page replaced with the real one (case study, About, Notes, System, Icons, Steering files, Résumé), then delete `src/components/bare-page.tsx`
+- [ ] Every bare page replaced with the real one (case study, Notes, System, Icons, Steering files, Résumé), then delete `src/components/bare-page.tsx`
 - [ ] Icon set finalized (redraw or approve the 24), SVG zip built
-- [ ] Self-portrait drawn by you (About), plus 2–4 sketches or process images for the About sketchbook
+- [ ] Self-portrait drawn by you (About), plus 2–4 sketches or process images for the About sketchbook. Then delete `src/components/image-placeholder.tsx`
 - [ ] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release
 - [ ] Résumé: keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
 - [x] 301 redirects from `/work/<old-project>/` to `/work#earlier-work`
