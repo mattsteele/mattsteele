@@ -47,7 +47,7 @@ Geist for reading; Geist Mono for the name, labels, dates and the ladder. Weight
 display mono 96/1.0 caps, weight 400 (phone 48), tracking −0.04em, word-spacing −0.3em (chosen 2026-12-12 so the name doesn't look loose; see the Name lockup board) · h1 56/1.1 (phone 40) · h2 40/1.15 (phone 28) · h2-compact 28/1.2 · h3 22/1.3 (phone 20) · lead 20/1.6 · body 17/1.65 · ui 16/1.5 · small 15/1.6 · label mono 14 · caption mono 13
 
 ## Spacing and rhythm
-4 px scale (Tailwind steps): 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 112. Radius 8 / 12 / pill. No shadows; 1 px borders.
+4 px scale (Tailwind steps): 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 112. Radius 8 / 12 / pill. No shadows; 1 px borders.
 Section padding 112 (phone 56) · label→heading 12 · header→content 40 (32) · grid gap 24 (16) · card padding 32 (24) · gaps in a card 16 (12) · page side padding 32 (20)
 
 ## Motion (2026-12-12)
@@ -68,7 +68,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 ## Navigation and shared parts (v0.4.0)
 - Header on every page: Work · About · Notes · System · Résumé · theme toggle.
 - Phone menu, open (designed in code 2026-12-13, no board yet): a full-width `surface` panel under the header, 48 px rows with dividers, current page underlined, ✕ in place of ☰. Fades in over 250ms. Details in `.steering/components.md`.
-- Differs from the boards: the home link is named "mattsteele.dev home" so it matches its visible text (WCAG 2.5.3), the current page's underline uses `accent-text`, and the header icon is 24 px at every width (28 isn't on the spacing scale).
+- Differs from the boards: the home link is named "mattsteele.dev home" so it matches its visible text (WCAG 2.5.3), and the current page's underline uses `accent-text`.
 - Contact band above the footer on every page: "Let's talk", Email me (mattsteele@outlook.com) + LinkedIn. No availability signal.
 - Ladder text is 14 px, and 13 px on phones (the boards mix the two).
 - Footer ladder links: GitHub github.com/mattsteele, LinkedIn linkedin.com/in/mattwsteele.
