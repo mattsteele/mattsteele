@@ -1,0 +1,138 @@
+# mattsteele.dev — launch checklist (v10.0.0, early 2027)
+
+Ship v10.0.0 when everything under **Must have** is real. Anything under **Hide until ready** stays out of the build (not shown as a placeholder).
+
+Order of work: **Before the build** (asset cleanup ✓, git archive) → design handoff to VS Code → build v10 → launch → **After launch**.
+
+## Stack (decided 2026-12-13)
+- Next.js 16 (App Router) + React + Tailwind CSS v4, TypeScript. The same stack Matt uses at work; replaces Astro (v9).
+- Hosted on Cloudflare. The site needs no server, so use static export (`output: 'export'`, output in `out/`) on the existing Cloudflare Pages project (git-connected, a preview per branch, domain already attached). Moving to Workers static assets is optional later.
+- Not for launch: vinext (Cloudflare's Vite-based Next.js, in beta) and the OpenNext adapter (only needed for server features). Both conflict with "current, not experimental" or add a server the site doesn't need.
+- `trailingSlash: true` keeps today's URLs (`/resume/`, `/work/`); old `/work/<slug>/` redirects go in a `_redirects` file.
+- Fonts with `next/font` (the `geist` package). Theme toggle without a flash: an inline script in the root layout sets the theme before paint.
+- Colophon: "Built with Next.js + Tailwind · hosted on Cloudflare" (canvas updated 2026-12-13).
+- Analytics: keep Google Analytics 4 and Cloudflare Web Analytics (decided 2026-12-13).
+- Sitemap: a new one listing every public page, /work/ and /resume/ included; v9's exclusions don't carry over (decided 2026-12-13).
+
+## Before the build
+Done first, so the new site starts with clean drawers and a clean repo.
+- [x] Asset cleanup outside the repo (done 2026-12-13).
+- [ ] Git archive (see **Code archive** below): tag `v9-final` and create `archive/v9` before any v10 commit; import v8 and the résumé site.
+- [ ] Design handoff to VS Code (see **Working in VS Code** below): package built 2026-12-13; unzip at the repo root on `v10` and commit as the first v10 commit.
+
+## Must have
+- [x] Email address for the contact band and About (mattsteele@outlook.com)
+- [x] LinkedIn and GitHub URLs (footer ladder, contact band)
+- [x] Career chapters with dates: agency and client work 2013–2017 (Q Digital Studio, Brand Iron, Clover Partners), in-house at enterprise scale since 2017
+- [x] Tenure copy: "10+ years in software" (history starts 2013)
+- [x] Earlier work dated: all five sites are from Clover Partners, 2016–2017 (stated once in the section intro)
+- [x] Western Code kept as a low-key link in the colophon line (westerncode.com)
+- [x] Company scale described as "enterprise", not "Fortune 100"
+- [x] Current employer not named anywhere on the site except /resume/
+- [x] Kind words (colleague quotes) section removed from Home
+- [x] Version set to v10.0.0 (tenth version of the site, confirmed by theme folders matt-steele-v6 and matt-steele-v7 in the Wayback Machine); changelog starts at 10.0.0
+- [x] Earlier versions strip on /system: real screenshots of v5–v9 (Wayback captures Oct 2013, Oct 2016, Dec 2021; v6 from iCloud; v9 from the live site in both themes)
+- [x] No "I own" language anywhere: the team owns the system together
+- [x] Practice notes merged into Notes (one content type); Notes in the header nav
+- [x] Neutrals switched from gray to slate; rose is the only accent
+- [x] Motion: hover states and tokens (250 / 400 / 750 ms), off under reduced motion
+- [ ] Design-background chapter: one or two sentences (About card 01). Possible material: the move from TV/video to the web ("A note to those making a career change", spring 2013; the 2012 site said "I work in video and Web")
+- [ ] Steering-AI case study written: problem, approach, a verifiable outcome; Method diagram labels matched to your real setup
+- [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat"
+- [ ] Designs still to mock up (both themes): case study page, Notes index + post template, /resume/, phone menu open, 404, one component page
+- [ ] Real `AGENTS.md` + `.steering/` files in the repo (start from `docs/north-star.md`)
+- [ ] Site repo public on GitHub; point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
+- [ ] Icon set finalized (redraw or approve the 24), SVG zip built
+- [ ] Self-portrait drawn by you (About), plus 2–4 sketches or process images for the About sketchbook
+- [ ] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release
+- [ ] Résumé: keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
+- [ ] 301 redirects from `/work/<old-project>/` to `/work#earlier-work`
+- [ ] v9 card on /system links to `archive/v9` (branch pushed before the build)
+- [ ] Employer's social media / outside-publication policy checked for the case study, posts and About copy
+- [ ] North Star pass: tokens only, both themes, WCAG 2.2 AA, latest stable deps, docs + changelog updated
+
+## Versioning
+- Semantic versioning from launch: 10.0.0 at launch; minor (10.1.0) for new features or sections; patch (10.0.1) for fixes; 11.0.0 for the next redesign.
+- Earlier versions are named by major only; no invented minors. A new platform with the same design (v7's 2017 rebuild, v8's move from Statamic to Eleventy) stays the same version.
+- The numbering is Matt's own, from his files at the time: the matthew-v5 / matthew-v6 screenshots and the matt-steele-v6 / matt-steele-v7 theme folders. The archive has no theme folders older than v6.
+- Site history (matt-steele.com until March 2019, then mattsteele.dev):
+  - v1–v4: before mid-2013, not archived. Only trace: an unstyled WordPress blog captured Sept 2012 ("Front-end Developer // Project Manager"), likely v4. No captures between Sept 2012 and May 2013.
+  - v5: live by May 2013 (earliest styled capture: May 17, 2013), until 2014. Bebas Neue, blog-first.
+  - v6: 2014–2015. Statamic, theme folder `_themes/matt-steele-v6/`.
+  - v7: 2015–2019. WordPress, theme `wp-content/themes/matt-steele-v7/`, rebuilt Oct 2017 (`/dist/` build, HTTPS). "Design + Code for Agencies + Entrepreneurs." Roboto + Varela Round; red #D1625B, #B33D40, blue #507796, navy #1E2E3E. The first stepped footer and the 8px growing hover bar.
+  - v8: 2019–2025. Launched Jan 2019 on matt-steele.com in Statamic (`site/themes/mattsteele/`, "Web Developer", "not currently accepting any freelance work"), then rebuilt in Eleventy on Netlify and moved to mattsteele.dev on 2019-03-05. Kept v7's red-to-navy footer; "Software Engineer" by 2021. Repo mattsteele-archive.
+  - v9: 2025–2026. Astro + Tailwind, monospace, footer in rose and slate (gray steps in dark). Repo mattsteele.
+  - v10: 2027. This redesign.
+
+## Copy rules confirmed
+- Title: "Senior Software Engineer" (team: design systems). "Design engineer" is self-description only.
+- Employer: never named on the site, only on /resume/. Use "a large enterprise", "private company repositories", "my current company", "In-house, at enterprise scale".
+- Tenure: "10+ years in software", "with my current company since 2017" (never "~10 years" or "15+").
+- Scale: "enterprise" ("an enterprise design system", "product teams across the company"); never "Fortune 100".
+- Ownership: the team collectively owns every part of the system. Never say "I own". Components are built with the team; much of his work goes into documentation and icons.
+- AI: named in the Home headline, the case study and /system/agents; not repeated in every section.
+- Brand Iron: listed, never featured. No role description on the site.
+- Prototyping (design → prototype → test → repeat) is a core strength in the story.
+- One story for every audience; keep the site non-technical.
+- Western Code was a side business alongside employment, not a career chapter.
+
+## Code archive (git)
+Old versions live in git history only. No archive subdomain: the old site is not served anywhere after launch. Its look is kept as screenshots (offline archive, /system) and a Wayback Machine "Save Page Now" capture taken just before launch.
+- One repo, `mattsteele`, holds every version:
+  - `main`: the live site (v10 after launch); the only branch Cloudflare deploys.
+  - `archive/v9`: the last v9 commit. Tag `v9-final`.
+  - `archive/v8`: the full v8 history (97 commits, Jan 2019 – Apr 2025), brought in from `mattsteele-archive`. Tag `v8-final`.
+  - `archive/resume`: the full history of `resume-archive` (the Eleventy résumé site, 2021–2025). Tag `resume-final`.
+  - Releases tagged by semver from launch: `v10.0.0`, `v10.1.0`…
+  - Later, if old theme folders turn up: `archive/v5`, `archive/v6`, `archive/v7`, one commit each.
+- Naming: branches use the `archive/` prefix so GitHub groups them, and are named by version so they never need renaming. Branches for browsing, tags as fixed markers.
+- `mjs` (family site) is unrelated and stays as it is.
+- Steps:
+  1. Before any v10 work: `git tag -a v9-final -m "v9 (2025–2026), Astro + Tailwind" main` and `git branch archive/v9 v9-final`.
+  2. v8: `git remote add v8 https://github.com/mattsteele/mattsteele-archive.git`, `git fetch v8`, `git tag -a v8-final -m "v8 (2019–2025), Eleventy on Netlify" v8/master`, `git branch archive/v8 v8-final`, `git remote remove v8`.
+  3. Résumé: the same with `resume-archive` → tag `resume-final`, branch `archive/resume`.
+  4. `git push origin archive/v8 archive/v9 archive/resume v8-final v9-final resume-final`.
+  5. Build v10 on a `v10` branch while `main` keeps serving v9 (see **Working in VS Code**).
+- Settings:
+  - Cloudflare: exclude `archive/*` from preview builds (production branch `main` only).
+  - GitHub: ruleset on `archive/*` blocking deletion and force-push.
+  - `mattsteele-archive` and `resume-archive`: add a README line pointing to the new branch, then archive the repos on GitHub (read-only). Delete later only if wanted.
+  - README on `main`: an "Earlier versions" table (version, years, branch).
+
+## Working in VS Code (Claude Code)
+- Move into the repo, so Claude Code can read them: `docs/` (north-star, design-foundations, this checklist, exported from the claude.ai project) and `design/` (the canvas boards as HTML + assets, read-only reference). The claude.ai canvas stays the design source; re-export after design changes.
+- `CLAUDE.md` at the root: stack, commands, the North Star, the copy rules, where the design references live, and "never push or merge; Matt reviews". `AGENTS.md` + `.steering/` as planned.
+- One branch per task, one Claude session per branch; plan mode for anything bigger than a small fix.
+- Branches during the build:
+  - `v10`: the integration branch for the new site, off `main`. Cloudflare preview deploys it; `main` keeps serving v9.
+  - Short task branches off `v10`, named by type: `feat/tokens`, `feat/footer-ladder`, `feat/system-page`, `fix/…`, `docs/…`, `chore/…`. Pull request into `v10`, squash-merge, delete the branch.
+  - Commits in Conventional Commits style (`feat:`, `fix:`, `docs:`, `chore:`), which feed the changelog.
+- Tags during the build: pre-releases on `v10` as milestones land, e.g. `v10.0.0-alpha.1` (scaffold + tokens), `v10.0.0-beta.1` (every page built), `v10.0.0-rc.1` (content final, quality numbers in).
+- Launch: merge `v10` into `main`, tag `v10.0.0`, delete `v10`.
+- After launch: trunk-based on `main`. Task branches off `main`, PRs with Cloudflare preview links, tag each release `v10.x.y` with a changelog entry.
+- First steps on `v10`: remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'` and `trailingSlash: true`, confirm the build writes `out/`, then tokens and the shell.
+- Cloudflare during the build: Pages build settings are shared by all branches, so don't change the live project's settings before launch (the next deploy of `main`, still Astro → `dist`, would break). Exclude `archive/*` from its preview builds. For v10 previews, create a second Pages project on the same repo (production branch `v10`, build `npm run build`, output `out`). At launch: switch the live project to `npm run build` / `out`, merge `v10` into `main`, then delete the second project.
+- Open decision for the build: Content Security Policy. v9 hashed its inline scripts; Next.js static export inlines page-specific scripts, so a hash list isn't practical. Choose between `'unsafe-inline'` for `script-src` (rest kept strict) or per-build hash generation.
+- Handoff package built 2026-12-13: `CLAUDE.md`, `docs/`, `design/` (unzip at the repo root on the `v10` branch).
+
+## Home sections (launch)
+Hero · what I work on · the short version (timeline) · notes (2 posts) · contact
+
+## After launch
+- LinkedIn rewritten to match the site (the site is the source of truth): headline, About, current roles, Brand Iron trimmed. LinkedIn still names the employer.
+
+## Next project: westerncode.com
+- Update westerncode.com once the mattsteele.dev redesign has launched. Separate project; scope to be set then.
+- Western Code is no longer an operating business; the updated site should not present it as one.
+- The mattsteele.dev colophon links to it, so keep the link working through the update.
+
+## Hide until ready
+- Notes cards on Work whose posts aren't written yet (the developer-experience note)
+- Component pages under /system (planned ×10)
+- /colophon, /uses, /now
+
+## Nice to have after launch
+- Social preview images per page (Cloudflare)
+- `llms.txt` and a machine-readable résumé
+- `tokens.json` (W3C design tokens format)
+- View transitions for the footer ladder (React `<ViewTransition>` / Next.js, once stable)

@@ -1,0 +1,334 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T15:50:00Z"
+  },
+  "title": "mattsteele.dev redesign",
+  "launch": {
+    "view": "canvas",
+    "page": "site"
+  },
+  "pages": [
+    {
+      "id": "site",
+      "name": "Site pages"
+    },
+    {
+      "id": "system",
+      "name": "System"
+    },
+    {
+      "id": "diagrams",
+      "name": "Diagrams"
+    },
+    {
+      "id": "foundations",
+      "name": "Foundations"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3150,
+      "title": "Home",
+      "page": "site",
+      "expand": "fill"
+    },
+    "MainLight.dc.html": {
+      "x": 0,
+      "y": 5180,
+      "w": 1440,
+      "h": 3150,
+      "title": "Home — light",
+      "page": "site",
+      "expand": "fill"
+    },
+    "Work.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 3580,
+      "title": "Work",
+      "page": "site",
+      "expand": "fill"
+    },
+    "WorkLight.dc.html": {
+      "x": 1520,
+      "y": 5180,
+      "w": 1440,
+      "h": 3580,
+      "title": "Work — light",
+      "page": "site",
+      "expand": "fill"
+    },
+    "About.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 3980,
+      "title": "About + Career",
+      "page": "site",
+      "expand": "fill"
+    },
+    "AboutLight.dc.html": {
+      "x": 3040,
+      "y": 5180,
+      "w": 1440,
+      "h": 3980,
+      "title": "About + Career — light",
+      "page": "site",
+      "expand": "fill"
+    },
+    "Mobile.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 390,
+      "h": 3740,
+      "title": "Home — phone",
+      "page": "site"
+    },
+    "MobileLight.dc.html": {
+      "x": 4560,
+      "y": 5180,
+      "w": 390,
+      "h": 3740,
+      "title": "Home — phone — light",
+      "page": "site"
+    },
+    "WorkPhone.dc.html": {
+      "x": 5030,
+      "y": 0,
+      "w": 390,
+      "h": 3450,
+      "title": "Work — phone",
+      "page": "site"
+    },
+    "WorkPhoneLight.dc.html": {
+      "x": 5030,
+      "y": 5180,
+      "w": 390,
+      "h": 3450,
+      "title": "Work — phone — light",
+      "page": "site"
+    },
+    "AboutPhone.dc.html": {
+      "x": 5500,
+      "y": 0,
+      "w": 390,
+      "h": 5060,
+      "title": "About — phone",
+      "page": "site"
+    },
+    "AboutPhoneLight.dc.html": {
+      "x": 5500,
+      "y": 5180,
+      "w": 390,
+      "h": 5060,
+      "title": "About — phone — light",
+      "page": "site"
+    },
+    "System.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4830,
+      "title": "System",
+      "page": "system",
+      "expand": "fill"
+    },
+    "SystemLight.dc.html": {
+      "x": 0,
+      "y": 4950,
+      "w": 1440,
+      "h": 4830,
+      "title": "System — light",
+      "page": "system",
+      "expand": "fill"
+    },
+    "SystemIcons.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 3050,
+      "title": "System / Icons",
+      "page": "system",
+      "expand": "fill"
+    },
+    "SystemIconsLight.dc.html": {
+      "x": 1520,
+      "y": 4950,
+      "w": 1440,
+      "h": 3050,
+      "title": "System / Icons — light",
+      "page": "system",
+      "expand": "fill"
+    },
+    "SystemAgents.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 3150,
+      "title": "System / Steering files",
+      "page": "system",
+      "expand": "fill"
+    },
+    "SystemAgentsLight.dc.html": {
+      "x": 3040,
+      "y": 4950,
+      "w": 1440,
+      "h": 3150,
+      "title": "System / Steering files — light",
+      "page": "system",
+      "expand": "fill"
+    },
+    "SystemPhone.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 390,
+      "h": 4680,
+      "title": "System — phone",
+      "page": "system"
+    },
+    "SystemPhoneLight.dc.html": {
+      "x": 4560,
+      "y": 4950,
+      "w": 390,
+      "h": 4680,
+      "title": "System — phone — light",
+      "page": "system"
+    },
+    "Method.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 760,
+      "title": "Method diagram",
+      "page": "diagrams"
+    },
+    "MethodLight.dc.html": {
+      "x": 0,
+      "y": 1552,
+      "w": 1440,
+      "h": 760,
+      "title": "Method diagram — light",
+      "page": "diagrams"
+    },
+    "Sitemap.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1680,
+      "h": 1432,
+      "title": "Site map",
+      "page": "diagrams"
+    },
+    "SitemapLight.dc.html": {
+      "x": 1520,
+      "y": 1552,
+      "w": 1680,
+      "h": 1432,
+      "title": "Site map — light",
+      "page": "diagrams"
+    },
+    "Stickers.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 7660,
+      "title": "Sticker sheet — foundations",
+      "page": "foundations"
+    },
+    "Ladder.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 1600,
+      "h": 3750,
+      "title": "Stepped ladder options",
+      "page": "foundations"
+    },
+    "Fonts.dc.html": {
+      "x": 3360,
+      "y": 0,
+      "w": 1600,
+      "h": 3100,
+      "title": "Font options",
+      "page": "foundations"
+    },
+    "NameType.dc.html": {
+      "x": 5040,
+      "y": 0,
+      "w": 1600,
+      "h": 3700,
+      "title": "Name lockup options",
+      "page": "foundations"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "MainLight.dc.html",
+    "Work.dc.html",
+    "WorkLight.dc.html",
+    "About.dc.html",
+    "AboutLight.dc.html",
+    "Mobile.dc.html",
+    "MobileLight.dc.html",
+    "WorkPhone.dc.html",
+    "WorkPhoneLight.dc.html",
+    "AboutPhone.dc.html",
+    "AboutPhoneLight.dc.html",
+    "System.dc.html",
+    "SystemLight.dc.html",
+    "SystemIcons.dc.html",
+    "SystemIconsLight.dc.html",
+    "SystemAgents.dc.html",
+    "SystemAgentsLight.dc.html",
+    "SystemPhone.dc.html",
+    "SystemPhoneLight.dc.html",
+    "Method.dc.html",
+    "MethodLight.dc.html",
+    "Sitemap.dc.html",
+    "SitemapLight.dc.html",
+    "Stickers.dc.html",
+    "Ladder.dc.html",
+    "Fonts.dc.html",
+    "NameType.dc.html"
+  ],
+  "notes": {
+    "diagtitle": {
+      "kind": "title1",
+      "maxW": 3200,
+      "page": "diagrams",
+      "text": "Diagrams — dark above, light below",
+      "x": 0,
+      "y": -300
+    },
+    "foundations": {
+      "kind": "title1",
+      "maxW": 4960,
+      "page": "foundations",
+      "text": "Foundations",
+      "x": 0,
+      "y": -300
+    },
+    "systitle": {
+      "kind": "title1",
+      "maxW": 4950,
+      "page": "system",
+      "text": "The site's design system — dark above, light below",
+      "x": 0,
+      "y": -300
+    },
+    "title": {
+      "kind": "title1",
+      "maxW": 5890,
+      "page": "site",
+      "text": "Site pages — dark above, light below",
+      "x": 0,
+      "y": -300
+    }
+  },
+  "designSystems": [],
+  "attachments": {}
+}

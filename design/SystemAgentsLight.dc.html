@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steering files, light theme — Matt Steele</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#be123c}a:hover{color:#9f1239}
+.mono{font-family:'Geist Mono', ui-monospace, monospace}
+:focus-visible{outline: 2px solid #be123c; outline-offset: 2px}
+.skip{position: absolute; left: -9999px; top: 16px; z-index: 10; padding: 12px 16px; border-radius: 8px; background: #be123c; color: #ffffff; font-weight: 600; text-decoration: none}
+.skip:focus{left: 16px}
+/* motion: tokens */
+:root{--dur-sm:250ms;--dur-md:400ms;--dur-lg:750ms;--ease:cubic-bezier(0.2, 0.7, 0.2, 1)}
+/* footer steps + demo: a 4px bar grows left to right */
+footer nav a,.m-bar{position:relative}
+footer nav a::after,.m-bar::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:rgba(255,255,255,0.55);transition:width var(--dur-md) var(--ease)}
+footer nav a:hover::after,footer nav a:focus-visible::after,.m-bar:hover::after{width:100%}
+/* header nav + demo: the same bar, in the accent */
+nav[aria-label="Main"] a:not([aria-current]),.m-nav{position:relative}
+nav[aria-label="Main"] a:not([aria-current])::after,.m-nav::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#be123c;transition:width var(--dur-md) var(--ease)}
+nav[aria-label="Main"] a:not([aria-current]):hover::after,nav[aria-label="Main"] a:not([aria-current]):focus-visible::after,.m-nav:hover::after{width:100%}
+/* buttons: the fill wipes in from the left */
+a[style*="min-height: 48px"]{background-image:linear-gradient(to right, rgba(255,255,255,0.18) 50%, transparent 50%) !important;background-size:205% 100% !important;background-position:100% 0 !important;transition:background-position var(--dur-sm) var(--ease)}
+a[style*="min-height: 48px"]:not([style*="font-weight: 600"]){background-image:linear-gradient(to right, rgba(148,163,184,0.2) 50%, transparent 50%) !important}
+a[style*="min-height: 48px"]:hover{background-position:0 0 !important}
+/* text links: a thin underline at rest, a 2px underline grows in on hover */
+section a:not([style*="padding"]):not([style*="min-height"]),.m-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background-image:linear-gradient(currentColor, currentColor);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size var(--dur-sm) var(--ease), color var(--dur-sm) var(--ease)}
+section a:not([style*="padding"]):not([style*="min-height"]):hover,.m-link:hover{background-size:100% 2px;text-decoration-color:transparent}
+/* cards: the edge turns to the accent */
+a[style*="border-radius: 12px"]{transition:border-color var(--dur-sm) var(--ease)}
+a[style*="border-radius: 12px"]:hover{border-color:#be123c !important}
+/* page load: the first section fades up */
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#main{animation:fade-up var(--dur-lg) var(--ease) both}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior: auto !important; transition: none !important; animation: none !important}}
+</style>
+</helmet>
+<div style="background: #ffffff; color: #1e293b; font-family: 'Geist', system-ui, sans-serif; min-height: 100vh">
+<a class="skip" href="#main">Skip to content</a>
+
+<header style="border-bottom: 1px solid #e2e8f0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="MainLight.dc.html" aria-label="Home" style="display: flex; align-items: center; gap: 12px; color: #1e293b; text-decoration: none">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"></rect><path d="M7 9l3 3-3 3M12 15h5"></path></svg>
+<span class="mono" style="font-size: 15px">mattsteele.dev</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 15px">
+<a href="WorkLight.dc.html" style="color: #1e293b; text-decoration: none">Work</a>
+<a href="AboutLight.dc.html" style="color: #1e293b; text-decoration: none">About</a>
+<a href="MainLight.dc.html#notes" style="color: #1e293b; text-decoration: none">Notes</a>
+<a href="SystemLight.dc.html" style="color: #1e293b; text-decoration: none">System</a>
+<a href="#" style="color: #1e293b; text-decoration: none">Résumé</a>
+<button aria-label="Switch to dark theme" style="width: 44px; height: 44px; border: 1px solid #475569; border-radius: 8px; background: transparent; color: #1e293b; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+</button>
+</nav>
+</div>
+</header>
+
+<section id="main" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+<p class="mono" style="margin: 0; font-size: 14px; color: #be123c"><a href="SystemLight.dc.html" style="color: #be123c; text-decoration: none">~/system</a>/agents</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.1; color: #0f172a; font-weight: 600; max-width: 900px">How this site is steered</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #334155; max-width: 760px">This site is built and maintained with AI agents. These are the files that steer them, published as they are, so you can see the method I use every day.</p>
+<div class="mono" style="display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: #475569; padding-top: 8px"><span style="color: #0f172a">6 files</span><span>AGENTS.md + .steering/</span><span>v10.0.0</span><a href="#">View on GitHub ↗</a></div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #e2e8f0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px"><h2 style="margin: 0; font-size: 28px; color: #0f172a; font-weight: 600">The files</h2><span class="mono" style="font-size: 13px; color: #475569">AGENTS.md is the briefing; .steering/ holds the detail</span></div>
+<div style="display: flex; flex-wrap: wrap; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #f1f5f9">
+<nav aria-label="Steering files" style="flex: 1 1 300px; border-right: 1px solid #e2e8f0"><ul class="mono" aria-label="Steering files" style="list-style: none; margin: 0; padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px"><li><a href="#" aria-current="true" style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; background: #ffffff; color: #0f172a; text-decoration: none"><span>AGENTS.md</span><span style="color: #be123c">●</span></a></li><li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; color: #334155; text-decoration: none"><span>.steering/north-star.md</span><span style="color: #475569">principles</span></a></li><li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; color: #334155; text-decoration: none"><span>.steering/tokens.md</span><span style="color: #475569">color + spacing</span></a></li><li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; color: #334155; text-decoration: none"><span>.steering/components.md</span><span style="color: #475569">building blocks</span></a></li><li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; color: #334155; text-decoration: none"><span>.steering/content.md</span><span style="color: #475569">voice + claims</span></a></li><li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; color: #334155; text-decoration: none"><span>.steering/release.md</span><span style="color: #475569">shipping</span></a></li></ul></nav>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div class="mono" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; font-size: 13px; color: #475569"><span style="color: #0f172a">AGENTS.md</span><a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #be123c; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h11.5v11.5H8z M16 8V4.5H4.5V16H8"></path></svg>Copy</a></div>
+<pre class="mono" style="margin: 0; padding: 24px; font-size: 14px; line-height: 1.7; color: #1e293b; white-space: pre-wrap; overflow-x: auto"># AGENTS.md — mattsteele.dev
+
+Personal site of Matt Steele. Astro 7 + Tailwind 4, static, on Cloudflare.
+
+## Before you change anything
+- Read .steering/north-star.md. It wins every tie.
+- Every page ships in light AND dark. No exceptions.
+
+## Build
+- npm run dev · npm run build · npm run check
+
+## Hard rules
+- Colors and spacing come from tokens. Never a raw hex or px.
+- Accessible by default: WCAG 2.2 AA, semantic HTML, keyboard and visible
+  focus, reduced motion. Contrast 4.5:1 in both themes. Run npm run check:a11y.
+- Stay current, not experimental: latest stable releases only. No betas,
+  feature flags or experimental APIs.
+- Fonts: Geist and Geist Mono, self-hosted. Nothing else.
+- Motion: duration tokens only (250 / 400 / 750 ms), one easing. Every animation
+  is off under prefers-reduced-motion.
+- The stepped ladder is the footer only. One per page.
+
+## Content
+- Claims must be things Matt can verify. Mark unknowns [LIKE THIS].
+- Nothing proprietary from my employer. Describe method, not internals.
+
+## Shipping
+- Update CHANGELOG.md and bump the version in /system.
+- Matt reviews and merges every release.</pre>
+</div>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #e2e8f0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px"><h2 style="margin: 0; font-size: 28px; color: #0f172a; font-weight: 600">North Star</h2><span class="mono" style="font-size: 13px; color: #475569">six rules that win every tie</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px"><div style="padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f1f5f9; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #be123c">01</span><span style="font-size: 20px; line-height: 1.3; font-weight: 600; color: #0f172a">Tokens, never raw values</span><span style="font-size: 15px; line-height: 1.6; color: #334155">If a color or space isn’t a token, it doesn’t ship.</span></div><div style="padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f1f5f9; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #be123c">02</span><span style="font-size: 20px; line-height: 1.3; font-weight: 600; color: #0f172a">Both themes, every time</span><span style="font-size: 15px; line-height: 1.6; color: #334155">A page isn’t done until it works in light and dark.</span></div><div style="padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f1f5f9; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #be123c">03</span><span style="font-size: 20px; line-height: 1.3; font-weight: 600; color: #0f172a">Accessible by default</span><span style="font-size: 15px; line-height: 1.6; color: #334155">Current best practice: WCAG 2.2 AA, semantic HTML first, full keyboard support, visible focus, reduced motion respected.</span></div><div style="padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f1f5f9; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #be123c">04</span><span style="font-size: 20px; line-height: 1.3; font-weight: 600; color: #0f172a">Current, not experimental</span><span style="font-size: 15px; line-height: 1.6; color: #334155">Latest stable releases of Next.js, React, Tailwind and the rest. No betas, flags or experimental APIs in production.</span></div><div style="padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f1f5f9; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #be123c">05</span><span style="font-size: 20px; line-height: 1.3; font-weight: 600; color: #0f172a">Docs ship with the change</span><span style="font-size: 15px; line-height: 1.6; color: #334155">A component change without its docs is half a change.</span></div><div style="padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f1f5f9; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #be123c">06</span><span style="font-size: 20px; line-height: 1.3; font-weight: 600; color: #0f172a">A person approves the release</span><span style="font-size: 15px; line-height: 1.6; color: #334155">Agents draft and check. I review and merge.</span></div></div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 112px; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #e2e8f0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px"><h2 style="margin: 0; font-size: 28px; color: #0f172a; font-weight: 600">The loop</h2><span class="mono" style="font-size: 13px; color: #475569">every change, every time</span></div>
+<ol class="mono" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px"><li style="padding: 16px 16px; border: 1px solid #cbd5e1; border-radius: 8px; color: #1e293b">North Star + steering files</li><li aria-hidden="true" style="color: #475569">→</li><li style="padding: 16px 16px; border: 1px solid #cbd5e1; border-radius: 8px; color: #1e293b">Agent drafts the change</li><li aria-hidden="true" style="color: #475569">→</li><li style="padding: 16px 16px; border: 1px solid #cbd5e1; border-radius: 8px; color: #1e293b">Checks run: tokens, contrast, build</li><li aria-hidden="true" style="color: #475569">→</li><li style="padding: 16px 16px; border: 1px solid #be123c; border-radius: 8px; color: #be123c">I review in both themes</li><li aria-hidden="true" style="color: #475569">→</li><li style="padding: 16px 16px; border: 1px solid #cbd5e1; border-radius: 8px; color: #1e293b">Release + changelog</li></ol><a href="MethodLight.dc.html" style="font-size: 16px">How I use the same method at work →</a>
+</section>
+<section aria-label="Contact" style="border-top: 1px solid #e2e8f0; background: #f1f5f9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 28px; line-height: 1.2; color: #0f172a; font-weight: 600">Let's talk</h2><p style="margin: 0; font-size: 17px; line-height: 1.65; color: #334155">Working on a design system? I'm glad to hear from you.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="mailto:mattsteele@outlook.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; background: #be123c; color: #ffffff; font-weight: 600">Email me</a><a href="https://www.linkedin.com/in/mattwsteele" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; border: 1px solid #475569; color: #1e293b">LinkedIn ↗</a></div>
+</div>
+</section>
+<footer>
+<nav aria-label="Footer" class="mono" style="display: flex; flex-direction: column; text-align: center; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em">
+<a href="WorkLight.dc.html" style="padding: 16px; background: #e11d48; color: #ffffff; text-decoration: none">Work</a>
+<a href="AboutLight.dc.html" style="padding: 16px; background: #be123c; color: #ffffff; text-decoration: none">About</a>
+<a href="MainLight.dc.html#notes" style="padding: 16px; background: #64748b; color: #ffffff; text-decoration: none">Notes</a>
+<a href="SystemLight.dc.html" style="padding: 16px; background: #475569; color: #ffffff; text-decoration: none">System</a>
+<a href="https://github.com/mattsteele" style="padding: 16px; background: #334155; color: #ffffff; text-decoration: none">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/mattwsteele" style="padding: 16px; background: #1e293b; color: #ffffff; text-decoration: none">LinkedIn ↗</a>
+</nav>
+<p class="mono" style="margin: 0; padding: 20px; text-align: center; font-size: 13px; background: #ffffff; color: #475569"><a href="SystemLight.dc.html" style="color: #be123c">v10.0.0</a> · Built with Next.js + Tailwind · hosted on Cloudflare · <a href="https://westerncode.com/" style="color: inherit">Western Code ↗</a></p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3150}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

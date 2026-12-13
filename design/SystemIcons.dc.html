@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Icons — Matt Steele</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#1e293b}
+a{color:#fb7185}a:hover{color:#fda4af}
+.mono{font-family:'Geist Mono', ui-monospace, monospace}
+:focus-visible{outline: 2px solid #fb7185; outline-offset: 2px}
+.skip{position: absolute; left: -9999px; top: 16px; z-index: 10; padding: 12px 16px; border-radius: 8px; background: #e11d48; color: #ffffff; font-weight: 600; text-decoration: none}
+.skip:focus{left: 16px}
+/* motion: tokens */
+:root{--dur-sm:250ms;--dur-md:400ms;--dur-lg:750ms;--ease:cubic-bezier(0.2, 0.7, 0.2, 1)}
+/* footer steps + demo: a 4px bar grows left to right */
+footer nav a,.m-bar{position:relative}
+footer nav a::after,.m-bar::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:rgba(255,255,255,0.55);transition:width var(--dur-md) var(--ease)}
+footer nav a:hover::after,footer nav a:focus-visible::after,.m-bar:hover::after{width:100%}
+/* header nav + demo: the same bar, in the accent */
+nav[aria-label="Main"] a:not([aria-current]),.m-nav{position:relative}
+nav[aria-label="Main"] a:not([aria-current])::after,.m-nav::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#fb7185;transition:width var(--dur-md) var(--ease)}
+nav[aria-label="Main"] a:not([aria-current]):hover::after,nav[aria-label="Main"] a:not([aria-current]):focus-visible::after,.m-nav:hover::after{width:100%}
+/* buttons: the fill wipes in from the left */
+a[style*="min-height: 48px"]{background-image:linear-gradient(to right, rgba(255,255,255,0.18) 50%, transparent 50%) !important;background-size:205% 100% !important;background-position:100% 0 !important;transition:background-position var(--dur-sm) var(--ease)}
+a[style*="min-height: 48px"]:not([style*="font-weight: 600"]){background-image:linear-gradient(to right, rgba(148,163,184,0.2) 50%, transparent 50%) !important}
+a[style*="min-height: 48px"]:hover{background-position:0 0 !important}
+/* text links: a thin underline at rest, a 2px underline grows in on hover */
+section a:not([style*="padding"]):not([style*="min-height"]),.m-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background-image:linear-gradient(currentColor, currentColor);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size var(--dur-sm) var(--ease), color var(--dur-sm) var(--ease)}
+section a:not([style*="padding"]):not([style*="min-height"]):hover,.m-link:hover{background-size:100% 2px;text-decoration-color:transparent}
+/* cards: the edge turns to the accent */
+a[style*="border-radius: 12px"]{transition:border-color var(--dur-sm) var(--ease)}
+a[style*="border-radius: 12px"]:hover{border-color:#fb7185 !important}
+/* page load: the first section fades up */
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#main{animation:fade-up var(--dur-lg) var(--ease) both}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior: auto !important; transition: none !important; animation: none !important}}
+</style>
+</helmet>
+<div style="background: #1e293b; color: #e2e8f0; font-family: 'Geist', system-ui, sans-serif; min-height: 100vh">
+<a class="skip" href="#main">Skip to content</a>
+
+<header style="border-bottom: 1px solid #334155">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" aria-label="Home" style="display: flex; align-items: center; gap: 12px; color: #e2e8f0; text-decoration: none">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"></rect><path d="M7 9l3 3-3 3M12 15h5"></path></svg>
+<span class="mono" style="font-size: 15px">mattsteele.dev</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 15px">
+<a href="Work.dc.html" style="color: #e2e8f0; text-decoration: none">Work</a>
+<a href="About.dc.html" style="color: #e2e8f0; text-decoration: none">About</a>
+<a href="Main.dc.html#notes" style="color: #e2e8f0; text-decoration: none">Notes</a>
+<a href="System.dc.html" style="color: #e2e8f0; text-decoration: none">System</a>
+<a href="#" style="color: #e2e8f0; text-decoration: none">Résumé</a>
+<button aria-label="Switch to light theme" style="width: 44px; height: 44px; border: 1px solid #94a3b8; border-radius: 8px; background: transparent; color: #e2e8f0; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</button>
+</nav>
+</div>
+</header>
+
+<section id="main" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+<p class="mono" style="margin: 0; font-size: 14px; color: #fb7185"><a href="System.dc.html" style="color: #fb7185; text-decoration: none">~/system</a>/icons</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.1; color: #ffffff; font-weight: 600; max-width: 900px">Icons</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #cbd5e1; max-width: 760px">A small set drawn for this site, with the same rules I use for icon systems at work: one grid, one stroke, one way to color them.</p>
+<div class="mono" style="display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: #94a3b8; padding-top: 8px"><span style="color: #ffffff">24 icons</span><span>SVG · currentColor</span><span>v10.0.0</span><a href="#">Download all (.zip)</a></div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #334155">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px"><h2 style="margin: 0; font-size: 28px; color: #ffffff; font-weight: 600">The set</h2><span class="mono" style="font-size: 13px; color: #94a3b8">each tile copies its SVG</span></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px">
+<sc-for list="{{icons}}" as="i" hint-placeholder-count="24">
+<li>
+<button type="button" aria-label="Copy the {{i.name}} icon as SVG" style="width: 100%; min-height: 128px; padding: 24px 12px 16px; border: 1px solid #334155; border-radius: 12px; background: #0f172a; display: flex; flex-direction: column; align-items: center; gap: 16px; color: #e2e8f0; font: inherit; cursor: pointer">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.d}}"></path></svg>
+<span class="mono" style="font-size: 13px; color: #94a3b8">{{i.name}}</span>
+</button>
+</li>
+</sc-for>
+</ul>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #334155">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px"><h2 style="margin: 0; font-size: 28px; color: #ffffff; font-weight: 600">Construction</h2><span class="mono" style="font-size: 13px; color: #94a3b8">shown at 16×</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div aria-hidden="true" style="flex: 0 0 384px; height: 384px; position: relative; border: 1px solid #475569; border-radius: 12px; background-color: #0f172a; background-image: linear-gradient(#334155 1px, transparent 1px), linear-gradient(90deg, #334155 1px, transparent 1px); background-size: 16px 16px; color: #ffffff">
+<div style="position: absolute; left: 32px; top: 32px; width: 320px; height: 320px; border: 1px dashed #fb7185; box-sizing: border-box"></div>
+<div style="position: absolute; left: 0; top: 0"><svg width="384" height="384" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z M3.5 12.5L12 17l8.5-4.5 M3.5 16.5L12 21l8.5-4.5"></path></svg></div>
+</div>
+<ul style="flex: 1 1 400px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #334155">
+<li style="padding: 16px 0; border-bottom: 1px solid #334155; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px"><span class="mono" style="font-size: 14px; color: #ffffff">Grid</span><span style="font-size: 16px; line-height: 1.6; color: #cbd5e1">24 × 24, drawn on whole and half pixels</span></li>
+<li style="padding: 16px 0; border-bottom: 1px solid #334155; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px"><span class="mono" style="font-size: 14px; color: #ffffff">Live area</span><span style="font-size: 16px; line-height: 1.6; color: #cbd5e1">20 × 20, with 2 px of padding on every side (the rose box)</span></li>
+<li style="padding: 16px 0; border-bottom: 1px solid #334155; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px"><span class="mono" style="font-size: 14px; color: #ffffff">Stroke</span><span style="font-size: 16px; line-height: 1.6; color: #cbd5e1">1.5 px, round caps and joins, no fills</span></li>
+<li style="padding: 16px 0; border-bottom: 1px solid #334155; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px"><span class="mono" style="font-size: 14px; color: #ffffff">Color</span><span style="font-size: 16px; line-height: 1.6; color: #cbd5e1">currentColor only, so icons follow the text and the theme</span></li>
+<li style="padding: 16px 0; border-bottom: 1px solid #334155; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px"><span class="mono" style="font-size: 14px; color: #ffffff">Names</span><span style="font-size: 16px; line-height: 1.6; color: #cbd5e1">What it shows, not what it does: <span class="mono">moon</span>, not <span class="mono">dark-mode</span></span></li>
+</ul>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #334155">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px"><h2 style="margin: 0; font-size: 28px; color: #ffffff; font-weight: 600">Sizes</h2><span class="mono" style="font-size: 13px; color: #94a3b8">stroke stays 1.5 px at every size</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; color: #e2e8f0"><div style="display: flex; flex-direction: column; align-items: center; gap: 12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v13c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z M12 6.5v13"></path></svg><span class="mono" style="font-size: 13px; color: #94a3b8">16 px</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v13c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z M12 6.5v13"></path></svg><span class="mono" style="font-size: 13px; color: #94a3b8">20 px</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v13c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z M12 6.5v13"></path></svg><span class="mono" style="font-size: 13px; color: #94a3b8">24 px</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v13c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z M12 6.5v13"></path></svg><span class="mono" style="font-size: 13px; color: #94a3b8">32 px</span></div><div style="display: flex; flex-direction: column; align-items: center; gap: 12px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v13c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z M12 6.5v13"></path></svg><span class="mono" style="font-size: 13px; color: #94a3b8">48 px</span></div></div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 112px; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #334155">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px"><h2 style="margin: 0; font-size: 28px; color: #ffffff; font-weight: 600">Usage</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+<div style="padding: 32px; border: 1px solid #334155; border-top: 4px solid #64748b; border-radius: 12px; background: #0f172a; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #94a3b8">do</span><span style="font-size: 17px; line-height: 1.65; color: #e2e8f0">Pair an icon with a visible label. Give every icon-only button an <span class="mono">aria-label</span> and a 44 px target.</span></div>
+<div style="padding: 32px; border: 1px solid #334155; border-top: 4px solid #fb7185; border-radius: 12px; background: #0f172a; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #fb7185">don't</span><span style="font-size: 17px; line-height: 1.65; color: #e2e8f0">Hard-code a color, scale the stroke with the icon, or use an icon as the only way to tell two states apart.</span></div>
+</div>
+</section>
+<section aria-label="Contact" style="border-top: 1px solid #334155; background: #0f172a">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 28px; line-height: 1.2; color: #ffffff; font-weight: 600">Let's talk</h2><p style="margin: 0; font-size: 17px; line-height: 1.65; color: #cbd5e1">Working on a design system? I'm glad to hear from you.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="mailto:mattsteele@outlook.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; background: #e11d48; color: #ffffff; font-weight: 600">Email me</a><a href="https://www.linkedin.com/in/mattwsteele" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; border: 1px solid #94a3b8; color: #e2e8f0">LinkedIn ↗</a></div>
+</div>
+</section>
+<footer>
+<nav aria-label="Footer" class="mono" style="display: flex; flex-direction: column; text-align: center; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em">
+<a href="Work.dc.html" style="padding: 16px; background: #e11d48; color: #ffffff; text-decoration: none">Work</a>
+<a href="About.dc.html" style="padding: 16px; background: #be123c; color: #ffffff; text-decoration: none">About</a>
+<a href="Main.dc.html#notes" style="padding: 16px; background: #64748b; color: #ffffff; text-decoration: none">Notes</a>
+<a href="System.dc.html" style="padding: 16px; background: #475569; color: #ffffff; text-decoration: none">System</a>
+<a href="https://github.com/mattsteele" style="padding: 16px; background: #0f172a; color: #ffffff; text-decoration: none">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/mattwsteele" style="padding: 16px; background: #020617; color: #ffffff; text-decoration: none">LinkedIn ↗</a>
+</nav>
+<p class="mono" style="margin: 0; padding: 20px; text-align: center; font-size: 13px; background: #1e293b; color: #94a3b8"><a href="System.dc.html" style="color: #fb7185">v10.0.0</a> · Built with Next.js + Tailwind · hosted on Cloudflare · <a href="https://westerncode.com/" style="color: inherit">Western Code ↗</a></p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3050}}'>
+class Component extends DCLogic {
+renderVals() {
+return { icons: [{"name": "terminal", "d": "M3.5 5.5h17v13h-17z M7 10l3 2-3 2 M12.5 15h4"}, {"name": "sun", "d": "M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M12 2.5v2 M12 19.5v2 M2.5 12h2 M19.5 12h2 M5.3 5.3l1.4 1.4 M17.3 17.3l1.4 1.4 M5.3 18.7l1.4-1.4 M17.3 6.7l1.4-1.4"}, {"name": "moon", "d": "M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"}, {"name": "menu", "d": "M4 7h16 M4 12h16 M4 17h16"}, {"name": "close", "d": "M6 6l12 12 M18 6L6 18"}, {"name": "arrow-right", "d": "M4 12h15 M13 6l6 6-6 6"}, {"name": "external", "d": "M14 4h6v6 M20 4l-9 9 M18 14v5.5H4.5V6H10"}, {"name": "chevron-down", "d": "M6 9l6 6 6-6"}, {"name": "search", "d": "M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0 M15.5 15.5L20 20"}, {"name": "copy", "d": "M8 8h11.5v11.5H8z M16 8V4.5H4.5V16H8"}, {"name": "check", "d": "M5 12.5l4.5 4.5L19 7.5"}, {"name": "link", "d": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"}, {"name": "rss", "d": "M5 4.5a14.5 14.5 0 0 1 14.5 14.5 M5 10.5a8.5 8.5 0 0 1 8.5 8.5 M5 18.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0"}, {"name": "mail", "d": "M3.5 6h17v12h-17z M3.5 7l8.5 6 8.5-6"}, {"name": "download", "d": "M12 4v11 M7 10.5l5 5 5-5 M4.5 19.5h15"}, {"name": "file", "d": "M6 3.5h8l4 4v13H6z M14 3.5v4h4"}, {"name": "tag", "d": "M3.5 12.5v-8h8l9 9-8 8z M7.5 8a1 1 0 1 0 2 0a1 1 0 1 0-2 0"}, {"name": "calendar", "d": "M4 6h16v14H4z M4 10h16 M8 3.5v4 M16 3.5v4"}, {"name": "layers", "d": "M12 4l8.5 4.5L12 13 3.5 8.5z M3.5 12.5L12 17l8.5-4.5 M3.5 16.5L12 21l8.5-4.5"}, {"name": "docs", "d": "M4 5.5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v13c-3-1-5.5-1-8 1-2.5-2-5-2-8-1z M12 6.5v13"}, {"name": "agent", "d": "M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M3 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M17 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M11 6.8L6 16.3 M13 6.8l5 9.5 M7 18h10"}, {"name": "components", "d": "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"}, {"name": "code", "d": "M8.5 7L3.5 12l5 5 M15.5 7l5 5-5 5 M13.5 5l-3 14"}, {"name": "person", "d": "M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4.5 20a7.5 7.5 0 0 1 15 0"}] };
+}
+}
+</script>
+</body>
+</html>

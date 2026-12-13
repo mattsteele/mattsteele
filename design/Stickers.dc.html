@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sticker sheet — mattsteele.dev</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.mono{font-family:'Geist Mono', ui-monospace, monospace}
+/* motion: tokens */
+:root{--dur-sm:250ms;--dur-md:400ms;--dur-lg:750ms;--ease:cubic-bezier(0.2, 0.7, 0.2, 1)}
+/* footer steps + demo: a 4px bar grows left to right */
+footer nav a,.m-bar{position:relative}
+footer nav a::after,.m-bar::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:rgba(255,255,255,0.55);transition:width var(--dur-md) var(--ease)}
+footer nav a:hover::after,footer nav a:focus-visible::after,.m-bar:hover::after{width:100%}
+/* header nav + demo: the same bar, in the accent */
+nav[aria-label="Main"] a:not([aria-current]),.m-nav{position:relative}
+nav[aria-label="Main"] a:not([aria-current])::after,.m-nav::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#fb7185;transition:width var(--dur-md) var(--ease)}
+nav[aria-label="Main"] a:not([aria-current]):hover::after,nav[aria-label="Main"] a:not([aria-current]):focus-visible::after,.m-nav:hover::after{width:100%}
+/* buttons: the fill wipes in from the left */
+a[style*="min-height: 48px"]{background-image:linear-gradient(to right, rgba(255,255,255,0.18) 50%, transparent 50%) !important;background-size:205% 100% !important;background-position:100% 0 !important;transition:background-position var(--dur-sm) var(--ease)}
+a[style*="min-height: 48px"]:not([style*="font-weight: 600"]){background-image:linear-gradient(to right, rgba(148,163,184,0.2) 50%, transparent 50%) !important}
+a[style*="min-height: 48px"]:hover{background-position:0 0 !important}
+/* text links: a thin underline at rest, a 2px underline grows in on hover */
+section a:not([style*="padding"]):not([style*="min-height"]),.m-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background-image:linear-gradient(currentColor, currentColor);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size var(--dur-sm) var(--ease), color var(--dur-sm) var(--ease)}
+section a:not([style*="padding"]):not([style*="min-height"]):hover,.m-link:hover{background-size:100% 2px;text-decoration-color:transparent}
+/* cards: the edge turns to the accent */
+a[style*="border-radius: 12px"]{transition:border-color var(--dur-sm) var(--ease)}
+a[style*="border-radius: 12px"]:hover{border-color:#fb7185 !important}
+/* page load: the first section fades up */
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#main{animation:fade-up var(--dur-lg) var(--ease) both}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior: auto !important; transition: none !important; animation: none !important}}
+.m-nav-light::after{background:#be123c !important}
+</style>
+</helmet>
+<div style="width: 1600px; box-sizing: border-box; padding: 80px; background: #f8fafc; color: #1e293b; font-family: 'Geist', system-ui, sans-serif; display: flex; flex-direction: column; gap: 96px">
+
+<header style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #e2e8f0; padding-bottom: 40px">
+<p class="mono" style="margin: 0; font-size: 14px; color: #be123c">mattsteele.dev · foundations · v10</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.1; color: #0f172a">Sticker sheet</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #334155; max-width: 900px">Two ramps, one rule: slate for grounds, text, borders and the stepped ladder; rose for the accent. The light theme mirrors the dark one step for step. Every space comes from one 4&nbsp;px scale.</p>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p class="mono" style="margin: 0; font-size: 14px; color: #be123c">01 / color ramps</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #0f172a">Two ramps, nothing else</h2></div>
+<sc-for list="{{ramps}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 17px; font-weight: 600; color: #0f172a">{{r.name}}</span>
+<div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0">
+<sc-for list="{{r.chips}}" as="c" hint-placeholder-count="11">
+<div class="mono" style="height: 120px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-size: 13px; background: {{c.hex}}; color: {{c.ink}}"><span style="font-weight: 700">{{c.step}}</span><span>{{c.hex}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p class="mono" style="margin: 0; font-size: 14px; color: #be123c">02 / theme tokens</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #0f172a">Same names, mirrored values</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569; max-width: 820px">Components only ever use these names. Switching themes swaps the values; nothing else changes.</p></div>
+<div style="border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #ffffff">
+<div class="mono" style="display: grid; grid-template-columns: 220px minmax(0, 1fr) 320px 320px; padding: 14px 24px; background: #f1f5f9; font-size: 13px; color: #475569; gap: 24px"><span>token</span><span>used for</span><span>dark</span><span>light</span></div>
+<sc-for list="{{tokens}}" as="t" hint-placeholder-count="12">
+<div style="display: grid; grid-template-columns: 220px minmax(0, 1fr) 320px 320px; padding: 12px 24px; gap: 24px; align-items: center; border-top: 1px solid #e2e8f0">
+<span class="mono" style="font-size: 14px; color: #0f172a">{{t.name}}</span>
+<span style="font-size: 15px; color: #334155">{{t.use}}</span>
+<span style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #cbd5e1; background: {{t.dark}}"></span><span class="mono" style="font-size: 13px; color: #334155">{{t.darkName}} · {{t.dark}}</span></span>
+<span style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #cbd5e1; background: {{t.light}}"></span><span class="mono" style="font-size: 13px; color: #334155">{{t.lightName}} · {{t.light}}</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p class="mono" style="margin: 0; font-size: 14px; color: #be123c">03 / backgrounds + type</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #0f172a">Headings and paragraphs on both themes</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569; max-width: 820px">Geist for reading, Geist Mono for the name, labels and data. Two weights only: 400 and 600. Self-hosted via Fontsource. The scale includes ui 16 and h2-compact 28.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div style="border-radius: 12px; padding: 48px; display: flex; flex-direction: column; gap: 24px; background: {{th.bg}}; border: 1px solid {{th.border}}">
+<span class="mono" style="font-size: 13px; color: {{th.muted}}">bg · {{th.name}}</span>
+<sc-for list="{{type}}" as="ty" hint-placeholder-count="9">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="mono" style="font-size: 12px; color: {{th.muted}}">{{ty.name}} · {{ty.spec}}</span>
+<sc-if value="{{th.isDark}}" hint-placeholder-val="{{ true }}"><span style="{{ty.css}} color: {{ty.darkColor}}">{{ty.sample}}</span></sc-if>
+<sc-if value="{{th.isLight}}" hint-placeholder-val="{{ false }}"><span style="{{ty.css}} color: {{ty.lightColor}}">{{ty.sample}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p class="mono" style="margin: 0; font-size: 14px; color: #be123c">04 / spacing</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #0f172a">One 4 px scale (Tailwind steps)</h2></div>
+<div style="display: flex; gap: 64px; flex-wrap: wrap">
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{space}}" as="s" hint-placeholder-count="13">
+<div style="display: grid; grid-template-columns: 120px 80px minmax(0, 1fr); align-items: center; gap: 16px">
+<span class="mono" style="font-size: 14px; color: #0f172a">{{s.token}}</span>
+<span class="mono" style="font-size: 14px; color: #475569">{{s.px}} px</span>
+<span style="height: 16px; background: #fb7185; border-radius: 2px; width: {{s.px}}px"></span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 17px; font-weight: 600; color: #0f172a">Radius + lines</span>
+<div style="display: flex; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="width: 96px; height: 64px; border: 1px solid #94a3b8; border-radius: 8px"></span><span class="mono" style="font-size: 13px; color: #475569">radius-sm 8</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="width: 96px; height: 64px; border: 1px solid #94a3b8; border-radius: 12px"></span><span class="mono" style="font-size: 13px; color: #475569">radius-md 12</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="width: 96px; height: 40px; border: 1px solid #94a3b8; border-radius: 999px"></span><span class="mono" style="font-size: 13px; color: #475569">radius-pill</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="width: 96px; height: 64px; border-top: 1px solid #94a3b8; border-bottom: 2px solid #e11d48"></span><span class="mono" style="font-size: 13px; color: #475569">1 px rule · 2 px active</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">No shadows. Depth comes from the surface token and 1 px borders. Touch targets are at least 44 px; buttons are 48 px tall.</p>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p class="mono" style="margin: 0; font-size: 14px; color: #be123c">05 / vertical rhythm</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #0f172a">Padding and margins, top to bottom</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #475569; max-width: 820px">Spacing lives on containers as padding and gap, never as margins on text. Rose bands mark the space; desktop values first, phone in brackets.</p></div>
+<div style="display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start">
+<div style="flex: 1 1 720px; border-radius: 12px; overflow: hidden; background: #1e293b; color: #e2e8f0">
+<div class="mono" style="height: 56px; background: rgba(251,113,133,0.22); display: flex; align-items: center; padding: 0 24px; font-size: 13px; color: #fda4af">section padding-top · space-28 = 112 (space-14 = 56)</div>
+<div style="padding: 0 48px"><p class="mono" style="margin: 0; font-size: 14px; color: #fb7185">label</p></div>
+<div class="mono" style="height: 12px; background: rgba(251,113,133,0.22); margin: 0 48px; font-size: 10px; color: #fda4af; padding-left: 8px; line-height: 12px">12</div>
+<div style="padding: 0 48px"><h3 style="margin: 0; font-size: 40px; line-height: 1.15; color: #ffffff">Section heading</h3></div>
+<div class="mono" style="height: 40px; background: rgba(251,113,133,0.22); margin: 0 48px; display: flex; align-items: center; padding-left: 8px; font-size: 13px; color: #fda4af">header → content · space-10 = 40 (32)</div>
+<div style="padding: 0 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="border: 1px solid #334155; border-radius: 12px; background: #0f172a; display: flex; flex-direction: column">
+<div class="mono" style="height: 32px; background: rgba(251,113,133,0.22); font-size: 12px; color: #fda4af; padding-left: 8px; line-height: 32px">card padding · 32 (24)</div>
+<div style="padding: 0 32px; display: flex; flex-direction: column; gap: 16px"><span style="font-size: 22px; font-weight: 600; color: #ffffff">Card title</span><span style="font-size: 17px; line-height: 1.65; color: #cbd5e1">Inside a card, every gap is 16.</span></div>
+<div style="height: 32px; background: rgba(251,113,133,0.22)"></div>
+</div>
+<div style="border: 1px solid #334155; border-radius: 12px; background: #0f172a; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fda4af">
+<span class="mono" style="font-size: 13px">← grid gap · space-6 = 24 (16)</span>
+</div>
+</div>
+<div class="mono" style="height: 56px; background: rgba(251,113,133,0.22); display: flex; align-items: center; padding: 0 24px; font-size: 13px; color: #fda4af; margin-top: 0">section padding-bottom · 112 (56) · next section starts here</div>
+</div>
+<div style="flex: 1 1 420px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; overflow: hidden">
+<sc-for list="{{rhythm}}" as="r" hint-placeholder-count="9">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 72px 56px; gap: 12px; padding: 12px 20px; border-top: 1px solid #e2e8f0; align-items: center">
+<span style="font-size: 15px; color: #334155">{{r.what}}</span>
+<span class="mono" style="font-size: 14px; color: #0f172a; text-align: right">{{r.desk}}</span>
+<span class="mono" style="font-size: 14px; color: #475569; text-align: right">{{r.phone}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p class="mono" style="margin: 0; font-size: 14px; color: #be123c">06 / components</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #0f172a">Every piece, in both themes</h2></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div style="border-radius: 12px; overflow: hidden; border: 1px solid {{th.border}}; background: {{th.bg}}; color: {{th.text}}">
+<div style="padding: 40px; display: flex; flex-direction: column; gap: 40px">
+<span class="mono" style="font-size: 13px; color: {{th.muted}}">{{th.name}} theme</span>
+
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: {{th.muted}}">button / link</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font-weight: 600; text-decoration: none; background: {{th.accentFill}}; color: #ffffff">Primary</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; text-decoration: none; border: 1px solid {{th.borderStrong}}; color: {{th.text}}">Secondary</a>
+<a href="#" style="font-size: 16px; color: {{th.accentText}}">Text link →</a>
+</div></div>
+
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: {{th.muted}}">nav · icon button · tags</span>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">
+<a href="#" style="text-decoration: none; color: {{th.text}}">Work</a>
+<a href="#" style="text-decoration: none; padding-bottom: 4px; color: {{th.strong}}; border-bottom: 2px solid {{th.accentFill}}">About</a>
+<button aria-label="Switch theme" style="width: 44px; height: 44px; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; border: 1px solid {{th.border}}; color: {{th.text}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+<span class="mono" style="font-size: 12px; border-radius: 999px; padding: 4px 10px; border: 1px solid {{th.borderStrong}}; color: {{th.text}}">docs</span>
+<span class="mono" style="font-size: 12px; border-radius: 999px; padding: 4px 10px; border: 1px solid {{th.borderStrong}}; color: {{th.text}}">ai</span>
+</div></div>
+
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: {{th.muted}}">card</span>
+<div style="padding: 32px; border-radius: 12px; display: flex; flex-direction: column; gap: 16px; background: {{th.surface}}; border: 1px solid {{th.border}}">
+<span class="mono" style="font-size: 13px; color: {{th.accentText}}">02 · libraries</span>
+<span style="font-size: 22px; line-height: 1.3; font-weight: 600; color: {{th.strong}}">Building what product teams build on</span>
+<span style="font-size: 17px; line-height: 1.65; color: {{th.text}}">Review standards, versioning and the contribution model.</span>
+</div></div>
+
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: {{th.muted}}">stat · list row</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 12px; overflow: hidden; background: {{th.surface}}; border: 1px solid {{th.border}}">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 36px; color: {{th.strong}}">since 2020</span><span style="font-size: 15px; color: {{th.muted}}">in design systems</span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 4px; border-left: 1px solid {{th.border}}"><span class="mono" style="font-size: 36px; color: {{th.strong}}">[N]</span><span style="font-size: 15px; color: {{th.muted}}">components</span></div>
+</div>
+<a href="#" style="padding: 20px 0; display: flex; gap: 24px; align-items: baseline; text-decoration: none; border-top: 1px solid {{th.border}}; border-bottom: 1px solid {{th.border}}"><span class="mono" style="font-size: 13px; color: {{th.muted}}">[DATE]</span><span style="font-size: 19px; color: {{th.strong}}">Keeping docs in step with the code</span></a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: {{th.muted}}">chapter card</span>
+<div style="padding: 28px; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; background: {{th.surface}}; border: 1px solid {{th.border}}; border-top: 4px solid {{th.accentFill}}">
+<span class="mono" style="font-size: 13px; color: {{th.accentText}}">04 · 2020–now</span>
+<span style="font-size: 20px; font-weight: 600; color: {{th.strong}}">Building the system, with the team</span>
+<span style="font-size: 15px; line-height: 1.6; color: {{th.text}}">Senior Software Engineer · design systems team</span>
+</div></div>
+</div>
+
+<div class="mono" style="display: flex; flex-direction: column; text-align: center; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em">
+<sc-for list="{{th.ladder}}" as="l" hint-placeholder-count="6">
+<span style="padding: 12px; background: {{l.bg}}; color: {{l.ink}}">{{l.label}}</span>
+</sc-for>
+<span style="padding: 14px; text-transform: none; letter-spacing: 0; background: {{th.bg}}; color: {{th.muted}}">colophon · bg + text-muted · v10.0.0</span>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569; max-width: 980px">The stepped ladder is the site's signature (option F): two rose steps flowing into muted slate blue, in both themes. Dark mode is the same walk, deeper. Every label passes 4.5:1.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p class="mono" style="margin: 0; font-size: 14px; color: #be123c">07 / motion</p><h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #0f172a">Hover states, timed</h2></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #334155; max-width: 900px">Three durations and one easing. The growing bar has been on this site since v7 (2015); it carries over to the footer and the header nav. Under prefers-reduced-motion every state appears instantly.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="padding: 32px; border-radius: 12px; background: #1e293b; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<p class="mono" style="margin: 0; font-size: 13px; color: #fb7185">dark · hover to try</p>
+<a href="#" class="m-bar mono" style="display: block; width: 100%; box-sizing: border-box; padding: 12px; text-align: center; background: #e11d48; color: #ffffff; text-decoration: none; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em">footer step · 400ms</a>
+<a href="#" class="m-nav" style="color: #e2e8f0; text-decoration: none">Nav link · 400ms</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; background: #e11d48; color: #ffffff; font-weight: 600">Button · 250ms</a>
+<span style="color: #cbd5e1">A <a href="#" class="m-link" style="color: #fb7185">text link</a> · 250ms</span>
+</div>
+<div style="padding: 32px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<p class="mono" style="margin: 0; font-size: 13px; color: #be123c">light · hover to try</p>
+<a href="#" class="m-bar mono" style="display: block; width: 100%; box-sizing: border-box; padding: 12px; text-align: center; background: #e11d48; color: #ffffff; text-decoration: none; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em">footer step · 400ms</a>
+<a href="#" class="m-nav m-nav-light" style="color: #1e293b; text-decoration: none">Nav link · 400ms</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; background: #be123c; color: #ffffff; font-weight: 600">Button · 250ms</a>
+<span style="color: #334155">A <a href="#" class="m-link" style="color: #be123c">text link</a> · 250ms</span>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":7100}}'>
+class Component extends DCLogic {
+renderVals() {
+const g = [['50','#f8fafc'],['100','#f1f5f9'],['200','#e2e8f0'],['300','#cbd5e1'],['400','#94a3b8'],['500','#64748b'],['600','#475569'],['700','#334155'],['800','#1e293b'],['900','#0f172a'],['950','#020617']];
+const r = [['50','#fff1f2'],['100','#ffe4e6'],['200','#fecdd3'],['300','#fda4af'],['400','#fb7185'],['500','#f43f5e'],['600','#e11d48'],['700','#be123c'],['800','#9f1239'],['900','#881337'],['950','#4c0519']];
+const sl = [['50','#f8fafc'],['100','#f1f5f9'],['200','#e2e8f0'],['300','#cbd5e1'],['400','#94a3b8'],['500','#64748b'],['600','#475569'],['700','#334155'],['800','#1e293b'],['900','#0f172a'],['950','#020617']];
+const chips = (list, darkFrom) => list.map(([step, hex], i) => ({ step, hex, ink: i < darkFrom ? '#0f172a' : '#ffffff' }));
+const dark = { name: 'dark', isDark: true, isLight: false, bg: '#1e293b', surface: '#0f172a', inverse: '#020617', inverseText: '#94a3b8', border: '#334155', borderStrong: '#94a3b8', text: '#e2e8f0', strong: '#ffffff', muted: '#94a3b8', accentText: '#fb7185', accentFill: '#e11d48', ladder: [['Work','#e11d48','#ffffff'],['About','#be123c','#ffffff'],['Notes','#64748b','#ffffff'],['System','#475569','#ffffff'],['GitHub ↗','#0f172a','#ffffff'],['LinkedIn ↗','#020617','#ffffff']].map(([label,bg,ink])=>({label,bg,ink})) };
+const light = { name: 'light', isDark: false, isLight: true, bg: '#ffffff', surface: '#f1f5f9', inverse: '#1e293b', inverseText: '#e2e8f0', border: '#e2e8f0', borderStrong: '#475569', text: '#1e293b', strong: '#0f172a', muted: '#475569', accentText: '#be123c', accentFill: '#be123c', ladder: [['Work','#e11d48','#ffffff'],['About','#be123c','#ffffff'],['Notes','#64748b','#ffffff'],['System','#475569','#ffffff'],['GitHub ↗','#334155','#ffffff'],['LinkedIn ↗','#1e293b','#ffffff']].map(([label,bg,ink])=>({label,bg,ink})) };
+const tok = (name, use, darkName, d, lightName, l) => ({ name, use, darkName, dark: d, lightName, light: l });
+const sans = "font-family: 'Geist', system-ui, sans-serif;";
+const mono = "font-family: 'Geist Mono', ui-monospace, monospace;";
+const ty = (name, spec, css, sample, dc, lc) => ({ name, spec, css, sample, darkColor: dc, lightColor: lc });
+return {
+ramps: [{ name: 'Slate: grounds, text, borders and the ladder', chips: chips(sl, 5) }, { name: 'Rose: accent', chips: chips(r, 6) }],
+tokens: [
+tok('bg', 'Page background', 'slate-800', '#1e293b', 'white', '#ffffff'),
+tok('surface', 'Cards, panels, bands', 'slate-900', '#0f172a', 'slate-100', '#f1f5f9'),
+tok('surface-inverse', 'Inverse panels (rare)', 'slate-950', '#020617', 'slate-800', '#1e293b'),
+tok('border', 'Rules, card edges', 'slate-700', '#334155', 'slate-200', '#e2e8f0'),
+tok('border-strong', 'Control edges: secondary button, tags, toggle (≥3:1)', 'slate-400', '#94a3b8', 'slate-600', '#475569'),
+tok('text', 'Body copy', 'slate-200', '#e2e8f0', 'slate-800', '#1e293b'),
+tok('text-strong', 'Headings, numbers', 'white', '#ffffff', 'slate-900', '#0f172a'),
+tok('text-muted', 'Captions, dates, labels', 'slate-400', '#94a3b8', 'slate-600', '#475569'),
+tok('accent-text', 'Section labels, links', 'rose-400', '#fb7185', 'rose-700', '#be123c'),
+tok('accent-fill', 'Primary button, active marks', 'rose-600', '#e11d48', 'rose-700', '#be123c'),
+tok('on-accent', 'Text on accent-fill', 'white', '#ffffff', 'white', '#ffffff'),
+tok('focus-ring', 'Keyboard focus outline, 2 px', 'rose-400', '#fb7185', 'rose-700', '#be123c'),
+tok('ladder-1', 'Stepped ladder, top step', 'rose-600', '#e11d48', 'rose-600', '#e11d48'),
+tok('ladder-2', 'Stepped ladder', 'rose-700', '#be123c', 'rose-700', '#be123c'),
+tok('ladder-3', 'Stepped ladder', 'slate-500', '#64748b', 'slate-500', '#64748b'),
+tok('ladder-4', 'Stepped ladder', 'slate-600', '#475569', 'slate-600', '#475569'),
+tok('ladder-5', 'Stepped ladder', 'slate-900', '#0f172a', 'slate-700', '#334155'),
+tok('ladder-6', 'Stepped ladder, bottom step', 'slate-950', '#020617', 'slate-800', '#1e293b')
+],
+themes: [dark, light],
+type: [
+ty('display', 'mono 96 / 1.0 · 400 · caps · tracking −0.04em · word gap −0.3em', mono + ' font-size: 72px; line-height: 1; text-transform: uppercase; letter-spacing: -0.04em; word-spacing: -0.3em;', 'Matt Steele', '#ffffff', '#0f172a'),
+ty('h1', 'sans 56 / 1.1 · 600', sans + ' font-size: 48px; line-height: 1.1; font-weight: 600;', 'Most of my work is internal', '#ffffff', '#0f172a'),
+ty('h2', 'sans 40 / 1.15 · 600', sans + ' font-size: 40px; line-height: 1.15; font-weight: 600;', 'How the work gets done', '#ffffff', '#0f172a'),
+ty('h2-compact', 'sans 28 / 1.2 · 600', sans + ' font-size: 28px; line-height: 1.2; font-weight: 600;', 'Steering files', '#ffffff', '#0f172a'),
+ty('h3', 'sans 22 / 1.3 · 600', sans + ' font-size: 22px; line-height: 1.3; font-weight: 600;', 'Libraries + documentation', '#ffffff', '#0f172a'),
+ty('lead', 'sans 20 / 1.6', sans + ' font-size: 20px; line-height: 1.6;', 'Building the components and standards product teams build on.', '#e2e8f0', '#1e293b'),
+ty('body', 'sans 17 / 1.65', sans + ' font-size: 17px; line-height: 1.65;', 'Helping build the libraries and documentation that product teams across the company depend on.', '#e2e8f0', '#1e293b'),
+ty('ui', 'sans 16 / 1.5', sans + ' font-size: 16px; line-height: 1.5;', 'Nav links, buttons, inline links', '#e2e8f0', '#1e293b'),
+ty('small', 'sans 15 / 1.6', sans + ' font-size: 15px; line-height: 1.6;', 'Senior Software Engineer · Denver area', '#94a3b8', '#475569'),
+ty('label', 'mono 14 / 1.4', mono + ' font-size: 14px; line-height: 1.4;', '01 / what I work on', '#fb7185', '#be123c'),
+ty('caption', 'mono 13 / 1.4', mono + ' font-size: 13px; line-height: 1.4;', '[DATE] · process', '#94a3b8', '#475569')
+],
+space: [['space-1',4],['space-2',8],['space-3',12],['space-4',16],['space-5',20],['space-6',24],['space-8',32],['space-10',40],['space-12',48],['space-14',56],['space-16',64],['space-20',80],['space-24',96],['space-28',112]].map(([token, px]) => ({ token, px })),
+rhythm: [
+{ what: 'Section padding, top + bottom', desk: '112', phone: '56' },
+{ what: 'Label → heading', desk: '12', phone: '12' },
+{ what: 'Heading → intro paragraph', desk: '16', phone: '12' },
+{ what: 'Section header → content', desk: '40', phone: '32' },
+{ what: 'Grid gap between cards', desk: '24', phone: '16' },
+{ what: 'Card padding', desk: '32', phone: '24' },
+{ what: 'Gaps inside a card', desk: '16', phone: '12' },
+{ what: 'Paragraph → paragraph', desk: '24', phone: '20' },
+{ what: 'Page side padding', desk: '32', phone: '20' }
+],
+};
+}
+}
+</script>
+</body>
+</html>
