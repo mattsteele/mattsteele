@@ -1,0 +1,60 @@
+import { Container } from "@/components/container";
+import { SectionHeading } from "@/components/section-heading";
+import { TextLink } from "@/components/text-link";
+
+const CHAPTERS = [
+	{
+		when: "BFA",
+		title: "Design background",
+		text: "Traditional design training that still shapes how I work.",
+	},
+	{
+		when: "2013–2017",
+		title: "Agency and client work",
+		text: "Agency web development, ending as a senior web developer at Clover Partners.",
+	},
+	{
+		when: "2017–now",
+		title: "In-house, at enterprise scale",
+		text: "Three years of design, prototype, test, repeat. Then design systems since 2020: components, documentation, icons and AI workflows.",
+		isCurrent: true,
+	},
+];
+
+export function Timeline() {
+	return (
+		<section>
+			<Container className="grid gap-8 pt-section lg:grid-cols-4 lg:gap-12">
+				<div className="flex flex-col items-start gap-5">
+					<SectionHeading label="a brief timeline" title="The short version">
+						A traditional design background, and most of a career in
+						engineering. That&apos;s why I sit where the two meet.
+					</SectionHeading>
+					<TextLink href="/about/" arrow>
+						The full story
+					</TextLink>
+				</div>
+				<ol className="self-start border-l border-border lg:col-span-3">
+					{CHAPTERS.map(({ when, title, text, isCurrent }) => (
+						<li
+							key={when}
+							className="flex flex-col gap-1 pb-6 pl-5 last:pb-0 md:flex-row md:items-baseline md:gap-12 md:pb-8 md:pl-8"
+						>
+							<p
+								className={`shrink-0 font-mono text-caption md:w-28 md:text-label ${isCurrent ? "text-accent-text" : "text-text-muted"}`}
+							>
+								{when}
+							</p>
+							<div className="flex flex-col gap-1">
+								<h3 className="text-body font-semibold text-text-strong md:text-lead">
+									{title}
+								</h3>
+								<p className="text-ui text-text-muted">{text}</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</Container>
+		</section>
+	);
+}
