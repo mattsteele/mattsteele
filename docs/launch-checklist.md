@@ -24,7 +24,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Email address for the contact band and About (mattsteele@outlook.com)
 - [x] LinkedIn and GitHub URLs (footer ladder, contact band)
 - [x] Career chapters with dates: agency and client work 2013–2017 (Q Digital Studio, Brand Iron, Clover Partners), in-house at enterprise scale since 2017
-- [x] Tenure copy: "10+ years in software" (history starts 2013)
+- [x] Tenure copy: "10+ years in software engineering" (history starts 2013)
 - [x] Earlier work dated: all five sites are from Clover Partners, 2016–2017 (stated once in the section intro)
 - [x] Western Code kept as a low-key link in the colophon line (westerncode.com)
 - [x] Company scale described as "enterprise", not "Fortune 100"
@@ -38,7 +38,8 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Motion: hover states and tokens (250 / 400 / 750 ms), off under reduced motion
 - [ ] Design-background chapter: one or two sentences (About card 01). Possible material: the move from TV/video to the web ("A note to those making a career change", spring 2013; the 2012 site said "I work in video and Web")
 - [ ] Steering-AI case study written: problem, approach, a verifiable outcome; Method diagram labels matched to your real setup
-- [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat"
+- [x] Home page built (2026-12-13), except the notes below
+- [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat". Then, in `src/components/home/notes-list.tsx`, link each to its post and add the dates
 - [ ] Designs still to mock up (both themes): case study page, Notes index + post template, /resume/, 404, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
 - [ ] Update the /system/agents board to match the real files: North Star (now seven rules, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
@@ -117,7 +118,7 @@ Old versions live in git history only. No archive subdomain: the old site is not
 - Tags during the build: pre-releases on `v10` as milestones land, e.g. `v10.0.0-alpha.1` (scaffold + tokens), `v10.0.0-beta.1` (every page built), `v10.0.0-rc.1` (content final, quality numbers in).
 - Launch: merge `v10` into `main`, tag `v10.0.0`, delete `v10`.
 - After launch: trunk-based on `main`. Tag each release `v10.x.y` with a changelog entry.
-- First steps on `v10` (all done 2026-12-13; the Home page is next): remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'`, `distDir: 'dist'` and `trailingSlash: true`, add `.next/` to `.gitignore`, confirm the build writes `dist/`, then tokens and the shell.
+- First steps on `v10` (all done 2026-12-13): remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'`, `distDir: 'dist'` and `trailingSlash: true`, add `.next/` to `.gitignore`, confirm the build writes `dist/`, then tokens and the shell.
 - Cloudflare during the build (decided 2026-12-13): one Pages project. Build `npm run build`, output `dist` for every branch, so `main` keeps deploying v9 and `v10` gets a preview at `<branch>.mattsteele.pages.dev`. Preview branches: custom, include `*`, exclude `archive/*`. Variables: `PUBLIC_GA_ID` (v9) and `NEXT_PUBLIC_GA_ID` (v10), same value. At launch: merge `v10` into `main`; no settings change. (A second Pages project was planned first but dropped: the dashboard's Create menu no longer offers Pages directly, and `distDir` makes it unnecessary.)
 - Content Security Policy (decided 2026-12-13): hashes per page, added after each build by `scripts/add-csp.mjs`. Details in `.steering/release.md`.
 - Handoff package built 2026-12-13: `CLAUDE.md`, `docs/`, `design/` (unzip at the repo root on the `v10` branch).

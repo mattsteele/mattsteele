@@ -35,10 +35,16 @@
 - `ButtonLink` is a link that looks like a button: `primary` (one per group) or `secondary`, 48 px tall.
 - Links to another site end with `ExternalArrow`, which screen readers skip. They open in the same tab.
 
+## Page sections
+
+- `SectionHeading` is the small mono label, the `h2` and an optional intro. `TextLink` is for links in or near text; pass `arrow` for "All notes →".
+- Home's sections are in `src/components/home/`, in page order in `src/app/page.tsx`.
+- The system stack is one image to screen readers (`role="img"` with a label). If its steps change, change the label too.
+
 ## Footer ladder
 
 - The ladder is the footer only. One per page.
 - Six steps, rose into slate: Work, About, Notes, System, GitHub, LinkedIn. White labels.
 - A 4 px bar grows along the step on hover and on keyboard focus.
 - The focus ring is white and 8 px inside the step, because the steps touch and would cover an outside ring.
-- The colophon sits under it: version (from `package.json`, links to /system), "Built with Next.js + Tailwind · hosted on Cloudflare" (phones: "Next.js + Tailwind · Cloudflare"), and the Western Code link.
+- The colophon sits under it: version (from `package.json`, links to /system), "Built with Next.js + Tailwind · hosted on Cloudflare", and the Western Code link.

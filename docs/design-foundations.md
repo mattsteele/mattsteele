@@ -44,7 +44,7 @@ Two rose steps flowing into slate, both themes; dark is the same walk, deeper. O
 
 ## Type — Geist + Geist Mono (chosen 2026-12-12)
 Geist for reading; Geist Mono for the name, labels, dates and the ladder. Weights 400 and 600. Self-host with `next/font` (the `geist` package: `geist/font/sans`, `geist/font/mono`), so the fonts ship with the build and no request goes to a font CDN.
-display mono 96/1.0 caps, weight 400 (phone 48), tracking −0.04em, word-spacing −0.3em (chosen 2026-12-12 so the name doesn't look loose; see the Name lockup board) · h1 56/1.1 (phone 40) · h2 40/1.15 (phone 28) · h2-compact 28/1.2 · h3 22/1.3 (phone 20) · lead 20/1.6 · body 17/1.65 · ui 16/1.5 · small 15/1.6 · label mono 14 · caption mono 13
+display mono 96/1.0 caps, weight 400 (phone 48), tracking −0.04em, word-spacing −0.3em (chosen 2026-12-12 so the name doesn't look loose; see the Name lockup board) · h1 56/1.1 (phone 40) · h2 40/1.15 (phone 28) · h2-compact 28/1.2 · h3 22/1.3 (phone 20) · intro 28/1.4 (phone 20/1.5, Home hero, added 2026-12-13) · lead 20/1.6 · body 17/1.65 · ui 16/1.5 · small 15/1.6 · label mono 14 · caption mono 13
 
 ## Spacing and rhythm
 4 px scale (Tailwind steps): 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 112. Radius 8 / 12 / pill. No shadows; 1 px borders.
@@ -77,7 +77,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 ## Positioning and copy decisions
 - Title is "Senior Software Engineer" (on the design systems team). "Design engineer" is self-description only.
 - Engineer by trade, designer by training: mostly engineering with a traditional design background (BFA). Never say "art school"; never state proportions.
-- Tenure: "10+ years in software", "with my current company since 2017". Career chapters: BFA · agency and client work 2013–2017 (Q Digital Studio, Brand Iron, Clover Partners; Brand Iron listed, never featured) · in-house prototyping 2017–2020 (design, prototype, test, repeat) · design systems 2020–now.
+- Tenure: "10+ years in software engineering", "with my current company since 2017". Career chapters: BFA · agency and client work 2013–2017 (Q Digital Studio, Brand Iron, Clover Partners; Brand Iron listed, never featured) · in-house prototyping 2017–2020 (design, prototype, test, repeat) · design systems 2020–now.
 - Scale: "enterprise", never "Fortune 100".
 - Employer: never named on the site (only on /resume/). Use "a large enterprise", "private company repositories", "my current company", "In-house, at enterprise scale".
 - The team collectively owns every part of the system. Never say "I own". His work leans toward documentation and icons ("much of my work goes into…"); components are built with the team. Developer experience (DX) and tooling are core.
@@ -89,6 +89,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 ## Page decisions (2026-12-12)
 - No stats bar, no colleague quotes. Credibility lives in the headline, career copy, the case study, the public repo and published quality numbers.
 - Home: hero (system stack as an outlined, stepped diagram) · what I work on · the short version (timeline) · notes (2 launch posts) · contact.
+- Phones show the same copy as desktop (decided 2026-12-13). The phone boards have shorter text in places; the desktop boards win.
 - Section labels are bare mono words (no numbers). AI is named in the Home headline, the case study and /system/agents; not in the contact band.
 - Work: featured case study (steering AI), Notes on how I work (cards that link into /notes; one content type, no /work/[slug]), Built in public (2×2, incl. GitHub source), Earlier work (Clover Partners 2016–2017; old URLs 301 here).
 - About: intro, sketchbook (Design, by hand), career chapters, How I work with people, What I bring (9 items).
