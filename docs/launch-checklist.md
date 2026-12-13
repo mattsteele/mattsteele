@@ -45,7 +45,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
 - [ ] Update the boards with the tokens added in the build: white focus ring on the footer ladder and the new color names (see `docs/design-foundations.md`)
 - [x] Accessibility check: axe runs on every page in both themes (`npm test`, done 2026-12-13)
-- [ ] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard. The old rule in `_redirects` never worked: www serves a copy of the site
+- [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
 - [ ] Replace v9's `public/robots.txt`, which hides /work/ and /resume/, with `app/robots.ts` and the new sitemap
 - [ ] Social sharing tags (Open Graph) on every page
 - [ ] Site repo public on GitHub; point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
