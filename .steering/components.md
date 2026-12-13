@@ -44,6 +44,16 @@
 - Note titles and links are in `src/lib/notes.ts`, shared by Home and Work.
 - The system stack and the review loop are each one image to screen readers (`role="img"` with a label). If the steps change, change the label too.
 
+## System page
+
+- `src/lib/tokens.ts` reads the token file during the build, so the swatches, the token count and the durations on /system are always right. The spacing bars and the component list are written by hand.
+- The motion samples are the real components.
+- A new shared component gets a row in `src/components/system/component-list.tsx`.
+
+## Images
+
+- Import images from `src/assets/` and show them with `next/image`. Nothing resizes them, so save them as WebP at twice the size they are shown.
+
 ## Footer ladder
 
 - The ladder is the footer only. One per page.

@@ -55,13 +55,15 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Replace v9's `public/robots.txt`, which hides /work/ and /resume/, with `app/robots.ts` and the new sitemap
 - [ ] Social sharing tags (Open Graph) on every page
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
-- [ ] Every bare page replaced with the real one (case study, Notes, System, Icons, Steering files, Résumé), then delete `src/components/bare-page.tsx`
+- [ ] Every bare page replaced with the real one (case study, Notes, Icons, Steering files, Résumé), then delete `src/components/bare-page.tsx`
 - [ ] Icon set finalized (redraw or approve the 24), SVG zip built
 - [ ] Self-portrait drawn by you (About), plus 2–4 sketches or process images for the About sketchbook. Then delete `src/components/image-placeholder.tsx`
+- [x] /system built (2026-12-13), except the items below
+- [ ] Release date filled in on /system: intro, quality and changelog
 - [ ] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release
 - [ ] Résumé: keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
 - [x] 301 redirects from `/work/<old-project>/` to `/work#earlier-work`
-- [ ] v9 card on /system links to `archive/v9` (branch pushed before the build)
+- [x] v9 card on /system links to `archive/v9` (works for visitors once the repo is public)
 - [ ] Employer's social media / outside-publication policy checked for the case study, posts and About copy
 - [ ] North Star pass: tokens only, both themes, WCAG 2.2 AA, latest stable deps, docs + changelog updated
 
