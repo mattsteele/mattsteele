@@ -114,7 +114,7 @@ Old versions live in git history only. No archive subdomain: the old site is not
 - After launch: trunk-based on `main`. Tag each release `v10.x.y` with a changelog entry.
 - First steps on `v10` (scaffold done 2026-12-13; tokens and the shell are next): remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'`, `distDir: 'dist'` and `trailingSlash: true`, add `.next/` to `.gitignore`, confirm the build writes `dist/`, then tokens and the shell.
 - Cloudflare during the build (decided 2026-12-13): one Pages project. Build `npm run build`, output `dist` for every branch, so `main` keeps deploying v9 and `v10` gets a preview at `<branch>.mattsteele.pages.dev`. Preview branches: custom, include `*`, exclude `archive/*`. Variables: `PUBLIC_GA_ID` (v9) and `NEXT_PUBLIC_GA_ID` (v10), same value. At launch: merge `v10` into `main`; no settings change. (A second Pages project was planned first but dropped: the dashboard's Create menu no longer offers Pages directly, and `distDir` makes it unnecessary.)
-- Open decision for the build: Content Security Policy. v9 hashed its inline scripts; Next.js static export inlines page-specific scripts, so a hash list isn't practical. Choose between `'unsafe-inline'` for `script-src` (rest kept strict) or per-build hash generation.
+- Content Security Policy (decided 2026-12-13): hashes per page, added after each build by `scripts/add-csp.mjs`. Details in `.steering/release.md`.
 - Handoff package built 2026-12-13: `CLAUDE.md`, `docs/`, `design/` (unzip at the repo root on the `v10` branch).
 
 ## Home sections (launch)

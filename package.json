@@ -5,7 +5,7 @@
 	"private": true,
 	"scripts": {
 		"dev": "next dev",
-		"build": "next build",
+		"build": "next build && node scripts/add-csp.mjs",
 		"check": "npm run lint && npm run check:tokens && npm run format:check && npm run build",
 		"check:tokens": "node scripts/check-tokens.mjs",
 		"lint": "eslint .",
