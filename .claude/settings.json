@@ -11,8 +11,6 @@
       "Bash(git add *)"
     ],
     "deny": [
-      "Bash(git push)",
-      "Bash(git push *)",
       "Bash(git merge)",
       "Bash(git merge *)",
       "Bash(git rebase)",
