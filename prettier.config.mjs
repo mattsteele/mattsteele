@@ -1,10 +1,7 @@
-export default {
+const config = {
 	useTabs: true,
-	plugins: ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
-	overrides: [
-		{
-			files: "*.astro",
-			options: { parser: "astro" },
-		},
-	],
+	plugins: ["prettier-plugin-tailwindcss"],
+	tailwindStylesheet: "./src/app/globals.css",
 };
+
+export default config;

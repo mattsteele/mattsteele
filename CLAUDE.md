@@ -30,15 +30,16 @@ Personal site of Matt Steele, Senior Software Engineer on an enterprise design s
 
 ## Commands
 
-To be confirmed once the app is scaffolded; expected:
-
 ```sh
-npm run dev       # local dev server
-npm run build     # static export to dist/
-npm run lint      # ESLint
-npm run format    # Prettier
-npx serve dist    # check the exported build locally (trailing slashes, 404)
+npm run dev           # local dev server (localhost:3000)
+npm run build         # static export to dist/
+npm run lint          # ESLint
+npm run format        # Prettier, writes changes
+npm run format:check  # Prettier, check only
+npx serve dist        # check the exported build locally (trailing slashes, 404)
 ```
+
+`npm run dev` also writes to `dist/` (in `dist/dev`), so run a fresh `npm run build` before checking the export.
 
 ## Package management (carried over from v9)
 
@@ -80,7 +81,6 @@ v9 used SHA-256 hashes for its six inline scripts instead of `'unsafe-inline'`. 
 ## Git workflow
 
 - `main` serves the live site (v9 until launch). Never commit to `main` directly.
-- Before the first scaffold commit, add `.next/` to `.gitignore` (`dist/` is already ignored).
 - `v10` is the integration branch for the new site. Work happens on short task branches off `v10`, named by type: `feat/tokens`, `feat/footer-ladder`, `fix/…`, `docs/…`, `chore/…`. One task per branch, one Claude session per branch.
 - Commit messages in Conventional Commits style (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`). They feed the changelog on /system.
 - Claude commits on task branches. Claude never pushes, merges, tags, rebases shared branches or force-pushes. Matt opens and merges pull requests into `v10`.
