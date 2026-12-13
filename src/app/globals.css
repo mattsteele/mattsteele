@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* The class on <html> wins. Without one, the system setting decides. */
+@custom-variant dark {
+	&:where(.dark, .dark *) {
+		@slot;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		&:where(:root:not(.light), :root:not(.light) *) {
+			@slot;
+		}
+	}
+}
+
 /*
  * The token file: the only place raw values are allowed.
  * Reference: docs/design-foundations.md. Rules: .steering/tokens.md.
@@ -133,7 +146,7 @@
 
 	/* Space by purpose: phone values here, wider screens below. */
 	--spacing-section: 3.5rem;
-	--spacing-page: 1.25rem;
+	--spacing-gutter: 1.25rem;
 	--spacing-content: 2rem;
 	--spacing-grid: 1rem;
 	--spacing-card: 1.5rem;
@@ -141,6 +154,7 @@
 	--spacing-target: 2.75rem;
 	--spacing-icon: 1.125rem;
 
+	/* Widths. Never reuse a --spacing name: max-w-* would pick the space. */
 	--container-*: initial;
 	--container-page: 75rem;
 	--container-heading: 56.25rem;
@@ -183,7 +197,7 @@
 			--text-h2: 2.5rem;
 			--text-h3: 1.375rem;
 			--spacing-section: 7rem;
-			--spacing-page: 2rem;
+			--spacing-gutter: 2rem;
 			--spacing-content: 2.5rem;
 			--spacing-grid: 1.5rem;
 			--spacing-card: 2rem;
@@ -214,6 +228,14 @@
 		color-scheme: light dark;
 	}
 
+	:root.light {
+		color-scheme: light;
+	}
+
+	:root.dark {
+		color-scheme: dark;
+	}
+
 	body {
 		background-color: var(--color-bg);
 		color: var(--color-text);
@@ -221,8 +243,14 @@
 		line-height: var(--text-body--line-height);
 	}
 
+	/* Always set, so a color transition can't fade the ring in. */
+	* {
+		outline-color: var(--focus-ring, var(--color-focus-ring));
+	}
+
 	:focus-visible {
-		outline: 2px solid var(--focus-ring, var(--color-focus-ring));
+		outline-width: 2px;
+		outline-style: solid;
 		outline-offset: 2px;
 	}
 

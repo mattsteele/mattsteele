@@ -20,7 +20,7 @@ Values live in `docs/design-foundations.md`. The code source is `src/app/globals
 ## Type and space
 
 - Geist for reading. Geist Mono for the name, labels, dates and the ladder. Weights 400 and 600 only.
-- Spacing follows the 4 px scale. Prefer the named spaces (`section`, `page`, `content`, `grid`, `card`, `card-gap`): they change size on phones by themselves.
+- Spacing follows the 4 px scale. Prefer the named spaces (`section`, `gutter`, `content`, `grid`, `card`, `card-gap`): they change size on phones by themselves.
 - Sizes are in rem, so text and space follow the reader's font size setting.
 - No shadows; 1 px borders.
 

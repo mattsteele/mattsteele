@@ -16,9 +16,10 @@
 
 ## Theme
 
-- Class-based dark mode (`@custom-variant dark`). The choice is stored in `localStorage` and falls back to `prefers-color-scheme`.
-- The class is set before first paint, so the wrong theme never flashes.
-- The toggle is 44 px with an accessible name.
+- Colors switch by themselves, because each token holds both values. Use the `dark:` variant only when something other than a color changes, such as an icon.
+- The visitor's choice is a `light` or `dark` class on `<html>`, stored in `localStorage`. Without a choice, or without JavaScript, the system setting decides. The code is in `src/lib/theme.ts`.
+- An inline script in the root layout sets the class before first paint, so the wrong theme never flashes.
+- The toggle (`src/components/theme-toggle.tsx`) is 44 px, and its name says what it will do: "Switch to dark theme".
 
 ## Footer ladder
 
