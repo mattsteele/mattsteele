@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 type SectionHeadingProps = {
 	label: string;
 	title: string;
+	/** The smaller h2, for secondary sections. */
+	compact?: boolean;
 	children?: ReactNode;
 };
 
@@ -10,6 +12,7 @@ type SectionHeadingProps = {
 export function SectionHeading({
 	label,
 	title,
+	compact = false,
 	children,
 }: SectionHeadingProps) {
 	return (
@@ -17,7 +20,11 @@ export function SectionHeading({
 			<p className="font-mono text-caption text-accent-text md:text-label">
 				{label}
 			</p>
-			<h2 className="text-h2 text-text-strong">{title}</h2>
+			<h2
+				className={`text-text-strong ${compact ? "text-h2-compact" : "text-h2"}`}
+			>
+				{title}
+			</h2>
 			{children && <p className="max-w-lead text-text-muted">{children}</p>}
 		</div>
 	);

@@ -54,7 +54,7 @@ test("marks the parent section on a deeper page", async ({ page }) => {
 
 test("content is 1200 px wide and centered", async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 800 });
-	await page.goto("/about/");
+	await page.goto("/work/");
 
 	const heading = page.getByRole("heading", { level: 1 });
 	expect((await heading.boundingBox())?.x).toBe(120);
