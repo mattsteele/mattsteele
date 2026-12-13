@@ -51,7 +51,7 @@ The stepped footer and its growing hover bar date back to v7 (2015, WordPress): 
 - Cards: the border turns to the accent, 250ms.
 - Page load: the first section fades up 20px, 750ms.
 - prefers-reduced-motion: reduce turns every transition and animation off; states appear instantly.
-- Documented with live hover demos on /system#motion and the sticker sheet (07 / motion); rule added to AGENTS.md.
+- Documented with live hover demos on /system#motion and the sticker sheet (07 / motion); rule in `.steering/tokens.md`.
 
 ## Accessibility shell (every page)
 Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · prefers-reduced-motion respected · theme toggle (44 px, aria-label) in every header · icon-only controls are real buttons with names.
@@ -83,4 +83,4 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - /system: the site's own design system, versioned (v10.0.0: the tenth version of the site; changelog starts at 10.0.0; Earlier versions strip shows v5–v9, v1–v4 on matt-steele.com 2012–2013), with Quality, measured + accessibility statement, /system/icons (24 icons, 24 px grid, 1.5 px stroke) and /system/agents (AGENTS.md + .steering/, North Star).
 - Every page mockup exists in both light and dark; Home, Work, About and System also have phone layouts.
 
-See also: `docs/north-star.md`, `docs/launch-checklist.md`.
+See also: `.steering/north-star.md`, `docs/launch-checklist.md`.

@@ -1,0 +1,44 @@
+# AGENTS.md: mattsteele.dev
+
+Personal site of Matt Steele, Senior Software Engineer. Version 10 is a full redesign: Next.js and Tailwind CSS, exported as static files, hosted on Cloudflare Pages.
+
+## Before you change anything
+
+- Read `.steering/north-star.md`. It wins every tie.
+- Read the steering file for the work at hand:
+  - `.steering/tokens.md`: color, type, spacing, motion
+  - `.steering/components.md`: building blocks and accessibility
+  - `.steering/content.md`: voice and claims
+  - `.steering/release.md`: definition of done, hosting, shipping
+- Find the matching board in `design/` (see `design/README.md`). Boards are read-only.
+- `docs/design-foundations.md` holds the token values and page decisions. `docs/launch-checklist.md` holds what's done and what's open.
+- For anything bigger than a small fix, show Matt a plan and get an OK before writing code.
+
+## Stack
+
+- Next.js 16 (App Router), React, TypeScript (strict), Tailwind CSS v4.
+- Static export to `dist/` with trailing slashes. Nothing runs on a server. Dynamic routes use `generateStaticParams`.
+- Fonts: Geist and Geist Mono from the `geist` package, self-hosted. Nothing else.
+- npm, with `package-lock.json` committed. Keep dependencies few. If a dependency has a newer major version, say so rather than leaving it behind silently.
+
+## Commands
+
+```sh
+npm run dev           # local dev server (localhost:3000)
+npm run check         # everything below, in order; must pass before a commit
+npm run lint          # ESLint
+npm run check:tokens  # no raw colors or sizes outside the token file
+npm run format:check  # Prettier, check only (npm run format writes changes)
+npm run build         # static export to dist/
+npx serve dist        # check the exported build locally
+```
+
+`npm run dev` also writes to `dist/`, so run a fresh `npm run build` before checking the export.
+
+## Git
+
+- Until launch, commit directly to `v10`. No task branches or pull requests.
+- Never commit to `main`: it serves the live site until launch.
+- One change per commit, in Conventional Commits style (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`), with a changelog line in the body. They feed the changelog on /system.
+- Agents commit. Matt pushes, merges, tags and releases.
+- Never touch `archive/*` branches or the `*-final` tags.

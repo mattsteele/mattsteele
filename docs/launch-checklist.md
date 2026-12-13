@@ -40,7 +40,10 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Steering-AI case study written: problem, approach, a verifiable outcome; Method diagram labels matched to your real setup
 - [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat"
 - [ ] Designs still to mock up (both themes): case study page, Notes index + post template, /resume/, phone menu open, 404, one component page
-- [ ] Real `AGENTS.md` + `.steering/` files in the repo (start from `docs/north-star.md`)
+- [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
+- [ ] Update the /system/agents board to match the real files: North Star order (accessibility first), `AGENTS.md` text (it still says Astro 7)
+- [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
+- [ ] Accessibility check script (`check:a11y`), once there are real pages to test
 - [ ] Site repo public on GitHub; point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
 - [ ] Icon set finalized (redraw or approve the 24), SVG zip built
 - [ ] Self-portrait drawn by you (About), plus 2–4 sketches or process images for the About sketchbook
@@ -100,18 +103,17 @@ Old versions live in git history only. No archive subdomain: the old site is not
   - README on `main`: an "Earlier versions" table (version, years, branch).
 
 ## Working in VS Code (Claude Code)
-- Move into the repo, so Claude Code can read them: `docs/` (north-star, design-foundations, this checklist, exported from the claude.ai project) and `design/` (the canvas boards as HTML + assets, read-only reference). The claude.ai canvas stays the design source; re-export after design changes.
-- `CLAUDE.md` at the root: stack, commands, the North Star, the copy rules, where the design references live, and "never push or merge; Matt reviews". `AGENTS.md` + `.steering/` as planned.
-- One branch per task, one Claude session per branch; plan mode for anything bigger than a small fix.
+- Move into the repo, so Claude Code can read them: `docs/` (design-foundations, this checklist, exported from the claude.ai project) and `design/` (the canvas boards as HTML + assets, read-only reference). The claude.ai canvas stays the design source; re-export after design changes.
+- `AGENTS.md` is the briefing and `.steering/` holds the detail. `CLAUDE.md` imports them all, so they load in every session.
+- Commit directly to `v10`; no task branches or pull requests (decided 2026-12-13). Plan mode for anything bigger than a small fix.
 - Branches during the build:
   - `v10`: the integration branch for the new site, off `main`. Cloudflare preview deploys it; `main` keeps serving v9.
-  - Short task branches off `v10`, named by type: `feat/tokens`, `feat/footer-ladder`, `feat/system-page`, `fix/…`, `docs/…`, `chore/…`. Pull request into `v10`, squash-merge, delete the branch.
   - Commits in Conventional Commits style (`feat:`, `fix:`, `docs:`, `chore:`), which feed the changelog.
 - Tags during the build: pre-releases on `v10` as milestones land, e.g. `v10.0.0-alpha.1` (scaffold + tokens), `v10.0.0-beta.1` (every page built), `v10.0.0-rc.1` (content final, quality numbers in).
 - Launch: merge `v10` into `main`, tag `v10.0.0`, delete `v10`.
-- After launch: trunk-based on `main`. Task branches off `main`, PRs with Cloudflare preview links, tag each release `v10.x.y` with a changelog entry.
+- After launch: trunk-based on `main`. Tag each release `v10.x.y` with a changelog entry.
 - First steps on `v10` (scaffold done 2026-12-13; tokens and the shell are next): remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'`, `distDir: 'dist'` and `trailingSlash: true`, add `.next/` to `.gitignore`, confirm the build writes `dist/`, then tokens and the shell.
-- Cloudflare during the build (decided 2026-12-13): one Pages project. Build `npm run build`, output `dist` for every branch, so `main` keeps deploying v9 and `v10` and task branches get previews at `<branch>.mattsteele.pages.dev`. Preview branches: custom, include `*`, exclude `archive/*`. Variables: `PUBLIC_GA_ID` (v9) and `NEXT_PUBLIC_GA_ID` (v10), same value. At launch: merge `v10` into `main`; no settings change. (A second Pages project was planned first but dropped: the dashboard's Create menu no longer offers Pages directly, and `distDir` makes it unnecessary.)
+- Cloudflare during the build (decided 2026-12-13): one Pages project. Build `npm run build`, output `dist` for every branch, so `main` keeps deploying v9 and `v10` gets a preview at `<branch>.mattsteele.pages.dev`. Preview branches: custom, include `*`, exclude `archive/*`. Variables: `PUBLIC_GA_ID` (v9) and `NEXT_PUBLIC_GA_ID` (v10), same value. At launch: merge `v10` into `main`; no settings change. (A second Pages project was planned first but dropped: the dashboard's Create menu no longer offers Pages directly, and `distDir` makes it unnecessary.)
 - Open decision for the build: Content Security Policy. v9 hashed its inline scripts; Next.js static export inlines page-specific scripts, so a hash list isn't practical. Choose between `'unsafe-inline'` for `script-src` (rest kept strict) or per-build hash generation.
 - Handoff package built 2026-12-13: `CLAUDE.md`, `docs/`, `design/` (unzip at the repo root on the `v10` branch).
 

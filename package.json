@@ -6,6 +6,8 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
+		"check": "npm run lint && npm run check:tokens && npm run format:check && npm run build",
+		"check:tokens": "node scripts/check-tokens.mjs",
 		"lint": "eslint .",
 		"format": "prettier --write .",
 		"format:check": "prettier --check ."
