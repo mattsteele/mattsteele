@@ -41,7 +41,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat"
 - [ ] Designs still to mock up (both themes): case study page, Notes index + post template, /resume/, phone menu open, 404, one component page
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
-- [ ] Update the /system/agents board to match the real files: North Star order (accessibility first), `AGENTS.md` text (it still says Astro 7)
+- [ ] Update the /system/agents board to match the real files: North Star (now seven rules, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
 - [ ] Accessibility check script (`check:a11y`), once there are real pages to test
 - [ ] Site repo public on GitHub; point the "Source on GitHub" links (Work, /system) at the repo, not just the profile

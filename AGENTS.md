@@ -19,7 +19,8 @@ Personal site of Matt Steele, Senior Software Engineer. Version 10 is a full red
 - Next.js 16 (App Router), React, TypeScript (strict), Tailwind CSS v4.
 - Static export to `dist/` with trailing slashes. Nothing runs on a server. Dynamic routes use `generateStaticParams`.
 - Fonts: Geist and Geist Mono from the `geist` package, self-hosted. Nothing else.
-- npm, with `package-lock.json` committed. Keep dependencies few. If a dependency has a newer major version, say so rather than leaving it behind silently.
+- npm, with `package-lock.json` committed. Keep dependencies few. Run `npm outdated` at the start of a task and take safe updates in their own commit (North Star rule 4).
+- On hold: TypeScript 7, until `typescript-eslint` supports it (it needs a version below 6.1). `@types/node` follows the installed Node major version (24), not the newest release.
 
 ## Commands
 
