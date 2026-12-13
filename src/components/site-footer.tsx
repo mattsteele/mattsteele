@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ExternalArrow } from "@/components/external-arrow";
+import { LadderStep } from "@/components/ladder-step";
 import { GITHUB_URL, LINKEDIN_URL, PAGES } from "@/lib/site";
 import { VERSION } from "@/lib/version";
 
@@ -23,17 +24,13 @@ export function SiteFooter() {
 	return (
 		<footer className="font-mono">
 			<nav aria-label="Footer">
-				<ul className="text-center text-caption tracking-caps text-on-ladder uppercase md:text-label">
+				<ul>
 					{STEPS.map(({ href, label }, index) => (
 						<li key={href}>
-							{/* The steps touch, so the focus ring sits inside. */}
-							<Link
-								href={href}
-								className={`relative block p-4 -outline-offset-8 focus-ring-inverse after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-ladder-bar after:transition-transform after:duration-md hover:after:scale-x-100 focus-visible:after:scale-x-100 ${STEP_COLORS[index]}`}
-							>
+							<LadderStep href={href} color={STEP_COLORS[index]!}>
 								{label}
 								{href.startsWith("https:") && <ExternalArrow />}
-							</Link>
+							</LadderStep>
 						</li>
 					))}
 				</ul>
