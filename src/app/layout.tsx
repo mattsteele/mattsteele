@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { ContactBand } from "@/components/contact-band";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
 import { themeScript } from "@/lib/theme";
@@ -42,6 +43,7 @@ export default function RootLayout({
 				<SiteHeader />
 				<main id="main">{children}</main>
 				<ContactBand />
+				<SiteFooter />
 			</body>
 		</html>
 	);

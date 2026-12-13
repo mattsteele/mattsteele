@@ -40,4 +40,5 @@
 - The ladder is the footer only. One per page.
 - Six steps, rose into slate: Work, About, Notes, System, GitHub, LinkedIn. White labels.
 - A 4 px bar grows along the step on hover and on keyboard focus.
-- The colophon sits under it: version (links to /system), "Built with Next.js + Tailwind · hosted on Cloudflare", and the Western Code link.
+- The focus ring is white and 8 px inside the step, because the steps touch and would cover an outside ring.
+- The colophon sits under it: version (from `package.json`, links to /system), "Built with Next.js + Tailwind · hosted on Cloudflare" (phones: "Next.js + Tailwind · Cloudflare"), and the Western Code link.

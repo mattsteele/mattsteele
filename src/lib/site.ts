@@ -1,4 +1,5 @@
 export const EMAIL = "mattsteele@outlook.com";
+export const GITHUB_URL = "https://github.com/mattsteele";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/mattwsteele";
 
 /** The pages in the footer ladder. The header adds the résumé. */

@@ -70,6 +70,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - Phone menu, open (designed in code 2026-12-13, no board yet): a full-width `surface` panel under the header, 48 px rows with dividers, current page underlined, ✕ in place of ☰. Fades in over 250ms. Details in `.steering/components.md`.
 - Differs from the boards: the home link is named "mattsteele.dev home" so it matches its visible text (WCAG 2.5.3), the current page's underline uses `accent-text`, and the header icon is 24 px at every width (28 isn't on the spacing scale).
 - Contact band above the footer on every page: "Let's talk", Email me (mattsteele@outlook.com) + LinkedIn. No availability signal.
+- Ladder text is 14 px, and 13 px on phones (the boards mix the two).
 - Footer ladder links: GitHub github.com/mattsteele, LinkedIn linkedin.com/in/mattwsteele.
 - Lab folded into System; Work links to it as "Built in public", plus Source on GitHub ↗.
 
