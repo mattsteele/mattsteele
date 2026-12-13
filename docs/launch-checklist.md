@@ -2,23 +2,23 @@
 
 Ship v10.0.0 when everything under **Must have** is real. Anything under **Hide until ready** stays out of the build (not shown as a placeholder).
 
-Order of work: **Before the build** (asset cleanup ✓, git archive) → design handoff to VS Code → build v10 → launch → **After launch**.
+Order of work: **Before the build** (asset cleanup ✓, git archive ✓) → design handoff to VS Code ✓ → build v10 → launch → **After launch**.
 
 ## Stack (decided 2026-12-13)
 - Next.js 16 (App Router) + React + Tailwind CSS v4, TypeScript. The same stack Matt uses at work; replaces Astro (v9).
-- Hosted on Cloudflare. The site needs no server, so use static export (`output: 'export'`, output in `out/`) on the existing Cloudflare Pages project (git-connected, a preview per branch, domain already attached). Moving to Workers static assets is optional later.
+- Hosted on Cloudflare. The site needs no server, so use static export (`output: 'export'` with `distDir: 'dist'`) on the existing Cloudflare Pages project (git-connected, a preview per branch, domain already attached). Writing to `dist` means the project's settings (`npm run build`, output `dist`) work for v9 on `main` and v10 on `v10` alike: no second project, nothing to switch at launch. Moving to Workers static assets is optional later.
 - Not for launch: vinext (Cloudflare's Vite-based Next.js, in beta) and the OpenNext adapter (only needed for server features). Both conflict with "current, not experimental" or add a server the site doesn't need.
 - `trailingSlash: true` keeps today's URLs (`/resume/`, `/work/`); old `/work/<slug>/` redirects go in a `_redirects` file.
 - Fonts with `next/font` (the `geist` package). Theme toggle without a flash: an inline script in the root layout sets the theme before paint.
 - Colophon: "Built with Next.js + Tailwind · hosted on Cloudflare" (canvas updated 2026-12-13).
-- Analytics: keep Google Analytics 4 and Cloudflare Web Analytics (decided 2026-12-13).
+- Analytics: keep Google Analytics 4 and Cloudflare Web Analytics (decided 2026-12-13). The GA4 ID is a Cloudflare Pages variable: v9 reads `PUBLIC_GA_ID` (Astro); v10 needs `NEXT_PUBLIC_GA_ID` with the same value, set on the live Pages project alongside `PUBLIC_GA_ID` (harmless to v9). Remove `PUBLIC_GA_ID` after launch.
 - Sitemap: a new one listing every public page, /work/ and /resume/ included; v9's exclusions don't carry over (decided 2026-12-13).
 
 ## Before the build
 Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Asset cleanup outside the repo (done 2026-12-13).
-- [ ] Git archive (see **Code archive** below): tag `v9-final` and create `archive/v9` before any v10 commit; import v8 and the résumé site.
-- [ ] Design handoff to VS Code (see **Working in VS Code** below): package built 2026-12-13; unzip at the repo root on `v10` and commit as the first v10 commit.
+- [x] Git archive (done 2026-12-13): `archive/v8`, `archive/v9`, `archive/resume` and the `*-final` tags pushed; rulesets active (branches `archive/*`: restrict updates, deletions, force pushes; tags `*-final` and `v*`: same). Old repos renamed to `mattsteele-v8` and `resume-v8`, README pointers added, both archived on GitHub (2026-12-13).
+- [x] Design handoff (done 2026-12-13): `v10` branch created and pushed with `CLAUDE.md`, `docs/`, `design/` as its first commit (ccbc38e). Cloudflare: one project for both; `v10` previews at `v10.mattsteele.pages.dev`.
 
 ## Must have
 - [x] Email address for the contact band and About (mattsteele@outlook.com)
@@ -60,7 +60,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
   - v5: live by May 2013 (earliest styled capture: May 17, 2013), until 2014. Bebas Neue, blog-first.
   - v6: 2014–2015. Statamic, theme folder `_themes/matt-steele-v6/`.
   - v7: 2015–2019. WordPress, theme `wp-content/themes/matt-steele-v7/`, rebuilt Oct 2017 (`/dist/` build, HTTPS). "Design + Code for Agencies + Entrepreneurs." Roboto + Varela Round; red #D1625B, #B33D40, blue #507796, navy #1E2E3E. The first stepped footer and the 8px growing hover bar.
-  - v8: 2019–2025. Launched Jan 2019 on matt-steele.com in Statamic (`site/themes/mattsteele/`, "Web Developer", "not currently accepting any freelance work"), then rebuilt in Eleventy on Netlify and moved to mattsteele.dev on 2019-03-05. Kept v7's red-to-navy footer; "Software Engineer" by 2021. Repo mattsteele-archive.
+  - v8: 2019–2025. Launched Jan 2019 on matt-steele.com in Statamic (`site/themes/mattsteele/`, "Web Developer", "not currently accepting any freelance work"), then rebuilt in Eleventy on Netlify and moved to mattsteele.dev on 2019-03-05. Kept v7's red-to-navy footer; "Software Engineer" by 2021. Repo mattsteele-v8 (was mattsteele-archive).
   - v9: 2025–2026. Astro + Tailwind, monospace, footer in rose and slate (gray steps in dark). Repo mattsteele.
   - v10: 2027. This redesign.
 
@@ -79,10 +79,10 @@ Done first, so the new site starts with clean drawers and a clean repo.
 ## Code archive (git)
 Old versions live in git history only. No archive subdomain: the old site is not served anywhere after launch. Its look is kept as screenshots (offline archive, /system) and a Wayback Machine "Save Page Now" capture taken just before launch.
 - One repo, `mattsteele`, holds every version:
-  - `main`: the live site (v10 after launch); the only branch Cloudflare deploys.
+  - `main`: the live site (v10 after launch); Cloudflare's production branch.
   - `archive/v9`: the last v9 commit. Tag `v9-final`.
-  - `archive/v8`: the full v8 history (97 commits, Jan 2019 – Apr 2025), brought in from `mattsteele-archive`. Tag `v8-final`.
-  - `archive/resume`: the full history of `resume-archive` (the Eleventy résumé site, 2021–2025). Tag `resume-final`.
+  - `archive/v8`: the full v8 history (97 commits, Jan 2019 – Apr 2025), brought in from `mattsteele-archive` (renamed `mattsteele-v8`). Tag `v8-final`.
+  - `archive/resume`: the full history of `resume-archive` (renamed `resume-v8`; the Eleventy résumé site, 2021–2025). Tag `resume-final`.
   - Releases tagged by semver from launch: `v10.0.0`, `v10.1.0`…
   - Later, if old theme folders turn up: `archive/v5`, `archive/v6`, `archive/v7`, one commit each.
 - Naming: branches use the `archive/` prefix so GitHub groups them, and are named by version so they never need renaming. Branches for browsing, tags as fixed markers.
@@ -94,9 +94,9 @@ Old versions live in git history only. No archive subdomain: the old site is not
   4. `git push origin archive/v8 archive/v9 archive/resume v8-final v9-final resume-final`.
   5. Build v10 on a `v10` branch while `main` keeps serving v9 (see **Working in VS Code**).
 - Settings:
-  - Cloudflare: exclude `archive/*` from preview builds (production branch `main` only).
+  - Cloudflare: archive branches never get preview builds (see **Working in VS Code** for the branch control settings). The three archive previews built on 2026-12-13 can be deleted from the Deployments list.
   - GitHub: ruleset on `archive/*` blocking deletion and force-push.
-  - `mattsteele-archive` and `resume-archive`: add a README line pointing to the new branch, then archive the repos on GitHub (read-only). Delete later only if wanted.
+  - `mattsteele-v8` and `resume-v8` (renamed from `mattsteele-archive` and `resume-archive`): add a README line pointing to the new branch, then archive the repos on GitHub (read-only). Delete later only if wanted.
   - README on `main`: an "Earlier versions" table (version, years, branch).
 
 ## Working in VS Code (Claude Code)
@@ -110,8 +110,8 @@ Old versions live in git history only. No archive subdomain: the old site is not
 - Tags during the build: pre-releases on `v10` as milestones land, e.g. `v10.0.0-alpha.1` (scaffold + tokens), `v10.0.0-beta.1` (every page built), `v10.0.0-rc.1` (content final, quality numbers in).
 - Launch: merge `v10` into `main`, tag `v10.0.0`, delete `v10`.
 - After launch: trunk-based on `main`. Task branches off `main`, PRs with Cloudflare preview links, tag each release `v10.x.y` with a changelog entry.
-- First steps on `v10`: remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'` and `trailingSlash: true`, confirm the build writes `out/`, then tokens and the shell.
-- Cloudflare during the build: Pages build settings are shared by all branches, so don't change the live project's settings before launch (the next deploy of `main`, still Astro → `dist`, would break). Exclude `archive/*` from its preview builds. For v10 previews, create a second Pages project on the same repo (production branch `v10`, build `npm run build`, output `out`). At launch: switch the live project to `npm run build` / `out`, merge `v10` into `main`, then delete the second project.
+- First steps on `v10`: remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'`, `distDir: 'dist'` and `trailingSlash: true`, add `.next/` to `.gitignore`, confirm the build writes `dist/`, then tokens and the shell.
+- Cloudflare during the build (decided 2026-12-13): one Pages project. Build `npm run build`, output `dist` for every branch, so `main` keeps deploying v9 and `v10` and task branches get previews at `<branch>.mattsteele.pages.dev`. Preview branches: custom, include `*`, exclude `archive/*`. Variables: `PUBLIC_GA_ID` (v9) and `NEXT_PUBLIC_GA_ID` (v10), same value. At launch: merge `v10` into `main`; no settings change. (A second Pages project was planned first but dropped: the dashboard's Create menu no longer offers Pages directly, and `distDir` makes it unnecessary.)
 - Open decision for the build: Content Security Policy. v9 hashed its inline scripts; Next.js static export inlines page-specific scripts, so a hash list isn't practical. Choose between `'unsafe-inline'` for `script-src` (rest kept strict) or per-build hash generation.
 - Handoff package built 2026-12-13: `CLAUDE.md`, `docs/`, `design/` (unzip at the repo root on the `v10` branch).
 
@@ -125,6 +125,7 @@ Hero · what I work on · the short version (timeline) · notes (2 posts) · con
 - Update westerncode.com once the mattsteele.dev redesign has launched. Separate project; scope to be set then.
 - Western Code is no longer an operating business; the updated site should not present it as one.
 - The mattsteele.dev colophon links to it, so keep the link working through the update.
+- Git (same pattern as mattsteele): Western Code v1 = 2019–2025 Eleventy site (repo `westerncode-archive`, renamed `westerncode-v1`), v2 = 2025 Astro site (repo `westerncode`, live). Done 2026-12-13: v1 imported into `westerncode` as `archive/v1` + tag `v1-final`, both rulesets active (`archive/*` branches; `*-final` and `v*` tags), `westerncode-v1` README pointer and clone/cd steps fixed, repo archived. When the redesign starts: tag `v2-final` on `main` and branch `archive/v2` before the first redesign commit; the redesign is v3.
 
 ## Hide until ready
 - Notes cards on Work whose posts aren't written yet (the developer-experience note)

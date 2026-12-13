@@ -21,11 +21,11 @@ Personal site of Matt Steele, Senior Software Engineer on an enterprise design s
 ## Stack
 
 - Next.js 16 (App Router), React, TypeScript (strict), Tailwind CSS v4. Same stack Matt uses at work.
-- Static export: `output: 'export'` in `next.config.ts`. The build writes plain files to `out/`. No server, so no middleware, route handlers that run at request time, Server Actions, ISR, or `next/image` optimization (`images: { unoptimized: true }`, or pre-size images at build).
+- Static export: `output: 'export'` and `distDir: 'dist'` in `next.config.ts`. The build writes plain files to `dist/`, the folder the Cloudflare Pages project already serves.
 - `trailingSlash: true`, so URLs keep the v9 form (`/about/`, `/resume/`).
 - Dynamic routes (Notes posts, /system component pages) use `generateStaticParams`.
 - Fonts: `next/font` via the `geist` package (Geist and Geist Mono, weights 400 and 600). Self-hosted at build; no font CDN at runtime.
-- Hosting: Cloudflare Pages. Until launch, the live project still builds v9 (Astro, `dist`); v10 previews come from a second Pages project on the `v10` branch with build command `npm run build` and output directory `out`. At launch the live project switches to the same settings. Never change Cloudflare settings yourself. `_headers` and `_redirects` go in `public/` and are copied into `out/`.
+- Hosting: the existing Cloudflare Pages project for mattsteele.dev. Build command `npm run build`, output directory `dist`, shared by every branch: `main` (v9, Astro) and `v10` (Next.js) both build there until launch. Each branch gets a preview at `<branch>.mattsteele.pages.dev`; `archive/*` branches are excluded. `_headers` and `_redirects` go in `public/` and are copied into `dist/`. Never change Cloudflare settings yourself.
 - Not used: vinext (beta) and the OpenNext adapter (only needed for server features). Both break rule 4 or add a server the site doesn't need.
 
 ## Commands
@@ -34,10 +34,10 @@ To be confirmed once the app is scaffolded; expected:
 
 ```sh
 npm run dev       # local dev server
-npm run build     # static export to out/
+npm run build     # static export to dist/
 npm run lint      # ESLint
 npm run format    # Prettier
-npx serve out     # check the exported build locally (trailing slashes, 404)
+npx serve dist    # check the exported build locally (trailing slashes, 404)
 ```
 
 ## Package management (carried over from v9)
@@ -80,6 +80,7 @@ v9 used SHA-256 hashes for its six inline scripts instead of `'unsafe-inline'`. 
 ## Git workflow
 
 - `main` serves the live site (v9 until launch). Never commit to `main` directly.
+- Before the first scaffold commit, add `.next/` to `.gitignore` (`dist/` is already ignored).
 - `v10` is the integration branch for the new site. Work happens on short task branches off `v10`, named by type: `feat/tokens`, `feat/footer-ladder`, `fix/…`, `docs/…`, `chore/…`. One task per branch, one Claude session per branch.
 - Commit messages in Conventional Commits style (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`). They feed the changelog on /system.
 - Claude commits on task branches. Claude never pushes, merges, tags, rebases shared branches or force-pushes. Matt opens and merges pull requests into `v10`.
@@ -92,5 +93,5 @@ v9 used SHA-256 hashes for its six inline scripts instead of `'unsafe-inline'`. 
 - Matches the board in `design/` in both themes and at phone width.
 - Tokens only; no raw hex or pixel values in components outside the token layer.
 - Keyboard and screen-reader check on anything interactive; reduced motion respected.
-- `npm run build` passes and the exported page works from `out/`.
+- `npm run build` passes and the exported page works from `dist/`.
 - Docs updated: the /system page or `docs/` if a token, component or rule changed; a changelog line in the commit message.
