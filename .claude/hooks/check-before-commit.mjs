@@ -1,11 +1,39 @@
-// Claude Code PreToolUse hook: runs `npm run check` before any git commit.
+// Claude Code PreToolUse hook: checks the message format (see AGENTS.md) and
+// runs `npm run check` before any git commit.
 // Exit code 2 blocks the commit and shows the output to Claude.
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const { tool_input: input } = JSON.parse(readFileSync(0, "utf8"));
+const SUBJECT = /^(?:feat|fix|chore)\([a-z\d-]+\): [A-Z].*[^.\s]$/;
+const MAX_LENGTH = 72;
 
-if (/\bgit\b[^\n;|&]*\scommit\b/.test(input?.command ?? "")) {
+function block(reason) {
+	console.error(`Commit blocked: ${reason}`);
+	process.exit(2);
+}
+
+const { tool_input: input } = JSON.parse(readFileSync(0, "utf8"));
+const command = input?.command ?? "";
+const commit = command.match(/\bgit\b[^\n;|&]*?\scommit\b([\s\S]*)/);
+
+if (commit) {
+	const args = commit[1];
+	const messages = [...args.matchAll(/\s-[a-z]*m\s+(["'])([\s\S]*?)\1/g)];
+	const subject = messages[0]?.[2] ?? "";
+	const keepsMessage = /\s--no-edit\b/.test(args) && messages.length === 0;
+
+	if (
+		!keepsMessage &&
+		(messages.length !== 1 ||
+			!SUBJECT.test(subject) ||
+			subject.includes("\n") ||
+			subject.length > MAX_LENGTH)
+	) {
+		block(
+			`use one -m "type(scope): Message" with feat, fix or chore, a capital letter, no period, no body and at most ${MAX_LENGTH} characters.`,
+		);
+	}
+
 	const result = spawnSync("npm", ["run", "check"], {
 		cwd: process.env.CLAUDE_PROJECT_DIR,
 		encoding: "utf8",
@@ -13,7 +41,6 @@ if (/\bgit\b[^\n;|&]*\scommit\b/.test(input?.command ?? "")) {
 
 	if (result.status !== 0) {
 		const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
-		console.error(`Commit blocked: npm run check failed.\n${output.slice(-4000)}`);
-		process.exit(2);
+		block(`npm run check failed.\n${output.slice(-4000)}`);
 	}
 }

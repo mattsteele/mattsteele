@@ -108,7 +108,7 @@ Old versions live in git history only. No archive subdomain: the old site is not
 - Commit directly to `v10`; no task branches or pull requests (decided 2026-12-13). Plan mode for anything bigger than a small fix.
 - Branches during the build:
   - `v10`: the integration branch for the new site, off `main`. Cloudflare preview deploys it; `main` keeps serving v9.
-  - Commits in Conventional Commits style (`feat:`, `fix:`, `docs:`, `chore:`), which feed the changelog.
+  - Commits follow the format in `AGENTS.md` (`type(scope): Message`, no body) and feed the changelog.
 - Tags during the build: pre-releases on `v10` as milestones land, e.g. `v10.0.0-alpha.1` (scaffold + tokens), `v10.0.0-beta.1` (every page built), `v10.0.0-rc.1` (content final, quality numbers in).
 - Launch: merge `v10` into `main`, tag `v10.0.0`, delete `v10`.
 - After launch: trunk-based on `main`. Tag each release `v10.x.y` with a changelog entry.

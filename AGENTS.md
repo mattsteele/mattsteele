@@ -40,6 +40,10 @@ npx serve dist        # check the exported build locally
 
 - Until launch, commit directly to `v10`. No task branches or pull requests.
 - Never commit to `main`: it serves the live site until launch.
-- One change per commit, in Conventional Commits style (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`), with a changelog line in the body. They feed the changelog on /system.
+- One change per commit, in Conventional Commits style: `type(scope): Short, terse message`.
+  - Type is `feat`, `fix` or `chore`. Docs and refactors are `chore`.
+  - The scope is required. The message starts with a capital letter, has no period, and the whole line is 72 characters at most.
+  - Subject line only. Never a commit body, and no trailers such as `Co-Authored-By`.
+  - Example: `feat(footer): Add stepped ladder`
 - Agents commit. Matt pushes, merges, tags and releases.
 - Never touch `archive/*` branches or the `*-final` tags.

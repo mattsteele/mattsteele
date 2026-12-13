@@ -6,7 +6,7 @@
 - `npm run check` passes and the exported page works from `dist/`.
 - Anything interactive has been tested by keyboard and for its screen reader name and role, with reduced motion on and off.
 - Its docs are updated: /system, `docs/` or `.steering/`.
-- The commit message has a changelog line.
+- The commit message follows the format in `AGENTS.md`. The changelog on /system is written from these messages at release.
 
 Report what was checked and what wasn't. Never call something done that wasn't tested.
 
