@@ -7,7 +7,7 @@ Next.js 16 (App Router) + React + Tailwind CSS v4, TypeScript, hosted on Cloudfl
 
 ## Color logic
 - Two Tailwind ramps only: **slate** (grounds, text, borders and the stepped ladder) and **rose** (accent). Switched from gray to slate neutrals 2026-12-12 so the page flows into the footer; still one accent.
-- Light theme mirrors dark step for step; components use token names only.
+- Light theme mirrors dark step for step; components use token names only. The code source is `src/app/globals.css`.
 
 | token | dark | light |
 |---|---|---|
@@ -15,14 +15,23 @@ Next.js 16 (App Router) + React + Tailwind CSS v4, TypeScript, hosted on Cloudfl
 | surface | slate-900 #0f172a | slate-100 #f1f5f9 |
 | surface-inverse | slate-950 #020617 | slate-800 #1e293b |
 | border | slate-700 #334155 | slate-200 #e2e8f0 |
+| border-medium | slate-600 #475569 | slate-300 #cbd5e1 |
 | border-strong | slate-400 #94a3b8 | slate-600 #475569 |
 | text | slate-200 #e2e8f0 | slate-800 #1e293b |
 | text-strong | white | slate-900 #0f172a |
+| text-secondary | slate-300 #cbd5e1 | slate-700 #334155 |
 | text-muted | slate-400 #94a3b8 | slate-600 #475569 |
 | accent-text | rose-400 #fb7185 | rose-700 #be123c |
+| accent-text-hover | rose-300 #fda4af | rose-800 #9f1239 |
 | accent-fill | rose-600 #e11d48 | rose-700 #be123c |
 | on-accent | white | white |
 | focus-ring | rose-400 #fb7185 | rose-700 #be123c |
+| focus-ring-inverse | white | white |
+| on-inverse | slate-200 #e2e8f0 | slate-200 #e2e8f0 |
+| hover-on-accent | white at 18% | white at 18% |
+| hover-on-bg | slate-400 at 20% | slate-400 at 20% |
+
+Added 2026-12-13 from the boards: border-medium, text-secondary, accent-text-hover, the two hover fills. on-inverse is for text on surface-inverse, where the light theme's text color can't be seen. focus-ring-inverse replaces the rose ring on the footer ladder and inverse areas: rose against the ladder steps drops to 1.0:1, white is at least 4.7:1. border and border-medium are decorative only (under 3:1); anything that marks a control uses border-strong.
 
 Contrast (dark): muted on bg 5.7, text on bg 11.9, rose-400 on bg 5.4. (Light): muted on white 7.6, rose-700 on surface 5.7. border-strong clears 3:1 in both themes.
 
@@ -35,7 +44,7 @@ Two rose steps flowing into slate, both themes; dark is the same walk, deeper. O
 
 ## Type — Geist + Geist Mono (chosen 2026-12-12)
 Geist for reading; Geist Mono for the name, labels, dates and the ladder. Weights 400 and 600. Self-host with `next/font` (the `geist` package: `geist/font/sans`, `geist/font/mono`), so the fonts ship with the build and no request goes to a font CDN.
-display mono 96/1.0 caps (phone 48), tracking −0.04em, word-spacing −0.3em (chosen 2026-12-12 so the name doesn't look loose; see the Name lockup board) · h1 56/1.1 (phone 40) · h2 40/1.15 · h2-compact 28/1.2 · h3 22/1.3 · lead 20/1.6 · body 17/1.65 · ui 16/1.5 · small 15/1.6 · label mono 14 · caption mono 13
+display mono 96/1.0 caps, weight 400 (phone 48), tracking −0.04em, word-spacing −0.3em (chosen 2026-12-12 so the name doesn't look loose; see the Name lockup board) · h1 56/1.1 (phone 40) · h2 40/1.15 (phone 28) · h2-compact 28/1.2 · h3 22/1.3 (phone 20) · lead 20/1.6 · body 17/1.65 · ui 16/1.5 · small 15/1.6 · label mono 14 · caption mono 13
 
 ## Spacing and rhythm
 4 px scale (Tailwind steps): 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 112. Radius 8 / 12 / pill. No shadows; 1 px borders.

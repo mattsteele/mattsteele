@@ -7,10 +7,18 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
 	return (
-		<main id="main">
-			<h1 className="font-mono">Page not found</h1>
+		<main
+			id="main"
+			className="mx-auto flex max-w-page flex-col gap-3 px-page py-section"
+		>
+			<h1 className="text-h1 text-text-strong">Page not found</h1>
 			<p>
-				<Link href="/">Home</Link>
+				<Link
+					href="/"
+					className="text-accent-text underline transition-colors hover:text-accent-text-hover"
+				>
+					Home
+				</Link>
 			</p>
 		</main>
 	);
