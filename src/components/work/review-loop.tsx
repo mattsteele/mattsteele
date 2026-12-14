@@ -3,7 +3,7 @@ import { Fragment } from "react";
 const STEPS = [
 	{ name: "Steering files + North Star" },
 	{ name: "AI agents draft" },
-	{ name: "Checks: tokens, contrast, build" },
+	{ name: "Automated checks" },
 	{ name: "Review in both themes", isPerson: true },
 	{ name: "Monthly release" },
 ];

@@ -47,9 +47,10 @@
 
 - `SectionHeading` is the small mono label, the `h2` (`compact` for secondary sections) and an optional intro. `TextLink` is for links in or near text; pass `arrow` for "All work →".
 - Each page's sections are in `src/components/<page>/`, and its `page.tsx` lists them in order.
+- `SplitSection` puts a section's title on the left and its content beside it (case study, résumé).
 - `LinkCard` is a card that is one large link. Only its title is the link's name. Cards that aren't links get no hover effect.
 - `ImagePlaceholder` holds the space for an image that isn't ready. None may reach launch.
-- The system stack and the review loop are each one image to screen readers (`role="img"` with a label). If the steps change, change the label too.
+- The system stack, the review loop and the method diagram are each one image to screen readers (`role="img"` with a label). If the steps change, change the label too.
 
 ## System page
 

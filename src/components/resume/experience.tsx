@@ -1,10 +1,10 @@
 import { Month } from "@/components/resume/month";
-import { ResumeSection } from "@/components/resume/resume-section";
+import { SplitSection } from "@/components/split-section";
 import { ROLES } from "@/lib/resume";
 
 export function Experience() {
 	return (
-		<ResumeSection id="experience" title="Experience">
+		<SplitSection id="experience" title="Experience">
 			<ol className="flex flex-col gap-10 print:gap-4">
 				{ROLES.map(({ title, company, location, start, end, points }) => (
 					<li
@@ -35,6 +35,6 @@ export function Experience() {
 					</li>
 				))}
 			</ol>
-		</ResumeSection>
+		</SplitSection>
 	);
 }

@@ -41,7 +41,9 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Design-background chapter: one or two sentences (About card 01). Possible material: the move from TV/video to the web ("A note to those making a career change", spring 2013; the 2012 site said "I work in video and Web")
 - [x] Work page built (2026-12-13), except the items below
 - [ ] Work: the case study's outcome line (`src/components/work/featured-case-study.tsx`)
-- [ ] Steering-AI case study written: problem, approach, a verifiable outcome; Method diagram labels matched to your real setup
+- [x] Steering-AI case study page built with placeholders (2026-12-14)
+- [ ] Steering-AI case study: fill every bracket (one real example, four approach lines, a verifiable outcome) in `src/app/work/steering-ai/page.tsx` and `src/components/case-study/approach.tsx`
+- [ ] Method diagram: confirm it matches your real setup. Does review come before release, and who reviews ("me + the design team")?
 - [x] Home page built (2026-12-13)
 - [ ] Designs still to mock up (both themes): case study page, /resume/, 404, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
