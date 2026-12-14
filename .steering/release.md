@@ -4,6 +4,7 @@
 
 - It matches its board in `design/`, in both themes and at 390 px.
 - `npm run check` passes, then `npm test` passes in Chromium, Firefox and WebKit. New pages are listed in `tests/pages.spec.ts`, and new behavior has its own test.
+- Lighthouse has been run on every page that changed, on mobile and desktop, against the built site. The target is 100 in every category; explain anything lower.
 - Anything interactive has been tested by keyboard and for its screen reader name and role, with reduced motion on and off.
 - Its docs are updated: /system, `docs/` or `.steering/`.
 - The commit message follows the format in `AGENTS.md`. The changelog on /system is written from these messages at release.

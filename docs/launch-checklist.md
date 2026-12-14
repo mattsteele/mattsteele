@@ -47,7 +47,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Home page built (2026-12-13)
 - [ ] Designs still to mock up (both themes): case study page, /resume/, 404, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
-- [ ] Update the /system/agents board to match the real files: North Star (now seven rules, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
+- [ ] Update the /system/agents board to match the real files: North Star (now eight rules, performance added, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
 - [ ] Copy pass, Work: two "How I work" cards still read like teasers for posts ("What three years of prototyping taught me…", "Why a component change…")
 - [ ] Remove Notes from the boards: header, ladder, Home, Work and sitemap
