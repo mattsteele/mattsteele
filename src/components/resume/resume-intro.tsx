@@ -1,3 +1,4 @@
+import { ButtonLink } from "@/components/button-link";
 import { Container } from "@/components/container";
 import { TextLink } from "@/components/text-link";
 import { CONTACT } from "@/lib/resume";
@@ -20,6 +21,16 @@ export function ResumeIntro() {
 						</li>
 					))}
 				</ul>
+				<div className="pt-2 print:hidden">
+					<ButtonLink
+						variant="primary"
+						href="/resume/matt-steele-resume.pdf"
+						prefetch={false}
+						download
+					>
+						Download PDF
+					</ButtonLink>
+				</div>
 			</Container>
 		</section>
 	);

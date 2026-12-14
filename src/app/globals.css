@@ -271,6 +271,11 @@
 	--focus-ring: var(--color-focus-ring-inverse);
 }
 
+@page {
+	size: letter;
+	margin: 0.6in;
+}
+
 @layer base {
 	:root {
 		color-scheme: light dark;
@@ -282,6 +287,16 @@
 
 	:root.dark {
 		color-scheme: dark;
+	}
+
+	/* On paper: always light, smaller, and no padding beyond the margins. */
+	@media print {
+		:root,
+		:root.dark {
+			color-scheme: light;
+			font-size: 80%;
+			--spacing-gutter: 0;
+		}
 	}
 
 	body {

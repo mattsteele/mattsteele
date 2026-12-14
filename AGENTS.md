@@ -33,6 +33,7 @@ npm run check:contrast  # WCAG AA contrast for every color pair, both themes
 npm run format:check    # Prettier, check only (npm run format writes changes)
 npm run build           # static export to dist/, then the script hashes
 npm test                # browser tests against the last build
+npm run resume:pdf      # remake the résumé PDF from the last build
 npx serve dist          # check the exported build locally
 ```
 

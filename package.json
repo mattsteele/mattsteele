@@ -12,6 +12,7 @@
 		"check": "npm run lint && npm run check:tokens && npm run check:contrast && npm run format:check && npm run build",
 		"check:contrast": "node scripts/check-contrast.mjs",
 		"check:tokens": "node scripts/check-tokens.mjs",
+		"resume:pdf": "node scripts/make-resume-pdf.mjs",
 		"test": "playwright test",
 		"lint": "eslint .",
 		"format": "prettier --write .",

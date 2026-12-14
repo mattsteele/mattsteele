@@ -22,7 +22,7 @@ const STEP_COLORS = [
 
 export function SiteFooter() {
 	return (
-		<footer className="font-mono">
+		<footer className="font-mono print:hidden">
 			<nav aria-label="Footer">
 				<ul>
 					{STEPS.map(({ href, label }, index) => (

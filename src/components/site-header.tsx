@@ -8,7 +8,7 @@ import { HEADER_PAGES } from "@/lib/site";
 
 export function SiteHeader() {
 	return (
-		<header className="border-b border-border">
+		<header className="border-b border-border print:hidden">
 			<Container className="flex items-center gap-2 py-3 md:gap-8 md:py-4">
 				<Link
 					href="/"

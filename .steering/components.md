@@ -61,6 +61,8 @@
 ## Résumé page
 
 - All the text and dates are in `src/lib/resume.ts`. Import it on /resume only.
+- `npm run resume:pdf` makes `public/resume/matt-steele-resume.pdf` from the built page. After any change to the page, text or design, run `npm run build && npm run resume:pdf`, look at the PDF, and commit it with `scripts/resume-pdf.json`. A test fails when the text has changed without a new PDF.
+- On paper every page is light and drops the header, contact band and footer. Use the `print:` variant for anything else.
 
 ## Steering files page
 
