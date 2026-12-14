@@ -1,10 +1,7 @@
 # www to the apex can't go here: Cloudflare Pages only allows paths.
 # It needs a redirect rule in the Cloudflare dashboard.
 
-# Redirect trailing slashes
-/work /work/ 301
-/about /about/ 301
-/resume /resume/ 301
+# Missing trailing slashes need no rule: Cloudflare Pages adds them.
 
 # v9's project pages
 /work/aces-editors /work/#earlier-work 301

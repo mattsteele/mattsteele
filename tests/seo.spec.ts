@@ -85,3 +85,13 @@ test("every page has its own title, description and share tags", async ({
 	expect(seen.titles.size).toBe(PATHS.length);
 	expect(seen.descriptions.size).toBe(PATHS.length);
 });
+
+test("an address without its trailing slash still works", async ({
+	request,
+}) => {
+	for (const path of PATHS.filter((path) => path !== "/")) {
+		const response = await request.get(path.slice(0, -1), { maxRedirects: 0 });
+		expect(response.status(), path).toBe(308);
+		expect(response.headers().location, path).toBe(path);
+	}
+});
