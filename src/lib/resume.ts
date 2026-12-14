@@ -1,4 +1,4 @@
-import { EMAIL, LINKEDIN_URL } from "@/lib/site";
+import { EMAIL, LINKEDIN_URL, SITE_URL } from "@/lib/site";
 
 /**
  * Everything on /resume. After a change, update UPDATED and run
@@ -14,7 +14,7 @@ export const UPDATED = "2026-12";
 
 export const CONTACT = [
 	{ href: `mailto:${EMAIL}`, label: EMAIL },
-	{ href: "https://mattsteele.dev", label: "mattsteele.dev" },
+	{ href: SITE_URL, label: "mattsteele.dev" },
 	{ href: LINKEDIN_URL, label: "linkedin.com/in/mattwsteele" },
 ];
 

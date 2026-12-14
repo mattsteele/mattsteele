@@ -55,7 +55,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Update the boards with the tokens added in the build: white focus ring on the footer ladder, the darker primary button hover in dark and the new color names (see `docs/design-foundations.md`)
 - [x] Accessibility check: axe runs on every page in both themes (`npm test`, done 2026-12-13)
 - [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
-- [ ] Replace v9's `public/robots.txt`, which hides /work/ and /resume/, with `app/robots.ts` and the new sitemap
+- [x] v9's `public/robots.txt` replaced with `app/robots.ts` and `app/sitemap.ts` (2026-12-14)
 - [ ] Social sharing tags (Open Graph) on every page
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
 - [x] Every bare page replaced with the real one (2026-12-14)

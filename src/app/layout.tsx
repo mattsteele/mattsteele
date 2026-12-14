@@ -5,11 +5,12 @@ import { ContactBand } from "@/components/contact-band";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
+import { SITE_URL } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://mattsteele.dev"),
+	metadataBase: new URL(SITE_URL),
 	title: {
 		default: "Matt Steele | Senior Software Engineer",
 		template: "%s | Matt Steele",

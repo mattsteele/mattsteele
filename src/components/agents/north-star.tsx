@@ -9,7 +9,7 @@ export function NorthStar() {
 				title="North Star"
 				note={`${NORTH_STAR_RULES.length} rules that win every tie`}
 			/>
-			<ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+			<ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
 				{NORTH_STAR_RULES.map(({ title, text }, index) => (
 					<li
 						key={title}

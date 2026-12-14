@@ -6,7 +6,6 @@
 /about /about/ 301
 /resume /resume/ 301
 
-
 # v9's project pages
 /work/aces-editors /work/#earlier-work 301
 /work/aces-editors/ /work/#earlier-work 301
@@ -18,3 +17,7 @@
 /work/united-slings/ /work/#earlier-work 301
 /work/white-weddle /work/#earlier-work 301
 /work/white-weddle/ /work/#earlier-work 301
+
+# v9's sitemaps
+/sitemap-index.xml /sitemap.xml 301
+/sitemap-0.xml /sitemap.xml 301
