@@ -28,3 +28,12 @@ test("blocks an inline script that isn't ours", async ({ page }) => {
 
 	await expect(page.locator("html")).not.toHaveAttribute("data-injected");
 });
+
+test("analytics stays off everywhere but the live site", async ({ page }) => {
+	const hosts = new Set<string>();
+	page.on("request", (request) => hosts.add(new URL(request.url()).hostname));
+
+	await page.goto("/", { waitUntil: "networkidle" });
+
+	expect([...hosts]).toEqual(["localhost"]);
+});

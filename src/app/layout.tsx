@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { ContactBand } from "@/components/contact-band";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
+import { IS_LIVE } from "@/lib/live";
 import { SITE_URL } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -42,6 +44,7 @@ export default function RootLayout({
 				<main id="main">{children}</main>
 				<ContactBand />
 				<SiteFooter />
+				{IS_LIVE && <GoogleAnalytics />}
 			</body>
 		</html>
 	);

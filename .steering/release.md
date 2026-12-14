@@ -30,6 +30,8 @@ Report what was checked and what wasn't. Never call something done that wasn't t
 ## Analytics
 
 - Google Analytics 4 and Cloudflare Web Analytics. The GA4 ID comes from `NEXT_PUBLIC_GA_ID`, never hard-coded, and stays out of inline script text.
+- Google Analytics (`src/components/google-analytics.tsx`) loads last, and only when Cloudflare builds `main`. Previews and local builds never load it. It adds about 160 KB per first visit; Lighthouse stayed at 100 when it was added (2026-12-14).
+- Moves between pages are counted by GA4's "Page changes based on browser history events" setting, which is on by default. Keep it on.
 - The security policy already allows both services. Keep it that way.
 
 ## Content Security Policy
