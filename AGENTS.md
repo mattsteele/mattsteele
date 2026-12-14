@@ -31,7 +31,7 @@ npm run lint            # ESLint
 npm run check:tokens    # no raw colors or sizes outside the token file
 npm run check:contrast  # WCAG AA contrast for every color pair, both themes
 npm run format:check    # Prettier, check only (npm run format writes changes)
-npm run build           # static export to dist/, then the script hashes
+npm run build           # static export to dist/, then the script hashes and a placeholder check
 npm test                # browser tests against the last build
 npm run resume:pdf      # remake the résumé PDF from the last build
 npm run share:image     # remake the share image from the last build

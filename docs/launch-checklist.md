@@ -45,7 +45,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Steering-AI case study: fill every bracket (one real example, four approach lines, a verifiable outcome) in `src/app/work/steering-ai/page.tsx` and `src/components/case-study/approach.tsx`
 - [ ] Method diagram: confirm it matches your real setup. Does review come before release, and who reviews ("me + the design team")?
 - [x] Home page built (2026-12-13)
-- [ ] Designs still to mock up (both themes): case study page, /resume/, 404, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
+- [ ] Designs still to mock up (both themes): case study page, /resume/, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
 - [ ] Update the /system/agents board to match the real files: North Star (now eight rules, performance added, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
@@ -56,6 +56,10 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Accessibility check: axe runs on every page in both themes (`npm test`, done 2026-12-13)
 - [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
 - [x] v9's `public/robots.txt` replaced with `app/robots.ts` and `app/sitemap.ts` (2026-12-14)
+- [x] 404 page (designed in code, no board), Google Analytics (live site only) and the launch guard for placeholders (2026-12-14)
+- [ ] Check in Cloudflare that `NEXT_PUBLIC_GA_ID` is set for production and that Web Analytics is on
+- [ ] After launch: confirm that visits show up in Google Analytics. v9's script probably sent nothing, because it passed plain arrays to `gtag`
+- [ ] Decide on Cloudflare's managed `robots.txt` rules, which block AI training crawlers such as ClaudeBot and GPTBot
 - [x] Social sharing tags (Open Graph) on every page, with one shared image (2026-12-14). Descriptions are part of the copy pass
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
 - [x] Every bare page replaced with the real one (2026-12-14)

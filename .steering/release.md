@@ -11,6 +11,10 @@
 
 Report what was checked and what wasn't. Never call something done that wasn't tested.
 
+## Placeholders
+
+- Unknown copy and missing images are written in brackets, such as `[DATE]`. The live build fails while any are left, so they can't launch by accident. Previews still show them. `npm run check:placeholders` counts them in the last build; add `CF_PAGES_BRANCH=main` in front to list them.
+
 ## Versions
 
 - The version lives in `package.json`, and the footer shows it.
