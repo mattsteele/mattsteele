@@ -13,7 +13,7 @@ export function InPublic() {
 					The AGENTS.md and conventions behind this site.
 				</LinkCard>
 				<LinkCard href="/system/" label="/system" title="The system">
-					Tokens, type, spacing, components and a changelog.
+					Tokens, type, spacing, components and the site’s history.
 				</LinkCard>
 			</ul>
 		</SplitSection>

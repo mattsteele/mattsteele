@@ -30,7 +30,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Company scale described as "enterprise", not "Fortune 100"
 - [x] Current employer not named anywhere on the site except /resume/
 - [x] Kind words (colleague quotes) section removed from Home
-- [x] Version set to v10.0.0 (tenth version of the site, confirmed by theme folders matt-steele-v6 and matt-steele-v7 in the Wayback Machine); changelog starts at 10.0.0
+- [x] Version set to v10.0.0 (tenth version of the site, confirmed by theme folders matt-steele-v6 and matt-steele-v7 in the Wayback Machine)
 - [x] Earlier versions strip on /system: real screenshots of v5–v9 (Wayback captures Oct 2013, Oct 2016, Dec 2021; v6 from iCloud; v9 from the live site in both themes)
 - [x] No "I own" language anywhere: the team owns the system together
 - [x] Notes dropped (2026-12-14): no posts, no RSS feed. Home links to finished work, Work shows three principles, and Résumé takes the Notes step in the ladder
@@ -67,23 +67,23 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Portrait for About, plus 2–4 of your own sketches or process images for the About sketchbook. The page no longer says who drew the portrait: credit it truthfully, or not at all. Then delete `src/components/image-placeholder.tsx`
 - [x] /system/agents built (2026-12-13) from the real files
 - [x] /system built (2026-12-13), except the items below
-- [ ] Release date filled in on /system: intro, quality and changelog
+- [ ] Release date filled in on /system: intro, quality and History
 - [ ] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release
 - [x] Résumé (built 2026-12-13, text still to review in the copy pass): keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
 - [x] 301 redirects from `/work/<old-project>/` to `/work#earlier-work`
 - [x] v9 card on /system links to `archive/v9` (works for visitors once the repo is public)
 - [ ] Employer's social media / outside-publication policy checked for the case study and About copy
-- [ ] North Star pass: tokens only, both themes, WCAG 2.2 AA, latest stable deps, docs + changelog updated
+- [ ] North Star pass: tokens only, both themes, WCAG 2.2 AA, latest stable deps, docs updated
 
 ## Versioning
 - Semantic versioning from launch: 10.0.0 at launch; minor (10.1.0) for new features or sections; patch (10.0.1) for fixes; 11.0.0 for the next redesign.
 - Earlier versions are named by major only; no invented minors. A new platform with the same design (v7's 2017 rebuild, v8's move from Statamic to Eleventy) stays the same version.
 - The numbering is Matt's own, from his files at the time: the matthew-v5 / matthew-v6 screenshots and the matt-steele-v6 / matt-steele-v7 theme folders. The archive has no theme folders older than v6.
 - Site history (matt-steele.com until March 2019, then mattsteele.dev):
-  - v1–v4: before mid-2013, not archived. Only trace: an unstyled WordPress blog captured Sept 2012 ("Front-end Developer // Project Manager"), likely v4. No captures between Sept 2012 and May 2013.
+  - v1–v4: before mid-2013, not archived. Only trace: a WordPress blog relaunched on 2012-05-23 and captured unstyled in Sept 2012 ("Front-end Developer // Project Manager"), likely v4. Its launch post says it was built to learn responsive design. No captures between Sept 2012 and May 2013.
   - v5: live by May 2013 (earliest styled capture: May 17, 2013), until 2014. Built on ExpressionEngine. Bebas Neue, blog-first.
-  - v6: 2014–2015. Statamic, theme folder `_themes/matt-steele-v6/`.
-  - v7: 2015–2019. WordPress, theme `wp-content/themes/matt-steele-v7/`, rebuilt Oct 2017 (`/dist/` build, HTTPS). "Design + Code for Agencies + Entrepreneurs." Roboto + Varela Round; red #D1625B, #B33D40, blue #507796, navy #1E2E3E. The first stepped footer and the 8px growing hover bar.
+  - v6: 2014–2015 (first captured 2014-03-11, last 2015-04-23). Statamic, theme folder `_themes/matt-steele-v6/`.
+  - v7: 2015–2019 (first captured 2015-10-26). WordPress, theme `wp-content/themes/matt-steele-v7/`, rebuilt Oct 2017 (`/dist/` build, HTTPS). "Design + Code for Agencies + Entrepreneurs." Roboto + Varela Round; red #D1625B, #B33D40, blue #507796, navy #1E2E3E. The first stepped footer and the 8px growing hover bar.
   - v8: 2019–2025. Launched Jan 2019 on matt-steele.com in Statamic (`site/themes/mattsteele/`, "Web Developer", "not currently accepting any freelance work"), then rebuilt in Eleventy on Netlify and moved to mattsteele.dev on 2019-03-05. Kept v7's red-to-navy footer; "Software Engineer" by 2021. Repo mattsteele-v8 (was mattsteele-archive).
   - v9: 2025–2026. Astro + Tailwind, monospace, footer in rose and slate (gray steps in dark). Repo mattsteele.
   - v10: 2027. This redesign.
@@ -129,10 +129,10 @@ Old versions live in git history only. No archive subdomain: the old site is not
 - Commit directly to `v10`; no task branches or pull requests (decided 2026-12-13). Plan mode for anything bigger than a small fix.
 - Branches during the build:
   - `v10`: the integration branch for the new site, off `main`. Cloudflare preview deploys it; `main` keeps serving v9.
-  - Commits follow the format in `AGENTS.md` (`type(scope): Message`, no body) and feed the changelog.
+  - Commits follow the format in `AGENTS.md` (`type(scope): Message`, no body).
 - Tags during the build: pre-releases on `v10` as milestones land, e.g. `v10.0.0-alpha.1` (scaffold + tokens), `v10.0.0-beta.1` (every page built), `v10.0.0-rc.1` (content final, quality numbers in).
 - Launch: merge `v10` into `main`, tag `v10.0.0`, delete `v10`.
-- After launch: trunk-based on `main`. Tag each release `v10.x.y` with a changelog entry.
+- After launch: trunk-based on `main`. Tag each release `v10.x.y`.
 - First steps on `v10` (all done 2026-12-13): remove the Astro files, scaffold Next.js (`create-next-app`, App Router, TypeScript, Tailwind), set `output: 'export'`, `distDir: 'dist'` and `trailingSlash: true`, add `.next/` to `.gitignore`, confirm the build writes `dist/`, then tokens and the shell.
 - Cloudflare during the build (decided 2026-12-13): one Pages project. Build `npm run build`, output `dist` for every branch, so `main` keeps deploying v9 and `v10` gets a preview at `<branch>.mattsteele.pages.dev`. Preview branches: custom, include `*`, exclude `archive/*`. Variables: `PUBLIC_GA_ID` (v9) and `NEXT_PUBLIC_GA_ID` (v10), same value. At launch: merge `v10` into `main`; no settings change. (A second Pages project was planned first but dropped: the dashboard's Create menu no longer offers Pages directly, and `distDir` makes it unnecessary.)
 - Content Security Policy (decided 2026-12-13): hashes per page, added after each build by `scripts/add-csp.mjs`. Details in `.steering/release.md`.

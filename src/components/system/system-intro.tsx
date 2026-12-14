@@ -24,7 +24,7 @@ export function SystemIntro() {
 					<li>released [DATE]</li>
 					<li>Next.js + Tailwind v4</li>
 					<li>
-						<TextLink href="#changelog">Changelog</TextLink>
+						<TextLink href="#history">History</TextLink>
 					</li>
 					<li>
 						<TextLink href={GITHUB_URL}>

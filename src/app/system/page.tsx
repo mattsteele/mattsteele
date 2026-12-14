@@ -1,7 +1,7 @@
-import { Changelog } from "@/components/system/changelog";
 import { Color } from "@/components/system/color";
 import { ComponentList } from "@/components/system/component-list";
 import { EarlierVersions } from "@/components/system/earlier-versions";
+import { History } from "@/components/system/history";
 import { MoreInTheSystem } from "@/components/system/more-in-the-system";
 import { Motion } from "@/components/system/motion";
 import { Quality } from "@/components/system/quality";
@@ -26,7 +26,7 @@ export default function SystemPage() {
 			<MoreInTheSystem />
 			<Motion />
 			<Quality />
-			<Changelog />
+			<History />
 			<EarlierVersions />
 		</>
 	);

@@ -106,3 +106,17 @@ test("every screenshot loads", async ({ page }) => {
 			.toBeGreaterThan(0);
 	}
 });
+
+test("the history runs from newest to oldest", async ({ page }) => {
+	const entries = page.locator("#history").getByRole("heading", { level: 3 });
+	const years = (await entries.allTextContents()).flatMap((text) =>
+		(text.match(/\b20\d\d\b/) ?? []).map(Number),
+	);
+
+	expect(years.length).toBeGreaterThan(1);
+	expect(years).toEqual([...years].sort((a, b) => b - a));
+	await expect(page.getByRole("link", { name: "History" })).toHaveAttribute(
+		"href",
+		"#history",
+	);
+});

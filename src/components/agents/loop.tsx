@@ -7,7 +7,7 @@ const STEPS = [
 	{ name: "Agent drafts the change" },
 	{ name: "Checks run: tokens, contrast, build" },
 	{ name: "I review in both themes", isPerson: true },
-	{ name: "Release + changelog" },
+	{ name: "Release" },
 ];
 
 export function Loop() {

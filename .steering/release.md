@@ -7,7 +7,7 @@
 - Lighthouse has been run on every page that changed, on mobile and desktop, against the built site. The target is 100 in every category; explain anything lower.
 - Anything interactive has been tested by keyboard and for its screen reader name and role, with reduced motion on and off.
 - Its docs are updated: /system, `docs/` or `.steering/`.
-- The commit message follows the format in `AGENTS.md`. The changelog on /system is written from these messages at release.
+- The commit message follows the format in `AGENTS.md`.
 
 Report what was checked and what wasn't. Never call something done that wasn't tested.
 

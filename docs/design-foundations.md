@@ -101,7 +101,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - The 404 was designed in code (2026-12-14, no board yet): the page heading and links to Home and the four main pages.
 - /resume was designed in code (2026-12-13, no board yet): section titles on the left, content beside them, dates next to each role. On phones everything stacks. The PDF is the same page printed: US Letter, light, text at 80%.
 - /system differs from the boards: it shows only the shades in the token file (the boards show all 22), counts the theme tokens during the build, says "in both themes" instead of "each with usage notes" until the component pages exist, and its motion samples are working links.
-- /system: the site's own design system, versioned (v10.0.0: the tenth version of the site; changelog starts at 10.0.0; Earlier versions strip shows v5–v9, v1–v4 on matt-steele.com 2012–2013), with Quality, measured + accessibility statement, /system/icons (24 icons, 24 px grid, 1.5 px stroke) and /system/agents (AGENTS.md + .steering/, North Star).
+- /system: the site's own design system, versioned (v10.0.0: the tenth version of the site; a History timeline from 2012; Earlier versions strip shows v5–v9, v1–v4 on matt-steele.com 2012–2013), with Quality, measured + accessibility statement, /system/icons (24 icons, 24 px grid, 1.5 px stroke) and /system/agents (AGENTS.md + .steering/, North Star).
 - Every page mockup exists in both light and dark; Home, Work, About and System also have phone layouts.
 
 See also: `.steering/north-star.md`, `docs/launch-checklist.md`.

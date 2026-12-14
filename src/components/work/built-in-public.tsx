@@ -8,7 +8,7 @@ const CARDS = [
 		href: "/system/",
 		label: "/system",
 		title: "The system",
-		text: "Tokens, type, spacing, components and a changelog.",
+		text: "Tokens, type, spacing, components and the site’s history.",
 	},
 	{
 		href: "/system/icons/",
@@ -26,7 +26,7 @@ const CARDS = [
 		href: GITHUB_URL,
 		label: "github",
 		title: "Source on GitHub",
-		text: "The code, steering files and changelog, in the open.",
+		text: "The code and the steering files, in the open.",
 	},
 ];
 
