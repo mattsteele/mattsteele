@@ -14,7 +14,6 @@
 
 ## Facts
 
-- Title: Senior Software Engineer. "Design engineer" is a self-description, never the title.
+- Title: Senior Software Engineer.
 - Tenure: "10+ years in software engineering", "with my current company since 2017".
-- The design system belongs to the whole team. Say "the team" or "much of my work goes into documentation and icons", never "I own".
 - AI is named where it matters: the Home headline, the case study and /system/agents.
