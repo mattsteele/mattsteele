@@ -94,7 +94,7 @@ test("the v9 screenshot follows the theme", async ({ page }) => {
 });
 
 test("every screenshot loads", async ({ page }) => {
-	const images = page.locator("#earlier-versions").getByRole("img");
+	const images = page.locator("#history").getByRole("img");
 
 	await expect(images).toHaveCount(5);
 	for (const image of await images.all()) {

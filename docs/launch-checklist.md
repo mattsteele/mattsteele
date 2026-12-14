@@ -31,7 +31,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Current employer not named anywhere on the site except /resume/
 - [x] Kind words (colleague quotes) section removed from Home
 - [x] Version set to v10.0.0 (tenth version of the site, confirmed by theme folders matt-steele-v6 and matt-steele-v7 in the Wayback Machine)
-- [x] Earlier versions strip on /system: real screenshots of v5–v9 (Wayback captures Oct 2013, Oct 2016, Dec 2021; v6 from iCloud; v9 from the live site in both themes)
+- [x] Earlier versions in History on /system: real screenshots of v5–v9 (Wayback captures Oct 2013, Oct 2016, Dec 2021; v6 from iCloud; v9 from the live site in both themes)
 - [x] No "I own" language anywhere: the team owns the system together
 - [x] Notes dropped (2026-12-14): no posts, no RSS feed. Home links to finished work, Work shows three principles, and Résumé takes the Notes step in the ladder
 - [x] Neutrals switched from gray to slate; rose is the only accent
