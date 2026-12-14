@@ -63,7 +63,7 @@ const VERSIONS: Version[] = [
 	{
 		name: "v5",
 		years: "2013–2014",
-		title: "Front-end developer",
+		title: "ExpressionEngine",
 		text: "A blog-first site set in Bebas Neue, with an illustrated nav.",
 		alt: "Version 5 of the site: a blue header with MATT STEELE in bold condensed type above a blog post",
 		image: siteV5,

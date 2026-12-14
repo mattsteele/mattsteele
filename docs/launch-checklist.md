@@ -75,7 +75,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - The numbering is Matt's own, from his files at the time: the matthew-v5 / matthew-v6 screenshots and the matt-steele-v6 / matt-steele-v7 theme folders. The archive has no theme folders older than v6.
 - Site history (matt-steele.com until March 2019, then mattsteele.dev):
   - v1–v4: before mid-2013, not archived. Only trace: an unstyled WordPress blog captured Sept 2012 ("Front-end Developer // Project Manager"), likely v4. No captures between Sept 2012 and May 2013.
-  - v5: live by May 2013 (earliest styled capture: May 17, 2013), until 2014. Bebas Neue, blog-first.
+  - v5: live by May 2013 (earliest styled capture: May 17, 2013), until 2014. Built on ExpressionEngine. Bebas Neue, blog-first.
   - v6: 2014–2015. Statamic, theme folder `_themes/matt-steele-v6/`.
   - v7: 2015–2019. WordPress, theme `wp-content/themes/matt-steele-v7/`, rebuilt Oct 2017 (`/dist/` build, HTTPS). "Design + Code for Agencies + Entrepreneurs." Roboto + Varela Round; red #D1625B, #B33D40, blue #507796, navy #1E2E3E. The first stepped footer and the 8px growing hover bar.
   - v8: 2019–2025. Launched Jan 2019 on matt-steele.com in Statamic (`site/themes/mattsteele/`, "Web Developer", "not currently accepting any freelance work"), then rebuilt in Eleventy on Netlify and moved to mattsteele.dev on 2019-03-05. Kept v7's red-to-navy footer; "Software Engineer" by 2021. Repo mattsteele-v8 (was mattsteele-archive).
