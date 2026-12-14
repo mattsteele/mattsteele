@@ -55,9 +55,10 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Replace v9's `public/robots.txt`, which hides /work/ and /resume/, with `app/robots.ts` and the new sitemap
 - [ ] Social sharing tags (Open Graph) on every page
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
-- [ ] Every bare page replaced with the real one (case study, Notes, Icons, Steering files, Résumé), then delete `src/components/bare-page.tsx`
+- [ ] Every bare page replaced with the real one (case study, Notes, Icons, Résumé), then delete `src/components/bare-page.tsx`
 - [ ] Icon set finalized (redraw or approve the 24), SVG zip built
 - [ ] Self-portrait drawn by you (About), plus 2–4 sketches or process images for the About sketchbook. Then delete `src/components/image-placeholder.tsx`
+- [x] /system/agents built (2026-12-13) from the real files
 - [x] /system built (2026-12-13), except the items below
 - [ ] Release date filled in on /system: intro, quality and changelog
 - [ ] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release
