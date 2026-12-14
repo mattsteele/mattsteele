@@ -26,7 +26,7 @@ export const SUMMARY = [
 type Role = {
 	title: string;
 	company: string;
-	location?: string;
+	location: string;
 	start: string;
 	/** Leave out for the current role. */
 	end?: string;
@@ -83,6 +83,7 @@ export const ROLES: Role[] = [
 	{
 		title: "Front-End Developer",
 		company: "Q Digital Studio",
+		location: "Denver, CO",
 		start: "2013-06",
 		end: "2014-05",
 		points: [

@@ -21,7 +21,7 @@ export function Experience() {
 									{title}
 								</h3>
 								<p className="text-ui text-text-secondary">
-									{[company, location].filter(Boolean).join(" · ")}
+									{company} · {location}
 								</p>
 							</div>
 							{points && (
