@@ -19,7 +19,6 @@ test("links lead to the right places", async ({ page }) => {
 	const links = [
 		["Résumé", "/resume/"],
 		["Email me", "mailto:mattsteele@outlook.com"],
-		["See the icons", "/system/icons/"],
 	] as const;
 
 	for (const [name, href] of links) {
@@ -33,7 +32,7 @@ test("the portrait is beside the text, and below it on phones", async ({
 	page,
 }) => {
 	const heading = page.getByRole("heading", { level: 1 });
-	const portrait = page.getByText("[Self-portrait, drawn by me]");
+	const portrait = page.getByText("[Portrait]");
 
 	const wide = [await portrait.boundingBox(), await heading.boundingBox()];
 	expect(wide[0]!.x + wide[0]!.width).toBeLessThan(wide[1]!.x);

@@ -57,7 +57,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
 - [ ] Every bare page replaced with the real one (case study, Notes, Icons, Résumé), then delete `src/components/bare-page.tsx`
 - [ ] Icon set finalized (redraw or approve the 24), SVG zip built
-- [ ] Self-portrait drawn by you (About), plus 2–4 sketches or process images for the About sketchbook. Then delete `src/components/image-placeholder.tsx`
+- [ ] Portrait for About, plus 2–4 of your own sketches or process images for the About sketchbook. The page no longer says who drew the portrait: credit it truthfully, or not at all. Then delete `src/components/image-placeholder.tsx`
 - [x] /system/agents built (2026-12-13) from the real files
 - [x] /system built (2026-12-13), except the items below
 - [ ] Release date filled in on /system: intro, quality and changelog

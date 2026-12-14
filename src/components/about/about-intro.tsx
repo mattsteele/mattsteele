@@ -44,10 +44,7 @@ export function AboutIntro() {
 					</div>
 				</div>
 				<div className="flex flex-col gap-5">
-					<ImagePlaceholder
-						label="Self-portrait, drawn by me"
-						className="aspect-square"
-					/>
+					<ImagePlaceholder label="Portrait" className="aspect-square" />
 					<div className="flex flex-col gap-1">
 						<p className="font-mono text-lead text-text-strong uppercase">
 							Matt Steele
