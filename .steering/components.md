@@ -26,6 +26,8 @@
 - Every icon is in `src/lib/icons.ts`. Show one with `<Icon name="moon" />`; never draw an SVG icon in a component.
 - The stroke is 1.5 px at every size. Set the size with a class such as `size-6`.
 - A new icon is one path that follows the rules on /system/icons. `tests/icons.spec.ts` checks its grid and padding. Name it for what it shows, not what it does.
+- The tiles, the count and the zip on /system/icons are made from that file during the build. Never edit them by hand.
+- Anything that copies text uses `useCopy` (`src/lib/use-copy.ts`), which also gives the message for the `role="status"` element.
 
 ## Header and phone menu
 
