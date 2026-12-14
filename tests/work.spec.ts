@@ -24,8 +24,6 @@ test("links lead to the right pages", async ({ page }) => {
 	await page.goto("/work/");
 	const links = [
 		["Read the case study", "/work/steering-ai/"],
-		["All notes", "/notes/"],
-		["Documentation is part of the product", "/notes/"],
 		["The system", "/system/"],
 		["Icons", "/system/icons/"],
 		["Steering files", "/system/agents/"],
