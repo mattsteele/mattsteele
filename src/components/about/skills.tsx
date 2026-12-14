@@ -1,4 +1,5 @@
 import { Container } from "@/components/container";
+import { SkillList } from "@/components/skill-list";
 
 const SKILLS = [
 	"Design systems at enterprise scale",
@@ -23,16 +24,9 @@ export function Skills() {
 						they&apos;ll ask.
 					</p>
 				</div>
-				<ul className="grid gap-3 font-mono text-label sm:grid-cols-2 md:grid-cols-3 lg:col-span-3">
-					{SKILLS.map((skill) => (
-						<li
-							key={skill}
-							className="rounded-md border border-border px-5 py-4"
-						>
-							{skill}
-						</li>
-					))}
-				</ul>
+				<div className="lg:col-span-3">
+					<SkillList skills={SKILLS} />
+				</div>
 			</Container>
 		</section>
 	);

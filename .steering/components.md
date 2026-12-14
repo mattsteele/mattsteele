@@ -58,6 +58,10 @@
 - The motion samples are the real components.
 - A new shared component gets a row in `src/components/system/component-list.tsx`.
 
+## Résumé page
+
+- All the text and dates are in `src/lib/resume.ts`. Import it on /resume only.
+
 ## Steering files page
 
 - /system/agents shows the real `AGENTS.md` and `.steering/` files, read during the build by `src/lib/steering.ts`. They are public, so keep private notes out of them.

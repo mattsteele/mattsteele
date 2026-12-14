@@ -1,0 +1,59 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, test } from "@playwright/test";
+import { EMPLOYER, ROLES } from "../src/lib/resume";
+
+test("headings are in order, newest role first", async ({ page }) => {
+	await page.goto("/resume/");
+	const main = page.getByRole("main");
+
+	await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+		"Matt Steele",
+	);
+	await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+		"Summary",
+		"Experience",
+		"Skills",
+		"Education",
+	]);
+	await expect(
+		page.locator("#experience").getByRole("heading", { level: 3 }),
+	).toHaveText(ROLES.map(({ title }) => title));
+
+	const starts = ROLES.map(({ start }) => start);
+	expect(starts).toEqual(starts.toSorted().reverse());
+});
+
+test("dates are shown as months", async ({ page }) => {
+	await page.goto("/resume/");
+	const roles = page.locator("#experience ol > li");
+
+	await expect(roles.first()).toContainText("Oct 2020 – Present");
+	await expect(roles.last()).toContainText("Jun 2013 – May 2014");
+});
+
+test("contact links lead to the right places", async ({ page }) => {
+	await page.goto("/resume/");
+	const links = [
+		["mattsteele@outlook.com", "mailto:mattsteele@outlook.com"],
+		["mattsteele.dev", "https://mattsteele.dev"],
+		["linkedin.com/in/mattwsteele", "https://www.linkedin.com/in/mattwsteele"],
+	] as const;
+
+	for (const [name, href] of links) {
+		await expect(
+			page.getByRole("main").getByRole("link", { name, exact: true }),
+		).toHaveAttribute("href", href);
+	}
+});
+
+test("the employer is named on the résumé only", () => {
+	const named = readdirSync("dist", { recursive: true, encoding: "utf8" })
+		.filter((file) => /\.(?:html|txt|js|css|json|xml)$/.test(file))
+		.filter((file) =>
+			readFileSync(join("dist", file), "utf8").includes(EMPLOYER),
+		);
+
+	expect(named).toContain(join("resume", "index.html"));
+	expect(named.filter((file) => !file.startsWith("resume"))).toEqual([]);
+});
