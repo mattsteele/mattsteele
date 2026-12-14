@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { ICON_NAMES, ICONS, toSvg } from "../src/lib/icons";
 
@@ -89,21 +89,19 @@ test("the stroke stays 1.5 px at every size", async ({ page }) => {
 	}
 });
 
-test("the download has every icon", async ({ page }, testInfo) => {
+// scripts/check-icon-zip.mjs checks what's inside the file.
+test("the button downloads the zip", async ({ page }) => {
 	await page.goto("/system/icons/");
-	const download = page.waitForEvent("download");
+	const event = page.waitForEvent("download");
 	await page.getByRole("link", { name: "Download all (.zip)" }).click();
-	const zip = testInfo.outputPath("icons.zip");
-	await (await download).saveAs(zip);
+	const download = await event;
 
-	const unzip = (...options: string[]) =>
-		execFileSync("unzip", options, { encoding: "utf8" });
-
-	expect(unzip("-Z1", zip).trim().split("\n")).toEqual(
-		ICON_NAMES.map((name) => `${name}.svg`),
-	);
-	// Every file in order, so this also checks each one's contents.
-	expect(unzip("-p", zip)).toBe(ICON_NAMES.map(toSvg).join(""));
+	expect(download.suggestedFilename()).toBe("mattsteele-icons.zip");
+	expect(
+		readFileSync(await download.path()).equals(
+			readFileSync("dist/system/icons/mattsteele-icons.zip"),
+		),
+	).toBe(true);
 });
 
 test.describe("without JavaScript", () => {

@@ -9,8 +9,9 @@
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build && node scripts/add-csp.mjs && npm run check:placeholders",
-		"check": "npm run lint && npm run check:tokens && npm run check:contrast && npm run format:check && npm run build",
+		"check": "npm run lint && npm run check:tokens && npm run check:contrast && npm run format:check && npm run build && npm run check:icon-zip",
 		"check:contrast": "node scripts/check-contrast.mjs",
+		"check:icon-zip": "node scripts/check-icon-zip.mjs",
 		"check:placeholders": "node scripts/check-placeholders.mjs",
 		"check:tokens": "node scripts/check-tokens.mjs",
 		"resume:pdf": "node scripts/make-resume-pdf.mjs",
