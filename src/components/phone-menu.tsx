@@ -1,7 +1,7 @@
 import { Icon } from "@/components/icon";
 import { IconButton } from "@/components/icon-button";
 import { NavLink } from "@/components/nav-link";
-import { HEADER_PAGES } from "@/lib/site";
+import { PAGES } from "@/lib/site";
 
 const MENU_ID = "phone-menu";
 
@@ -28,7 +28,7 @@ export function PhoneMenu() {
 				className="absolute inset-x-0 top-target bottom-auto mt-6 w-full border-y border-border bg-surface text-text opacity-0 transition-opacity open:opacity-100 starting:open:opacity-0"
 			>
 				<ul className="divide-y divide-border">
-					{HEADER_PAGES.map((page) => (
+					{PAGES.map((page) => (
 						<li key={page.href}>
 							<NavLink
 								{...page}

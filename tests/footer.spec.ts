@@ -4,8 +4,8 @@ import packageJson from "../package.json" with { type: "json" };
 const STEPS = [
 	["Work", "/work/"],
 	["About", "/about/"],
-	["Notes", "/notes/"],
 	["System", "/system/"],
+	["Résumé", "/resume/"],
 	["GitHub", "https://github.com/mattsteele"],
 	["LinkedIn", "https://www.linkedin.com/in/mattwsteele"],
 ] as const;

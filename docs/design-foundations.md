@@ -39,7 +39,7 @@ Contrast (dark): muted on bg 5.7, text on bg 11.9, rose-400 on bg 5.4. (Light): 
 Two rose steps flowing into slate, both themes; dark is the same walk, deeper. One label color in both themes: white.
 - Dark: rose-600, rose-700, slate-500, slate-600, slate-900, slate-950 (GitHub step moved from slate-800 to slate-900 so it no longer matches the slate-800 page). Label ink: white on every step (changed 2026-12-12, top step was rose-500 with dark text).
 - Light: rose-600, rose-700, slate-500, slate-600, slate-700, slate-800. Label ink: white on every step (changed 2026-12-12, was mixed dark/white). Contrast with white: 4.7, 6.3, 4.8, 7.6, 10.4, 14.6.
-- Used once per page: the footer, on every page. Six links, one per step: Work, About, Notes, System, GitHub, LinkedIn.
+- Used once per page: the footer, on every page. Six links, one per step: Work, About, System, Résumé, GitHub, LinkedIn.
 - Colophon under it: bg + text-muted, with the site version (links to /system) and a low-key Western Code ↗ link.
 
 ## Type — Geist + Geist Mono (chosen 2026-12-12)
@@ -66,7 +66,7 @@ The stepped footer and its growing hover bar date back to v7 (2015, WordPress): 
 Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · prefers-reduced-motion respected · theme toggle (44 px, aria-label) in every header · icon-only controls are real buttons with names.
 
 ## Navigation and shared parts (v0.4.0)
-- Header on every page: Work · About · Notes · System · Résumé · theme toggle.
+- Header on every page: Work · About · System · Résumé · theme toggle.
 - Phone menu, open (designed in code 2026-12-13, no board yet): a full-width `surface` panel under the header, 48 px rows with dividers, current page underlined, ✕ in place of ☰. Fades in over 250ms. Details in `.steering/components.md`.
 - Differs from the boards: the home link is named "mattsteele.dev home" so it matches its visible text (WCAG 2.5.3), and the current page's underline uses `accent-text`.
 - Contact band above the footer on every page: "Let's talk", Email me (mattsteele@outlook.com) + LinkedIn. No availability signal.
@@ -88,10 +88,11 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 
 ## Page decisions (2026-12-12)
 - No stats bar, no colleague quotes. Credibility lives in the headline, career copy, the case study, the public repo and published quality numbers.
-- Home: hero (system stack as an outlined, stepped diagram) · what I work on · the short version (timeline) · notes (2 launch posts) · contact.
+- No Notes section, posts or RSS feed (decided 2026-12-14): the site shows finished work and has nothing that needs regular writing. The boards still show Notes.
+- Home: hero (system stack as an outlined, stepped diagram) · what I work on · the short version (timeline) · how the work gets done (links to the case study, /system and /system/agents) · contact.
 - Phones show the same copy as desktop (decided 2026-12-13). The phone boards have shorter text in places; the desktop boards win.
 - Section labels are bare mono words (no numbers). AI is named in the Home headline, the case study and /system/agents; not in the contact band.
-- Work: featured case study (steering AI, at `/work/steering-ai/`), Notes on how I work (cards that link into /notes; one content type, no /work/[slug]), Built in public (2×2, incl. GitHub source), Earlier work (Clover Partners 2016–2017; old URLs 301 here).
+- Work: featured case study (steering AI, at `/work/steering-ai/`), How I work (three principles, no links), Built in public (2×2, incl. GitHub source), Earlier work (Clover Partners 2016–2017; old URLs 301 here).
 - About differs from the boards: the h1 uses the `h1` token (56, not 48), the first three career cards share one gray top edge, and on phones the text comes before the portrait, so the page starts with its heading.
 - About: intro, sketchbook (Design, by hand), career chapters, How I work with people, What I bring (9 items).
 - /system/agents differs from its board: it shows the real files in full and the real North Star rules, and each file has its own address. On phones the file list sits above the file.

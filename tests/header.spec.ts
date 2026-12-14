@@ -1,7 +1,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const LABELS = ["Work", "About", "Notes", "System", "Résumé"];
+const LABELS = ["Work", "About", "System", "Résumé"];
 const PHONE = { width: 390, height: 844 };
 
 const mainNav = (page: Page) => page.getByRole("navigation", { name: "Main" });
@@ -119,9 +119,9 @@ test.describe("phone menu", () => {
 	test("closes after choosing a link", async ({ page }) => {
 		await page.goto("/");
 		await menuButton(page).click();
-		await mainNav(page).getByRole("link", { name: "Notes" }).click();
+		await mainNav(page).getByRole("link", { name: "Résumé" }).click();
 
-		await expect(page).toHaveURL(/\/notes\/$/);
+		await expect(page).toHaveURL(/\/resume\/$/);
 		await expect(mainNav(page)).toBeHidden();
 	});
 

@@ -45,11 +45,10 @@
 
 ## Page sections
 
-- `SectionHeading` is the small mono label, the `h2` (`compact` for secondary sections) and an optional intro. `TextLink` is for links in or near text; pass `arrow` for "All notes →".
+- `SectionHeading` is the small mono label, the `h2` (`compact` for secondary sections) and an optional intro. `TextLink` is for links in or near text; pass `arrow` for "All work →".
 - Each page's sections are in `src/components/<page>/`, and its `page.tsx` lists them in order.
 - `LinkCard` is a card that is one large link. Only its title is the link's name. Cards that aren't links get no hover effect.
 - `ImagePlaceholder` holds the space for an image that isn't ready. None may reach launch.
-- Note titles and links are in `src/lib/notes.ts`, shared by Home and Work.
 - The system stack and the review loop are each one image to screen readers (`role="img"` with a label). If the steps change, change the label too.
 
 ## System page
@@ -76,7 +75,7 @@
 ## Footer ladder
 
 - The ladder is the footer only. One per page.
-- Six steps, rose into slate: Work, About, Notes, System, GitHub, LinkedIn. White labels.
+- Six steps, rose into slate: Work, About, System, Résumé, GitHub, LinkedIn. White labels.
 - A 4 px bar grows along the step on hover and on keyboard focus.
 - The focus ring is white and 8 px inside the step, because the steps touch and would cover an outside ring.
 - The colophon sits under it: version (from `package.json`, links to /system), "Built with Next.js + Tailwind · hosted on Cloudflare", and the Western Code link.

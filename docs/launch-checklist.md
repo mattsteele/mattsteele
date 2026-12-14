@@ -33,7 +33,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Version set to v10.0.0 (tenth version of the site, confirmed by theme folders matt-steele-v6 and matt-steele-v7 in the Wayback Machine); changelog starts at 10.0.0
 - [x] Earlier versions strip on /system: real screenshots of v5–v9 (Wayback captures Oct 2013, Oct 2016, Dec 2021; v6 from iCloud; v9 from the live site in both themes)
 - [x] No "I own" language anywhere: the team owns the system together
-- [x] Practice notes merged into Notes (one content type); Notes in the header nav
+- [x] Notes dropped (2026-12-14): no posts, no RSS feed. Home links to finished work, Work shows three principles, and Résumé takes the Notes step in the ladder
 - [x] Neutrals switched from gray to slate; rose is the only accent
 - [x] Motion: hover states and tokens (250 / 400 / 750 ms), off under reduced motion
 - [x] About page built (2026-12-13), except the images and copy below
@@ -41,14 +41,14 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Design-background chapter: one or two sentences (About card 01). Possible material: the move from TV/video to the web ("A note to those making a career change", spring 2013; the 2012 site said "I work in video and Web")
 - [x] Work page built (2026-12-13), except the items below
 - [ ] Work: the case study's outcome line (`src/components/work/featured-case-study.tsx`)
-- [ ] Work: remove the developer-experience note card if its post isn't written by launch
 - [ ] Steering-AI case study written: problem, approach, a verifiable outcome; Method diagram labels matched to your real setup
-- [x] Home page built (2026-12-13), except the notes below
-- [ ] Two launch posts written: "Documentation is part of the product" and "Design, prototype, test, repeat". Then, in `src/lib/notes.ts`, link each to its post and add the dates
-- [ ] Designs still to mock up (both themes): case study page, Notes index + post template, /resume/, 404, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
+- [x] Home page built (2026-12-13)
+- [ ] Designs still to mock up (both themes): case study page, /resume/, 404, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
 - [ ] Update the /system/agents board to match the real files: North Star (now seven rules, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
+- [ ] Copy pass, Work: two "How I work" cards still read like teasers for posts ("What three years of prototyping taught me…", "Why a component change…")
+- [ ] Remove Notes from the boards: header, ladder, Home, Work and sitemap
 - [ ] Update the Icons and About boards: corrected `sun`, `link`, `rss`, `tag` and `agent`, who drew the icons, and no "I drew" claim on About
 - [ ] Update the boards with the tokens added in the build: white focus ring on the footer ladder, the darker primary button hover in dark and the new color names (see `docs/design-foundations.md`)
 - [x] Accessibility check: axe runs on every page in both themes (`npm test`, done 2026-12-13)
@@ -56,7 +56,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Replace v9's `public/robots.txt`, which hides /work/ and /resume/, with `app/robots.ts` and the new sitemap
 - [ ] Social sharing tags (Open Graph) on every page
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
-- [ ] Every bare page replaced with the real one (case study, Notes), then delete `src/components/bare-page.tsx`
+- [ ] Every bare page replaced with the real one (case study), then delete `src/components/bare-page.tsx`
 - [x] Icon set approved, five icons corrected, SVG zip built (2026-12-13)
 - [ ] Portrait for About, plus 2–4 of your own sketches or process images for the About sketchbook. The page no longer says who drew the portrait: credit it truthfully, or not at all. Then delete `src/components/image-placeholder.tsx`
 - [x] /system/agents built (2026-12-13) from the real files
@@ -66,7 +66,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Résumé (built 2026-12-13, text still to review in the copy pass): keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
 - [x] 301 redirects from `/work/<old-project>/` to `/work#earlier-work`
 - [x] v9 card on /system links to `archive/v9` (works for visitors once the repo is public)
-- [ ] Employer's social media / outside-publication policy checked for the case study, posts and About copy
+- [ ] Employer's social media / outside-publication policy checked for the case study and About copy
 - [ ] North Star pass: tokens only, both themes, WCAG 2.2 AA, latest stable deps, docs + changelog updated
 
 ## Versioning
@@ -133,7 +133,7 @@ Old versions live in git history only. No archive subdomain: the old site is not
 - Handoff package built 2026-12-13: `CLAUDE.md`, `docs/`, `design/` (unzip at the repo root on the `v10` branch).
 
 ## Home sections (launch)
-Hero · what I work on · the short version (timeline) · notes (2 posts) · contact
+Hero · what I work on · the short version (timeline) · how the work gets done · contact
 
 ## After launch
 - LinkedIn rewritten to match the site (the site is the source of truth): headline, About, current roles, Brand Iron trimmed. LinkedIn still names the employer.
@@ -145,7 +145,6 @@ Hero · what I work on · the short version (timeline) · notes (2 posts) · con
 - Git (same pattern as mattsteele): Western Code v1 = 2019–2025 Eleventy site (repo `westerncode-archive`, renamed `westerncode-v1`), v2 = 2025 Astro site (repo `westerncode`, live). Done 2026-12-13: v1 imported into `westerncode` as `archive/v1` + tag `v1-final`, both rulesets active (`archive/*` branches; `*-final` and `v*` tags), `westerncode-v1` README pointer and clone/cd steps fixed, repo archived. When the redesign starts: tag `v2-final` on `main` and branch `archive/v2` before the first redesign commit; the redesign is v3.
 
 ## Hide until ready
-- Notes cards on Work whose posts aren't written yet (the developer-experience note)
 - Component pages under /system (planned ×10)
 - /colophon, /uses, /now
 

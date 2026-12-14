@@ -4,7 +4,7 @@ import { Icon } from "@/components/icon";
 import { NavLink } from "@/components/nav-link";
 import { PhoneMenu } from "@/components/phone-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { HEADER_PAGES } from "@/lib/site";
+import { PAGES } from "@/lib/site";
 
 export function SiteHeader() {
 	return (
@@ -21,7 +21,7 @@ export function SiteHeader() {
 				</Link>
 				<nav aria-label="Main" className="hidden md:block">
 					<ul className="flex gap-8">
-						{HEADER_PAGES.map((page) => (
+						{PAGES.map((page) => (
 							<li key={page.href}>
 								<NavLink {...page} />
 							</li>
