@@ -1,16 +1,14 @@
+import { SystemHeading } from "@/components/system/system-heading";
 import { SystemSection } from "@/components/system/system-section";
 import { COLOR_TOKEN_COUNT, RAMPS } from "@/lib/tokens";
 
 export function Color() {
 	return (
 		<SystemSection id="color" className="flex flex-col gap-6">
-			<div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-				<h2 className="text-h2-compact text-text-strong">Color</h2>
-				<p className="font-mono text-caption text-text-muted">
-					{RAMPS.length} ramps · {COLOR_TOKEN_COUNT} theme tokens · light
-					mirrors dark
-				</p>
-			</div>
+			<SystemHeading
+				title="Color"
+				note={`${RAMPS.length} ramps · ${COLOR_TOKEN_COUNT} theme tokens · light mirrors dark`}
+			/>
 			{RAMPS.map(({ name, shades }) => (
 				<div key={name} className="flex flex-col gap-2">
 					<h3 className="font-mono text-caption">{name}</h3>

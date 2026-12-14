@@ -1,3 +1,4 @@
+import { SystemHeading } from "@/components/system/system-heading";
 import { SystemSection } from "@/components/system/system-section";
 
 const COMPONENTS = [
@@ -16,10 +17,7 @@ const COMPONENTS = [
 export function ComponentList() {
 	return (
 		<SystemSection id="components" className="flex flex-col gap-6">
-			<div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-				<h2 className="text-h2-compact text-text-strong">Components</h2>
-				<p className="font-mono text-caption text-text-muted">in both themes</p>
-			</div>
+			<SystemHeading title="Components" note="in both themes" />
 			<ul className="grid gap-3 md:grid-cols-2">
 				{COMPONENTS.map(({ name, tag }) => (
 					<li

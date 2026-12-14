@@ -50,6 +50,11 @@
 - The motion samples are the real components.
 - A new shared component gets a row in `src/components/system/component-list.tsx`.
 
+## Steering files page
+
+- /system/agents shows the real `AGENTS.md` and `.steering/` files, read during the build by `src/lib/steering.ts`. They are public, so keep private notes out of them.
+- A new steering file needs a row in that list. North Star rules keep the form `1. **Title.** Text`, because the cards are made from it.
+
 ## Images
 
 - Import images from `src/assets/` and show them with `next/image`. Nothing resizes them, so save them as WebP at twice the size they are shown.

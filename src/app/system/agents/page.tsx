@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { BarePage } from "@/components/bare-page";
+import { FileViewer } from "@/components/agents/file-viewer";
+import { getSteeringFile } from "@/lib/steering";
 
 export const metadata: Metadata = { title: "Steering files" };
 
 export default function AgentsPage() {
-	return <BarePage title="Steering files" />;
+	return <FileViewer file={getSteeringFile("")} />;
 }
