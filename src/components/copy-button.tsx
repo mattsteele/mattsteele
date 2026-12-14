@@ -32,9 +32,7 @@ export function CopyButton({ targetId }: { targetId: string }) {
 				onClick={copy}
 				className="flex min-h-target cursor-pointer items-center gap-2 text-accent-text transition-colors hover:text-accent-text-hover noscript:hidden"
 			>
-				<Icon>
-					<path d="M8 8h11.5v11.5H8z M16 8V4.5H4.5V16H8" />
-				</Icon>
+				<Icon name="copy" />
 				{LABELS[state]}
 			</button>
 			<span role="status" className="sr-only">

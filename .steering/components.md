@@ -21,6 +21,12 @@
 - An inline script in the root layout sets the class before first paint, so the wrong theme never flashes.
 - The toggle (`src/components/theme-toggle.tsx`) is 44 px, and its name says what it will do: "Switch to dark theme".
 
+## Icons
+
+- Every icon is in `src/lib/icons.ts`. Show one with `<Icon name="moon" />`; never draw an SVG icon in a component.
+- The stroke is 1.5 px at every size. Set the size with a class such as `size-6`.
+- A new icon is one path that follows the rules on /system/icons. `tests/icons.spec.ts` checks its grid and padding. Name it for what it shows, not what it does.
+
 ## Header and phone menu
 
 - The root layout adds the skip link and the header (`src/components/site-header.tsx`). The page list is in `src/lib/site.ts`.

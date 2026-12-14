@@ -14,16 +14,11 @@ export function PhoneMenu() {
 		<div className="group/menu md:hidden">
 			<IconButton popoverTarget={MENU_ID}>
 				<span className="sr-only">Menu</span>
-				<Icon strokeWidth={1.8}>
-					<path
-						className="group-has-open/menu:hidden"
-						d="M4 7h16M4 12h16M4 17h16"
-					/>
-					<path
-						className="hidden group-has-open/menu:block"
-						d="M6 6l12 12M18 6L6 18"
-					/>
-				</Icon>
+				<Icon name="menu" className="size-icon group-has-open/menu:hidden" />
+				<Icon
+					name="close"
+					className="hidden size-icon group-has-open/menu:block"
+				/>
 			</IconButton>
 			{/* top + margin = the header's height (44 px button, 12 px twice). */}
 			<nav

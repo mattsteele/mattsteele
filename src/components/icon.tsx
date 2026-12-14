@@ -1,16 +1,24 @@
-import type { ComponentProps } from "react";
+import { ICONS, type IconName } from "@/lib/icons";
 
-/** A 24-unit line icon. Decorative: the control around it has the name. */
-export function Icon(props: ComponentProps<"svg">) {
+type IconProps = { name: IconName; className?: string };
+
+/**
+ * An icon from the set. The stroke stays the same width at every size.
+ * Decorative: the control around it has the name.
+ */
+export function Icon({ name, className = "size-icon" }: IconProps) {
 	return (
 		<svg
-			className="size-icon"
+			className={className}
 			viewBox="0 0 24 24"
 			fill="none"
 			stroke="currentColor"
-			strokeWidth={1.6}
+			strokeWidth={1.5}
+			strokeLinecap="round"
+			strokeLinejoin="round"
 			aria-hidden="true"
-			{...props}
-		/>
+		>
+			<path vectorEffect="non-scaling-stroke" d={ICONS[name]} />
+		</svg>
 	);
 }
