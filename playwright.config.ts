@@ -10,6 +10,8 @@ export default defineConfig({
 	fullyParallel: true,
 	forbidOnly: isCI,
 	retries: isCI ? 1 : 0,
+	// One worker per core. The default is half, which is one on GitHub.
+	workers: isCI ? "100%" : undefined,
 	reporter: isCI ? "github" : "list",
 	use: {
 		baseURL: `http://localhost:${PORT}`,

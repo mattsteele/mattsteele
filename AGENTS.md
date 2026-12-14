@@ -38,7 +38,7 @@ npm run share:image     # remake the share image from the last build
 npx serve dist          # check the exported build locally
 ```
 
-GitHub Actions runs `npm run check` and `npm test` on every push. The first time, run `npx playwright install` to download the test browsers.
+GitHub Actions runs `npm run check` and `npm test` on every push. The first time, run `npx playwright install` to download the test browsers. When you update `@playwright/test`, change the image version in `.github/workflows/check.yml` to match.
 
 `npm run dev` also writes to `dist/`, so run a fresh `npm run build` before checking the export.
 
