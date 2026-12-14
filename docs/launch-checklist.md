@@ -49,14 +49,15 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
 - [ ] Update the /system/agents board to match the real files: North Star (now seven rules, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
+- [ ] Update the Icons and About boards: corrected `sun`, `link`, `rss`, `tag` and `agent`, who drew the icons, and no "I drew" claim on About
 - [ ] Update the boards with the tokens added in the build: white focus ring on the footer ladder, the darker primary button hover in dark and the new color names (see `docs/design-foundations.md`)
 - [x] Accessibility check: axe runs on every page in both themes (`npm test`, done 2026-12-13)
 - [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
 - [ ] Replace v9's `public/robots.txt`, which hides /work/ and /resume/, with `app/robots.ts` and the new sitemap
 - [ ] Social sharing tags (Open Graph) on every page
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
-- [ ] Every bare page replaced with the real one (case study, Notes, Icons, Résumé), then delete `src/components/bare-page.tsx`
-- [ ] Icon set finalized (redraw or approve the 24), SVG zip built
+- [ ] Every bare page replaced with the real one (case study, Notes, Résumé), then delete `src/components/bare-page.tsx`
+- [x] Icon set approved, five icons corrected, SVG zip built (2026-12-13)
 - [ ] Portrait for About, plus 2–4 of your own sketches or process images for the About sketchbook. The page no longer says who drew the portrait: credit it truthfully, or not at all. Then delete `src/components/image-placeholder.tsx`
 - [x] /system/agents built (2026-12-13) from the real files
 - [x] /system built (2026-12-13), except the items below

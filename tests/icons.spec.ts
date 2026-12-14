@@ -72,6 +72,23 @@ test("says when copying fails", async ({ page }) => {
 	await expect(page.getByRole("status")).toHaveText("Couldn't copy: moon");
 });
 
+test("the stroke stays 1.5 px at every size", async ({ page }) => {
+	await page.goto("/system/icons/");
+	const sizes = page.locator("#sizes li");
+
+	await expect(sizes).toHaveText(["16 px", "20 px", "24 px", "32 px", "48 px"]);
+	for (const item of await sizes.all()) {
+		const icon = item.locator("svg");
+		const box = await icon.boundingBox();
+		expect(`${box?.width} px`).toBe(await item.textContent());
+		await expect(icon.locator("path")).toHaveCSS(
+			"vector-effect",
+			"non-scaling-stroke",
+		);
+		await expect(icon.locator("path")).toHaveCSS("stroke-width", "1.5px");
+	}
+});
+
 test("the download has every icon", async ({ page }, testInfo) => {
 	await page.goto("/system/icons/");
 	const download = page.waitForEvent("download");
