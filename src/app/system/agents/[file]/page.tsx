@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FileViewer } from "@/components/agents/file-viewer";
+import { pageMetadata } from "@/lib/metadata";
 import { getSteeringFile, STEERING_FILES } from "@/lib/steering";
 
 type Props = PageProps<"/system/agents/[file]">;
@@ -14,8 +15,12 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const { path } = getSteeringFile((await params).file);
-	return { title: `${path} · Steering files` };
+	const { path, href } = getSteeringFile((await params).file);
+	return pageMetadata({
+		title: `${path} · Steering files`,
+		description: `${path}, one of the files that steer the AI agents building this site, published as it is.`,
+		path: href,
+	});
 }
 
 export default async function SteeringFilePage({ params }: Props) {

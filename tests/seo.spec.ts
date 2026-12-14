@@ -37,3 +37,51 @@ test("v9's sitemap redirects to the new one", async ({ request }) => {
 		expect(response.headers().location, path).toBe("/sitemap.xml");
 	}
 });
+
+test("every page has its own title, description and share tags", async ({
+	page,
+	request,
+}) => {
+	const seen = { titles: new Set(), descriptions: new Set() };
+
+	for (const path of PATHS) {
+		await page.goto(path);
+		const content = (name: string) =>
+			page.locator(`meta[property="${name}"], meta[name="${name}"]`);
+		const title = await page.title();
+		const description = await content("description").getAttribute("content");
+
+		expect(title, path).toContain("Matt Steele");
+		expect(description!.length, path).toBeGreaterThan(50);
+		expect(description!.length, path).toBeLessThanOrEqual(160);
+		seen.titles.add(title);
+		seen.descriptions.add(description);
+
+		await expect(content("og:title")).toHaveAttribute("content", title);
+		await expect(content("og:description")).toHaveAttribute(
+			"content",
+			description!,
+		);
+		await expect(content("twitter:card")).toHaveAttribute(
+			"content",
+			"summary_large_image",
+		);
+		for (const address of [
+			page.locator("link[rel=canonical]"),
+			content("og:url"),
+		]) {
+			const url = await address.evaluate(
+				(element) =>
+					element.getAttribute("href") ?? element.getAttribute("content"),
+			);
+			expect(new URL(url!).href, path).toBe(`${SITE_URL}${path}`);
+		}
+
+		const image = await content("og:image").getAttribute("content");
+		const response = await request.get(new URL(image!).pathname);
+		expect(response.headers()["content-type"], path).toBe("image/png");
+	}
+
+	expect(seen.titles.size).toBe(PATHS.length);
+	expect(seen.descriptions.size).toBe(PATHS.length);
+});

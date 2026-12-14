@@ -6,6 +6,12 @@
 - One `h1`, with headings in order.
 - The header with navigation and the theme toggle, the contact band and the footer ladder.
 
+## Page titles and sharing
+
+- Every page sets its `metadata` with `pageMetadata()` (`src/lib/metadata.ts`): a title, a description of 50 to 160 characters taken from the page's own copy, and its address.
+- A new page goes in `src/app/sitemap.ts`. `tests/seo.spec.ts` checks every page for both.
+- The share image is `src/assets/share.png`. `npm run share:image` makes it again from the built site's fonts and colors.
+
 ## Every component
 
 - Uses the right HTML element first. ARIA only fills what HTML can't do.

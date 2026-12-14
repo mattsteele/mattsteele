@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { Experience } from "@/components/resume/experience";
 import { Month } from "@/components/resume/month";
@@ -6,8 +5,14 @@ import { ResumeIntro } from "@/components/resume/resume-intro";
 import { SplitSection } from "@/components/split-section";
 import { SkillList } from "@/components/skill-list";
 import { EDUCATION, SKILLS, SUMMARY, UPDATED } from "@/lib/resume";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Résumé" };
+export const metadata = pageMetadata({
+	title: "Résumé",
+	description:
+		"The résumé of Matt Steele, Senior Software Engineer in Denver, with a PDF to download.",
+	path: "/resume/",
+});
 
 export default function ResumePage() {
 	return (

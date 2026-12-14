@@ -13,6 +13,7 @@
 		"check:contrast": "node scripts/check-contrast.mjs",
 		"check:tokens": "node scripts/check-tokens.mjs",
 		"resume:pdf": "node scripts/make-resume-pdf.mjs",
+		"share:image": "node scripts/make-share-image.mjs",
 		"test": "playwright test",
 		"lint": "eslint .",
 		"format": "prettier --write .",

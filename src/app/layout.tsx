@@ -11,11 +11,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
-	title: {
-		default: "Matt Steele | Senior Software Engineer",
-		template: "%s | Matt Steele",
-	},
-	description: "The personal site of Matt Steele",
+	// For the 404. Every other page uses pageMetadata().
+	title: { default: "Matt Steele", template: "%s | Matt Steele" },
 	icons: {
 		icon: [
 			{ url: "/favicon.ico", type: "image/x-icon" },
