@@ -31,7 +31,10 @@ test("links lead to the right pages", async ({ page }) => {
 		["See how I work", "/work/"],
 		["About + career", "/about/"],
 		["The full story", "/about/"],
-		["All notes", "/notes/"],
+		["All work", "/work/"],
+		["How I steer AI across a design system case study", "/work/steering-ai/"],
+		["The design system behind this site design system", "/system/"],
+		["How this site is steered steering files", "/system/agents/"],
 	] as const;
 
 	for (const [name, href] of links) {

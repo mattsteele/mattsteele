@@ -8,7 +8,7 @@ const COMPONENTS = [
 	{ name: "Icon button", tag: "theme toggle" },
 	{ name: "Tag", tag: "pill" },
 	{ name: "Card", tag: "surface" },
-	{ name: "List row", tag: "notes" },
+	{ name: "List row", tag: "work" },
 	{ name: "Chapter card", tag: "career" },
 	{ name: "Stepped ladder", tag: "signature" },
 	{ name: "Contact band", tag: "every page" },
