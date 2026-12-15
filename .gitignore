@@ -33,7 +33,7 @@ pnpm-debug.log*
 .idea/
 
 # private notes for Claude
-CLAUDE.local.md
+*.local.md
 
 # test output
 test-results/
