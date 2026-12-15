@@ -19,7 +19,7 @@ export const CONTACT = [
 ];
 
 export const SUMMARY = [
-	"I'm a senior software engineer on an enterprise design systems team. I built and run the web application where designers and developers learn and use the system, and I set up the AI workflows that I and other contributors work with.",
+	"I'm a senior software engineer on an enterprise design systems team. I rebuilt and run the web application where designers and developers learn and use the system, and I set up the AI workflows that I and other contributors work with.",
 	"10+ years in software engineering, with a background in design. I focus on accessibility, developer experience, and code that other people can contribute to safely.",
 ];
 
@@ -40,10 +40,9 @@ export const ROLES: Role[] = [
 		location: "Denver, CO",
 		start: "2020-10",
 		points: [
-			"Architected and built the design system's documentation application in Next.js, React and TypeScript: live component demos, code examples, search, a token browser and versioned docs.",
-			"Migrated the whole application by hand from Vue to Next.js and React.",
-			"Run its monthly releases and keep it modern, in step with the design system's releases.",
-			"Built the workflow that lets designers publish through merge requests: templates, automated checks, previews and scripts. Publishing got faster, more designers contribute, and support questions dropped.",
+			"Rebuilt the design system's documentation application by hand, migrating it from Vue to Next.js, React and TypeScript: live component demos, code examples, search, a token browser and versioned docs.",
+			"Run and modernize it: monthly releases, a move to CSS Modules, the latest Next.js, and end-to-end tests with Playwright.",
+			"Modernized the workflow that lets designers publish through merge requests: templates, automated checks, previews and scripts. Publishing got faster, more designers contribute, and support questions dropped.",
 			"Set up and maintain the AI steering files and skills that I and other contributors use to draft, refactor and document within the system's rules.",
 			"Test for accessibility (automated checks, screen readers and audits) with the team's accessibility specialists.",
 			"Handle the technical side of the monthly icon release.",
