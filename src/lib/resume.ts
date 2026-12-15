@@ -19,8 +19,8 @@ export const CONTACT = [
 ];
 
 export const SUMMARY = [
-	"I am a Software Engineer specializing in design systems, developer tools, and scalable web applications with Amazon Web Services (AWS). I optimize developer experience (DX) through modern frameworks, automation, and AI-powered tooling.",
-	"I deliver accessible, high-performance JavaScript solutions using Angular, React, and Vue with expertise in documentation, collaboration, and best practices for modern web development, including integrating LLMs to accelerate engineering workflows.",
+	"I'm a senior software engineer on an enterprise design systems team. I built and run the web application where designers and developers learn and use the system, and I set up the AI workflows that I and other contributors work with.",
+	"10+ years in software engineering, with a background in design. I focus on accessibility, developer experience, and code that other people can contribute to safely.",
 ];
 
 type Role = {
@@ -40,11 +40,13 @@ export const ROLES: Role[] = [
 		location: "Denver, CO",
 		start: "2020-10",
 		points: [
-			"Help build and grow a company-wide design system with the team, to ensure consistent, accessible user interfaces across multiple products.",
-			"Develop and maintain reusable component libraries using Angular and React, improving developer efficiency and code quality.",
-			"Create comprehensive documentation and onboarding materials to support engineering teams and drive adoption of best practices.",
-			"Collaborate with product, design, and engineering teams to deliver solutions aligned with business goals and accessibility standards.",
-			"Implement tools, automation, and AI-powered solutions using LLMs to streamline workflows and enhance developer experience (DX).",
+			"Architected and built the design system's documentation application in Next.js, React and TypeScript: live component demos, code examples, search, a token browser and versioned docs.",
+			"Migrated the whole application by hand from Vue to Next.js and React.",
+			"Run its monthly releases and keep it modern, in step with the design system's releases.",
+			"Built the workflow that lets designers publish through merge requests: templates, automated checks, previews and scripts. Publishing got faster, more designers contribute, and support questions dropped.",
+			"Set up and maintain the AI steering files and skills that I and other contributors use to draft, refactor and document within the system's rules.",
+			"Test for accessibility (automated checks, screen readers and audits) with the team's accessibility specialists.",
+			"Handle the technical side of the monthly icon release.",
 		],
 	},
 	{
@@ -94,17 +96,15 @@ export const ROLES: Role[] = [
 
 export const SKILLS = [
 	"Design Systems",
+	"Next.js, React, TypeScript",
+	"Angular, Vue",
+	"AI Agents + Workflows",
+	"Accessibility (WCAG)",
 	"Developer Experience (DX)",
+	"Contributor Workflows (Git, Merge Requests)",
+	"Release Automation",
+	"Prototyping",
 	"Amazon Web Services (AWS)",
-	"JavaScript, TypeScript",
-	"Angular, React, Vue",
-	"Accessibility",
-	"Component Libraries",
-	"Documentation",
-	"Cross-functional Collaboration",
-	"Performance Optimization",
-	"eCommerce Platforms",
-	"Content Management Systems (CMS)",
 ];
 
 export const EDUCATION = {
