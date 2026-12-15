@@ -64,7 +64,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
 - [x] Every bare page replaced with the real one (2026-12-14)
 - [x] Icon set approved, five icons corrected, SVG zip built (2026-12-13)
-- [x] Portrait for About: the illustrated portrait from v9 (400 px, the largest copy). Not credited.
+- [x] Portrait for About: the illustrated portrait from v9 (400 px, the largest copy). Never credited: a former employer made one for each employee.
 - [ ] 2–4 of your own sketches or process images for the About sketchbook. Then delete `src/components/image-placeholder.tsx`
 - [x] /system/agents built (2026-12-13) from the real files
 - [x] /system built (2026-12-13), except the items below
