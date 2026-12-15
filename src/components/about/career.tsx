@@ -24,7 +24,7 @@ const CHAPTERS = [
 		when: "2020–now",
 		title: "Building the system, with the team",
 		role: "Senior Software Engineer · design systems team",
-		text: "Components in Web Components, React and Angular, documentation, icons, and the AI agents and checks that keep the work on-system.",
+		text: "Components from Web Components to React and Angular, documentation, and the AI agents and checks that keep the work on-system.",
 		isCurrent: true,
 	},
 ];

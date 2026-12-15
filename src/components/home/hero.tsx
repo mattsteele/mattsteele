@@ -15,9 +15,9 @@ export function Hero() {
 					</h1>
 					<p className="max-w-lead text-intro">
 						I build the building blocks designers and developers ship with:
-						accessible components, clear documentation and icons for an
-						enterprise design system. AI agents help me build them faster,
-						following rules I set.
+						accessible components and clear documentation for an enterprise
+						design system. AI agents help me build them faster, following rules
+						I set.
 					</p>
 					<p className="max-w-lead font-mono text-caption text-text-muted md:text-label">
 						Design engineer · 10+ years in software engineering · trained in

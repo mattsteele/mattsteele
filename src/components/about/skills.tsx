@@ -6,7 +6,7 @@ const SKILLS = [
 	"Design-to-code judgment",
 	"Design → prototype → test",
 	"Web Components · React · Angular · Vue",
-	"Documentation + icon systems",
+	"Documentation",
 	"Accessibility · WCAG 2.2 AA",
 	"Developer experience + tooling",
 	"AI agents, kept on-system with rules and checks",

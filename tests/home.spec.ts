@@ -16,7 +16,6 @@ test("headings are in order", async ({ page }) => {
 		"H3",
 		"H3",
 		"H3",
-		"H3",
 		"H2",
 		"H3",
 		"H3",

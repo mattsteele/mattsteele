@@ -12,8 +12,8 @@ export function IconsIntro() {
 				</p>
 				<h1 className="max-w-heading text-h1 text-text-strong">Icons</h1>
 				<p className="max-w-lead text-lead text-text-secondary">
-					A small set Claude drew for this site, with the same rules I use for
-					icon systems at work: one grid, one stroke, one way to color them.
+					A small set Claude drew for this site, within rules I set: one grid,
+					one stroke, one way to color them.
 				</p>
 				<ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-label text-text-muted">
 					<li className="text-text-strong">{ICON_NAMES.length} icons</li>

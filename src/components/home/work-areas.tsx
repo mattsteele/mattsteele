@@ -5,17 +5,12 @@ const AREAS = [
 	{
 		path: "components/",
 		title: "Components, with the team",
-		text: "Accessible Web Components, plus React and Angular versions, built to be easy to use.",
+		text: "Tokens feed Web Components, which feed the React and Angular libraries. Accessible at every layer, built to be easy to use.",
 	},
 	{
 		path: "docs/",
 		title: "Documentation",
 		text: "How every component, token and standard is meant to be used. Good docs are developer experience, and much of my time goes here.",
-	},
-	{
-		path: "icons/",
-		title: "Icon library",
-		text: "The icons product teams across the company use, shipped in each monthly release.",
 	},
 	{
 		path: ".steering/",
@@ -36,7 +31,7 @@ export function WorkAreas() {
 					reaches product teams across the company. Here&apos;s where I spend my
 					time.
 				</SectionHeading>
-				<ul className="grid gap-grid sm:grid-cols-2 lg:grid-cols-4">
+				<ul className="grid gap-grid md:grid-cols-3">
 					{AREAS.map(({ path, title, text }) => (
 						<li
 							key={path}
