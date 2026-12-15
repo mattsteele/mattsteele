@@ -1,6 +1,7 @@
+import Image from "next/image";
+import portrait from "@/assets/about/portrait.webp";
 import { ButtonLink } from "@/components/button-link";
 import { Container } from "@/components/container";
-import { ImagePlaceholder } from "@/components/image-placeholder";
 import { EMAIL } from "@/lib/site";
 
 export function AboutIntro() {
@@ -40,7 +41,12 @@ export function AboutIntro() {
 					</div>
 				</div>
 				<div className="flex flex-col gap-5">
-					<ImagePlaceholder label="Portrait" className="aspect-square" />
+					<Image
+						src={portrait}
+						alt="Illustrated portrait of Matt Steele"
+						loading="eager"
+						className="aspect-square rounded-lg border border-border-medium bg-surface sm:w-1/2 lg:w-full"
+					/>
 					<div className="flex flex-col gap-1">
 						<p className="font-mono text-lead text-text-strong uppercase">
 							Matt Steele
