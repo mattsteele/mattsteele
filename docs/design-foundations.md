@@ -75,7 +75,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - Lab folded into System; Work links to it as "Built in public", plus Source on GitHub ↗.
 
 ## Positioning and copy decisions
-- Title is "Senior Software Engineer" (on the design systems team). "Design engineer" is self-description only.
+- Title is "Senior Software Engineer" (on the design systems team). "Design engineer" may also be used as a title on the site (decided 2026-12-14); the job title stays on /resume and in the structured data.
 - Engineer by trade, designer by training: mostly engineering with a traditional design background (BFA). Never say "art school"; never state proportions.
 - Tenure: "10+ years in software engineering", "with my current company since 2017". Career chapters: BFA · agency and client work 2013–2017 (Q Digital Studio, Brand Iron, Clover Partners; Brand Iron listed, never featured) · in-house prototyping 2017–2020 (design, prototype, test, repeat) · design systems 2020–now.
 - Scale: "enterprise", never "Fortune 100".

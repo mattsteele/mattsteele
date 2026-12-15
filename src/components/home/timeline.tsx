@@ -6,17 +6,17 @@ const CHAPTERS = [
 	{
 		when: "BFA",
 		title: "Design background",
-		text: "Traditional design training that still shapes how I work.",
+		text: "Trained as a designer. Type, layout and a critical eye still shape my work.",
 	},
 	{
 		when: "2013–2017",
 		title: "Agency and client work",
-		text: "Agency web development, ending as a senior web developer at Clover Partners.",
+		text: "Building websites side by side with designers at Denver agencies, ending as a senior web developer at Clover Partners.",
 	},
 	{
 		when: "2017–now",
 		title: "In-house, at enterprise scale",
-		text: "Three years of design, prototype, test, repeat. Then design systems since 2020: components, documentation, icons and AI workflows.",
+		text: "Three years prototyping new product ideas in code, then design systems since 2020: components, documentation, icons and AI workflows.",
 		isCurrent: true,
 	},
 ];
@@ -27,8 +27,8 @@ export function Timeline() {
 			<Container className="grid gap-8 pt-section lg:grid-cols-4 lg:gap-12">
 				<div className="flex flex-col items-start gap-5">
 					<SectionHeading label="a brief timeline" title="The short version">
-						A traditional design background, and most of a career in
-						engineering. That&apos;s why I sit where the two meet.
+						Trained in design, then 10+ years in software engineering. Both go
+						into everything I build.
 					</SectionHeading>
 					<TextLink href="/about/" arrow>
 						The full story

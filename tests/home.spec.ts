@@ -29,7 +29,7 @@ test("headings are in order", async ({ page }) => {
 test("links lead to the right pages", async ({ page }) => {
 	const links = [
 		["See how I work", "/work/"],
-		["About + career", "/about/"],
+		["About me", "/about/"],
 		["The full story", "/about/"],
 		["All work", "/work/"],
 		["How I steer AI across a design system case study", "/work/steering-ai/"],

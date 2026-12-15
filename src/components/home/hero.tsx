@@ -14,20 +14,21 @@ export function Hero() {
 						Matt Steele
 					</h1>
 					<p className="max-w-lead text-intro">
-						I work where design meets engineering, helping build and grow an
-						enterprise design system, and steering the AI agents that keep it
-						moving.
+						I build the building blocks designers and developers ship with:
+						accessible components, clear documentation and icons for an
+						enterprise design system. AI agents help me build them faster,
+						following rules I set.
 					</p>
 					<p className="max-w-lead font-mono text-caption text-text-muted md:text-label">
-						10+ years in software engineering · traditional design background ·
-						on an enterprise design systems team since 2020 · Denver area
+						Design engineer · 10+ years in software engineering · trained in
+						design · design systems since 2020 · Denver area
 					</p>
 					<div className="flex flex-col gap-3 pt-1 sm:flex-row md:pt-2">
 						<ButtonLink variant="primary" href="/work/">
 							See how I work
 						</ButtonLink>
 						<ButtonLink variant="secondary" href="/about/">
-							About + career
+							About me
 						</ButtonLink>
 					</div>
 				</div>
