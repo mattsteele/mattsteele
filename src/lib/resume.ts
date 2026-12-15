@@ -81,7 +81,7 @@ export const ROLES: Role[] = [
 		end: "2016-02",
 	},
 	{
-		title: "Front-End Developer",
+		title: "Software Engineer",
 		company: "Q Digital Studio",
 		location: "Denver, CO",
 		start: "2013-06",
