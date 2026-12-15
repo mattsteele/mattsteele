@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
 	title: "How I steer AI across a design system",
 	description:
-		"Left alone, agents drift from the system. Steering files and North Star conventions keep their output on-system, and a person reviews every change.",
+		"Left alone, agents drift from the system. Steering files and North Star conventions keep their output on-system, and the team reviews every change.",
 	path: "/work/steering-ai/",
 });
 

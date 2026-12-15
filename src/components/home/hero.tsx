@@ -14,10 +14,10 @@ export function Hero() {
 						Matt Steele
 					</h1>
 					<p className="max-w-lead text-intro">
-						I build the building blocks designers and developers ship with:
-						accessible components and clear documentation for an enterprise
-						design system. AI agents help me build them faster, following rules
-						I set.
+						I build and run the documentation site for an enterprise design
+						system: where designers and developers learn to use it. AI agents
+						help me draft, refactor and document, following rules and checks I
+						wrote.
 					</p>
 					<p className="max-w-lead font-mono text-caption text-text-muted md:text-label">
 						Design engineer · 10+ years in software engineering · trained in

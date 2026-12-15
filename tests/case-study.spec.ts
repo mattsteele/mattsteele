@@ -33,7 +33,7 @@ test("the diagram is one described image, in order at every size", async ({
 	page,
 }) => {
 	const diagram = page.getByRole("img", { name: /^The method:/ });
-	const review = diagram.getByText("Human review");
+	const review = diagram.getByText("Team review");
 	const release = diagram.getByText("Monthly release");
 
 	await expect(diagram).toBeVisible();

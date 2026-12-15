@@ -43,7 +43,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Work: the case study's outcome line (`src/components/work/featured-case-study.tsx`)
 - [x] Steering-AI case study page built with placeholders (2026-12-14)
 - [ ] Steering-AI case study: fill every bracket (one real example, four approach lines, a verifiable outcome) in `src/app/work/steering-ai/page.tsx` and `src/components/case-study/approach.tsx`
-- [ ] Method diagram: confirm it matches your real setup. Does review come before release, and who reviews ("me + the design team")?
+- [x] Method diagram matches the real setup (confirmed 2026-12-14): the team reviews every change; the docs site is built and run by Matt; no icon box.
 - [x] Home page built (2026-12-13)
 - [ ] Designs still to mock up (both themes): case study page, /resume/, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)

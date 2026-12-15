@@ -16,7 +16,7 @@ const CHAPTERS = [
 	{
 		when: "2017–now",
 		title: "In-house, at enterprise scale",
-		text: "Three years prototyping new product ideas in code, then design systems since 2020: components, documentation and AI workflows.",
+		text: "Three years prototyping new product ideas in code, then design systems since 2020: the documentation site, its releases and AI workflows.",
 		isCurrent: true,
 	},
 ];

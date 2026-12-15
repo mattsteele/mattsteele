@@ -14,7 +14,7 @@ export function CaseStudyIntro() {
 				<p className="max-w-lead text-lead text-text-secondary">
 					Much of what I do runs through AI agents. Left alone, agents drift
 					from the system. Steering files and North Star conventions keep their
-					output on-system, and a person reviews every change.
+					output on-system, and the team reviews every change.
 				</p>
 			</Container>
 		</section>

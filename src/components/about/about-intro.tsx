@@ -23,10 +23,10 @@ export function AboutIntro() {
 							built.
 						</p>
 						<p>
-							I build what other designers and developers build with, so
-							developer experience is the job: components that are easy to use,
-							docs that answer the question, and tooling that makes the right
-							way the easy way. I help build and grow the system with the team.
+							The team builds the components. My part is the documentation site:
+							I built it, keep it current and release it every month, and I help
+							designers contribute to it. Docs that answer the question, and a
+							workflow that makes contributing easy.
 						</p>
 						<p>
 							I&apos;m not a DevOps engineer, but I like to learn and serve

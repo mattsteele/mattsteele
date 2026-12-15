@@ -4,7 +4,7 @@ const STEPS = [
 	{ name: "Steering files + North Star" },
 	{ name: "AI agents draft" },
 	{ name: "Automated checks" },
-	{ name: "Review in both themes", isPerson: true },
+	{ name: "Team review", isPerson: true },
 	{ name: "Monthly release" },
 ];
 
@@ -13,7 +13,7 @@ export function ReviewLoop() {
 	return (
 		<div
 			role="img"
-			aria-label="The loop: steering files and North Star, AI agents draft, checks run, review in both themes, monthly release; review updates the conventions"
+			aria-label="The loop: steering files and North Star, AI agents draft, checks run, the team reviews, monthly release; review updates the conventions"
 			className="flex flex-col gap-2 font-mono text-label"
 		>
 			{STEPS.map(({ name, isPerson }, index) => (

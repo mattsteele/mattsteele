@@ -3,19 +3,19 @@ import { SectionHeading } from "@/components/section-heading";
 
 const AREAS = [
 	{
-		path: "components/",
-		title: "Components, with the team",
-		text: "Tokens feed Web Components, which feed the React and Angular libraries. Accessible at every layer, built to be easy to use.",
+		path: "docs-site/",
+		title: "The documentation site",
+		text: "I built it, and I maintain it, modernize it and release it every month. It’s where designers and developers learn how every component and token is meant to be used.",
 	},
 	{
-		path: "docs/",
-		title: "Documentation",
-		text: "How every component, token and standard is meant to be used. Good docs are developer experience, and much of my time goes here.",
+		path: "contributing/",
+		title: "Helping designers contribute",
+		text: "Designers write much of the content. I make contributing easy: the workflow, branches and merge requests.",
 	},
 	{
 		path: ".steering/",
 		title: "AI, kept on-system",
-		text: "AI agents speed up the work. Steering files and automated checks keep what they make accessible and consistent with the system.",
+		text: "AI agents help me draft, refactor and document. Rules and checks I wrote keep the output consistent, and the team reviews every change.",
 	},
 ];
 
@@ -23,13 +23,9 @@ export function WorkAreas() {
 	return (
 		<section className="border-t border-border md:border-t-0">
 			<Container className="flex flex-col gap-content pt-14 md:pt-16">
-				<SectionHeading
-					label="what I work on"
-					title="The blocks other teams build with"
-				>
-					My work ships in the design system&apos;s monthly release, which
-					reaches product teams across the company. Here&apos;s where I spend my
-					time.
+				<SectionHeading label="what I work on" title="My part of the system">
+					I&apos;m one engineer on a design systems team. The team builds the
+					tokens and components. Here&apos;s my part.
 				</SectionHeading>
 				<ul className="grid gap-grid md:grid-cols-3">
 					{AREAS.map(({ path, title, text }) => (

@@ -3,19 +3,19 @@ import { SectionHeading } from "@/components/section-heading";
 
 const CARDS = [
 	{
-		label: "onboarding",
-		title: "Helping teams adopt the system",
-		text: "The documentation and onboarding materials that help product teams start with the system and use it well.",
+		label: "contributing",
+		title: "Helping designers contribute",
+		text: "Teaching designers to add content, manage branches and open merge requests.",
 	},
 	{
-		label: "across disciplines",
-		title: "Product, design and engineering",
-		text: "Working across all three so what I build fits real product goals and accessibility standards.",
+		label: "code review",
+		title: "Reviewing as a team",
+		text: "Code is reviewed by the whole team, mine and AI-assisted work included.",
 	},
 	{
-		label: "developer experience",
-		title: "Listening to the people who build with it",
-		text: "Designers and engineers are the system’s users. I pay attention to where they get stuck and smooth the path.",
+		label: "accessibility",
+		title: "Accessibility, with specialists",
+		text: "Automated checks, screen reader testing and audits, with the accessibility specialists on the team.",
 	},
 ];
 

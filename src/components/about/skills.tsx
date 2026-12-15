@@ -3,11 +3,11 @@ import { SkillList } from "@/components/skill-list";
 
 const SKILLS = [
 	"Design systems at enterprise scale",
-	"Design-to-code judgment",
+	"Documentation sites + monthly releases",
 	"Design → prototype → test",
-	"Web Components · React · Angular · Vue",
-	"Documentation",
-	"Accessibility · WCAG 2.2 AA",
+	"React · Angular · Vue · TypeScript",
+	"Git workflows for designers",
+	"Accessibility testing",
 	"Developer experience + tooling",
 	"AI agents, kept on-system with rules and checks",
 	"Deploy pipelines on AWS",

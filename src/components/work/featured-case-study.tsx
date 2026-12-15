@@ -32,7 +32,7 @@ export function FeaturedCaseStudy() {
 						<p className="text-lead text-text-secondary">
 							Much of what I do runs through AI agents. Left alone, agents drift
 							from the system. Steering files and North Star conventions keep
-							their output on-system, and a person reviews every change.
+							their output on-system, and the team reviews every change.
 						</p>
 						<dl>
 							{FACTS.map(({ term, text }) => (
