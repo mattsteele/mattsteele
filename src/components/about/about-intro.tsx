@@ -17,25 +17,21 @@ export function AboutIntro() {
 					</h1>
 					<div className="flex flex-col gap-5 text-body md:gap-6 md:text-lead">
 						<p>
-							I&apos;m a senior software engineer on the design systems team at
-							a large enterprise, building for product teams across the company.
-							Most of my career has been engineering, and I came to it from a
-							traditional design background. That mix is why I describe myself
-							as a design engineer: I care how the system looks and reads as
-							much as how it&apos;s built.
+							I&apos;m a design engineer on the design systems team at a large
+							enterprise. I came to software from a design background, and I
+							care how the system looks and reads as much as how it&apos;s
+							built.
 						</p>
 						<p>
-							Our team is small and highly collaborative across design and
-							development, and what we ship reaches product teams across the
-							company. We build what other designers and engineers build with,
-							so developer experience matters to me as much as the components
-							themselves, including the tooling and automation that make the
-							system easier to adopt. I help build and grow the system with the
-							team.
+							I build what other designers and developers build with, so
+							developer experience is the job: components that are easy to use,
+							docs that answer the question, and tooling that makes the right
+							way the easy way. I help build and grow the system with the team.
 						</p>
 						<p>
-							My work goes past the front end, too. I&apos;m comfortable in AWS
-							and handle most of my own infrastructure.
+							I&apos;m not a DevOps engineer, but I like to learn and serve
+							myself where I can: I manage my own deploy pipelines on AWS and
+							can troubleshoot most problems.
 						</p>
 						<p>
 							10+ years in software engineering, with my current company since

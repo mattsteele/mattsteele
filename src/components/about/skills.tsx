@@ -5,12 +5,12 @@ const SKILLS = [
 	"Design systems at enterprise scale",
 	"Design-to-code judgment",
 	"Design → prototype → test",
-	"Angular · React · Vue",
+	"Web Components · React · Angular · Vue",
 	"Documentation + icon systems",
 	"Accessibility · WCAG 2.2 AA",
 	"Developer experience + tooling",
-	"AI agents, steered by conventions",
-	"AWS, hands-on",
+	"AI agents, kept on-system with rules and checks",
+	"Deploy pipelines on AWS",
 ];
 
 export function Skills() {

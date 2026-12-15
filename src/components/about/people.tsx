@@ -10,7 +10,7 @@ const CARDS = [
 	{
 		label: "across disciplines",
 		title: "Product, design and engineering",
-		text: "Working across all three so what we ship fits real product goals and accessibility standards.",
+		text: "Working across all three so what I build fits real product goals and accessibility standards.",
 	},
 	{
 		label: "developer experience",

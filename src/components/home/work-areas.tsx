@@ -32,9 +32,9 @@ export function WorkAreas() {
 					label="what I work on"
 					title="The blocks other teams build with"
 				>
-					A small, collaborative design systems team. We ship a release every
-					month, and it reaches product teams across the company. Here&apos;s
-					where I spend my time.
+					My work ships in the design system&apos;s monthly release, which
+					reaches product teams across the company. Here&apos;s where I spend my
+					time.
 				</SectionHeading>
 				<ul className="grid gap-grid sm:grid-cols-2 lg:grid-cols-4">
 					{AREAS.map(({ path, title, text }) => (

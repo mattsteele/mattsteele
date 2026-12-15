@@ -5,14 +5,14 @@ const CHAPTERS = [
 	{
 		when: "BFA",
 		title: "Design background",
-		role: "Traditional design training · BFA",
-		text: "[One or two sentences on the design training that still shapes how you work.]",
+		role: "BFA · design history, theory and practice",
+		text: "Broad design training, from history and theory to practice. It was a long time ago, but it still shapes how I see the work.",
 	},
 	{
 		when: "2013–2017",
 		title: "Agency and client work",
 		role: "Q Digital Studio · Brand Iron · Clover Partners",
-		text: "Web development for agencies and their clients: client sites, custom web applications and eCommerce, from requirements and designs to working products.",
+		text: "Websites and web applications for agency clients, built side by side with designers, from first designs to launch.",
 	},
 	{
 		when: "2017–2020",
@@ -24,7 +24,7 @@ const CHAPTERS = [
 		when: "2020–now",
 		title: "Building the system, with the team",
 		role: "Senior Software Engineer · design systems team",
-		text: "Helping build and grow the design system with the team: components, documentation, icons, and AI agents steered by conventions.",
+		text: "Components in Web Components, React and Angular, documentation, icons, and the AI agents and checks that keep the work on-system.",
 		isCurrent: true,
 	},
 ];

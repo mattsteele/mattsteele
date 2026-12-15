@@ -6,7 +6,7 @@ const CHAPTERS = [
 	{
 		when: "BFA",
 		title: "Design background",
-		text: "Trained as a designer. Type, layout and a critical eye still shape my work.",
+		text: "Broad design training, history and theory included. It still shapes how I see the work.",
 	},
 	{
 		when: "2013–2017",
