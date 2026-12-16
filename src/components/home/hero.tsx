@@ -15,9 +15,9 @@ export function Hero() {
 					</h1>
 					<p className="max-w-lead text-intro">
 						I&apos;m a senior software engineer on an enterprise design systems
-						team. I rebuilt and run the application where designers and
-						developers learn to use the system, and I set up the AI workflows
-						that I and other contributors work with.
+						team. I build the tools and workflows that help designers and
+						developers ship consistent, accessible products, and I use AI to
+						make that work faster without lowering the bar.
 					</p>
 					<p className="max-w-lead font-mono text-caption text-text-muted md:text-label">
 						Senior software engineer · design engineer · 10+ years in software
