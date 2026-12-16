@@ -19,7 +19,7 @@ export const CONTACT = [
 ];
 
 export const SUMMARY = [
-	"I'm a senior software engineer on an enterprise design systems team. I rebuilt and run the web application where designers and developers learn and use the system, and I set up the AI workflows that I and other contributors work with.",
+	"I'm a senior software engineer on an enterprise design systems team. I build the tools and workflows that help designers and developers ship consistent, accessible products, and I use AI to make that work faster without lowering the bar.",
 	"10+ years in software engineering, with a background in design. I focus on accessibility, developer experience, and code that other people can contribute to safely.",
 ];
 
