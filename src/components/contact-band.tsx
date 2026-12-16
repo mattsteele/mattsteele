@@ -13,8 +13,8 @@ export function ContactBand() {
 				<div className="flex flex-col gap-3">
 					<h2 className="text-h2-compact text-text-strong">Let&apos;s talk</h2>
 					<p className="text-text-secondary">
-						Building a design system, or hiring for one? I&apos;d be glad to
-						hear from you.
+						Hiring a senior engineer for design systems, developer experience or
+						AI workflows? I&apos;d be glad to hear from you.
 					</p>
 				</div>
 				<div className="flex flex-wrap gap-3">

@@ -3,8 +3,10 @@ import { SkillList } from "@/components/skill-list";
 
 const SKILLS = [
 	"Design systems at enterprise scale",
-	"Documentation sites + monthly releases",
-	"Design → prototype → test",
+	"Large Next.js + React applications",
+	"Migrations + modernization",
+	"End-to-end tests + build checks",
+	"Rapid prototyping",
 	"React · Angular · Vue · TypeScript",
 	"Git workflows for designers",
 	"Accessibility testing",

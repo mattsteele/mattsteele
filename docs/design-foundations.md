@@ -75,7 +75,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - Lab folded into System; Work links to it as "Built in public", plus Source on GitHub ↗.
 
 ## Positioning and copy decisions
-- Title is "Senior Software Engineer" (on the design systems team). "Design engineer" may also be used as a title on the site (decided 2026-12-14); the job title stays on /resume and in the structured data.
+- Title is "Senior Software Engineer" (on the design systems team), and the site leads with it (decided 2026-12-15). "Design engineer" is a second label; the job title is also on /resume and in the structured data.
 - Engineer by trade, designer by training: mostly engineering with a traditional design background (BFA). Never say "art school"; never state proportions.
 - Tenure: "10+ years in software engineering", "with my current company since 2017". Career chapters: BFA · agency and client work 2013–2017 (Q Digital Studio, Brand Iron, Clover Partners; Brand Iron listed, never featured) · in-house prototyping 2017–2020 (design, prototype, test, repeat) · design systems 2020–now.
 - Scale: "enterprise", never "Fortune 100".
@@ -83,7 +83,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - The team collectively owns every part of the system. Never say "I own". His work leans toward documentation ("much of my work goes into…"). Icons are designed by designers; he handles the technical side of their release, so they are never highlighted; components are built with the team. Developer experience (DX) and tooling are core.
 - Headlines stay broad (no specific ownership); specifics belong in sections lower down.
 - No exact team size; say small team, company-wide reach.
-- AWS appears in About and "What I bring": hands-on, sound decisions, not DevOps.
+- AWS appears only in "What I bring", last: modest, never the lead (decided 2026-12-15).
 - One story for every audience; non-technical.
 
 ## Page decisions (2026-12-12)

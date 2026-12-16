@@ -3,9 +3,9 @@ import { SectionHeading } from "@/components/section-heading";
 
 const AREAS = [
 	{
-		path: "docs-site/",
-		title: "The documentation site",
-		text: "I built it, and I maintain it, modernize it and release it every month. It’s where designers and developers learn how every component and token is meant to be used.",
+		path: "docs-app/",
+		title: "The system’s application",
+		text: "I rebuilt it by hand, moving it from Vue to Next.js and React, then made it safe to change: tests, build checks and a faster pipeline. It’s where designers and developers learn how every component and token is meant to be used.",
 	},
 	{
 		path: "contributing/",
@@ -15,7 +15,7 @@ const AREAS = [
 	{
 		path: ".steering/",
 		title: "AI, kept on-system",
-		text: "AI agents help me draft, refactor and document. Rules and checks I wrote keep the output consistent, and the team reviews every change.",
+		text: "AI agents help me draft, refactor and document. Steering files I wrote keep the output consistent, for me and for other contributors, and the team reviews every change.",
 	},
 ];
 

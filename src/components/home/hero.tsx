@@ -8,20 +8,20 @@ export function Hero() {
 			<Container className="grid animate-fade-up items-center gap-10 pt-12 pb-14 md:pt-28 md:pb-16 lg:grid-cols-3 lg:gap-16">
 				<div className="flex flex-col gap-5 md:gap-8 lg:col-span-2">
 					<p className="font-mono text-caption text-accent-text md:text-label">
-						~/ design engineer · design systems
+						~/ software engineer · design systems
 					</p>
 					<h1 className="font-mono text-display text-text-strong uppercase word-spacing-display">
 						Matt Steele
 					</h1>
 					<p className="max-w-lead text-intro">
-						I build and run the documentation site for an enterprise design
-						system: where designers and developers learn to use it. AI agents
-						help me draft, refactor and document, following rules and checks I
-						wrote.
+						I&apos;m a senior software engineer on an enterprise design systems
+						team. I rebuilt and run the application where designers and
+						developers learn to use the system, and I set up the AI workflows
+						that I and other contributors work with.
 					</p>
 					<p className="max-w-lead font-mono text-caption text-text-muted md:text-label">
-						Design engineer · 10+ years in software engineering · trained in
-						design · design systems since 2020 · Denver area
+						Senior software engineer · design engineer · 10+ years in software
+						engineering · trained in design · Denver area
 					</p>
 					<div className="flex flex-col gap-3 pt-1 sm:flex-row md:pt-2">
 						<ButtonLink variant="primary" href="/work/">

@@ -16,15 +16,15 @@ const CHAPTERS = [
 	},
 	{
 		when: "2017–2020",
-		title: "Design, prototype, test, repeat",
+		title: "Ideas into working prototypes",
 		role: "Senior Software Engineer · Prototyping",
-		text: "Three years in a tight loop: design an idea, build a working prototype in Vue or Angular, test it, learn, and go again, with UX and accessibility built in from the start. That loop still shapes how I work on the system.",
+		text: "Designers brought ideas; I turned them into working applications fast, in Vue or Angular, with controls to switch features on and off and data loaded in. They were tested for usability and accessibility with professional testers and accessibility architects, and senior leaders used them to decide what shipped.",
 	},
 	{
 		when: "2020–now",
-		title: "The documentation site, with the team",
+		title: "The system’s application, with the team",
 		role: "Senior Software Engineer · design systems team",
-		text: "I built and run the system’s documentation site, help designers contribute to it, and use AI agents kept on-system by rules and checks I wrote.",
+		text: "I rebuilt the system’s documentation application and keep it modern, tested and released every month. I help designers contribute to it, and set up the AI workflows that I and other contributors use.",
 		isCurrent: true,
 	},
 ];

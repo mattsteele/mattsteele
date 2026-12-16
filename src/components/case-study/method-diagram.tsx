@@ -11,7 +11,7 @@ const STEPS: { boxes: Box[]; isPerson?: boolean }[] = [
 		isPerson: true,
 	},
 	{
-		boxes: [{ name: "Documentation site", detail: "built and run by me" }],
+		boxes: [{ name: "Documentation site", detail: "rebuilt and run by me" }],
 	},
 	{ boxes: [{ name: "Monthly release", detail: "with the whole system" }] },
 ];

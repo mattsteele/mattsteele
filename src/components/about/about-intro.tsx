@@ -18,21 +18,17 @@ export function AboutIntro() {
 					</h1>
 					<div className="flex flex-col gap-5 text-body md:gap-6 md:text-lead">
 						<p>
-							I&apos;m a design engineer on the design systems team at a large
-							enterprise. I came to software from a design background, and I
-							care how the system looks and reads as much as how it&apos;s
+							I&apos;m a senior software engineer on the design systems team at
+							a large enterprise. I came to software from a design background,
+							and I care how the system looks and reads as much as how it&apos;s
 							built.
 						</p>
 						<p>
-							The team builds the components. My part is the documentation site:
-							I built it, keep it current and release it every month, and I help
-							designers contribute to it. Docs that answer the question, and a
-							workflow that makes contributing easy.
-						</p>
-						<p>
-							I&apos;m not a DevOps engineer, but I like to learn and serve
-							myself where I can: I manage my own deploy pipelines on AWS and
-							can troubleshoot most problems.
+							The team builds the components. My part is the application where
+							people learn to use them: I rebuilt it by hand, moving it from Vue
+							to Next.js and React, and I keep it modern, tested and released
+							every month. I also help designers contribute to it, and set up
+							the AI workflows that I and other contributors use.
 						</p>
 						<p>
 							10+ years in software engineering, with my current company since

@@ -90,7 +90,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
   - v10: 2027. This redesign.
 
 ## Copy rules confirmed
-- Title: "Senior Software Engineer" (team: design systems). "Design engineer" is self-description only.
+- Title: "Senior Software Engineer" (team: design systems) leads everywhere. "Design engineer" is a second label.
 - Employer: never named on the site, only on /resume/. Use "a large enterprise", "private company repositories", "my current company", "In-house, at enterprise scale".
 - Tenure: "10+ years in software", "with my current company since 2017" (never "~10 years" or "15+").
 - Scale: "enterprise" ("an enterprise design system", "product teams across the company"); never "Fortune 100".
