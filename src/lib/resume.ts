@@ -41,7 +41,9 @@ export const ROLES: Role[] = [
 		start: "2020-10",
 		points: [
 			"Rebuilt the design system's documentation application by hand, migrating it from Vue to Next.js, React and TypeScript: live component demos, code examples, search, a token browser and versioned docs.",
-			"Run and modernize it: monthly releases, a move to CSS Modules, the latest Next.js, and end-to-end tests with Playwright.",
+			"Set up the application's first automated tests, unit and end-to-end with Playwright, and build checks that fail when content or links break, so defects can't ship silently.",
+			"Keep it current and fast: monthly releases, the latest Next.js, a rebuilt search pipeline, faster page loads and builds, and a move to CSS Modules.",
+			"Fixed long-standing production issues (redirects, 404s, broken links and layout), working with DevOps.",
 			"Modernized the workflow that lets designers publish through merge requests: templates, automated checks, previews and scripts. Publishing got faster, more designers contribute, and support questions dropped.",
 			"Set up and maintain the AI steering files and skills that I and other contributors use to draft, refactor and document within the system's rules.",
 			"Test for accessibility (automated checks, screen readers and audits) with the team's accessibility specialists.",
