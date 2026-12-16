@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
 	title: "Icons",
 	description:
-		"A small set Claude drew for this site, with the same rules I use for icon systems at work: one grid, one stroke, one way to color them.",
+		"A small set Claude drew for this site, within rules I set: one grid, one stroke, one way to color them.",
 	path: "/system/icons/",
 });
 
