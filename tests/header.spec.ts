@@ -45,7 +45,7 @@ test("marks the current page, and only that one", async ({ page }) => {
 });
 
 test("marks the parent section on a deeper page", async ({ page }) => {
-	await page.goto("/system/icons/");
+	await page.goto("/system/agents/");
 	const current = mainNav(page).locator("[aria-current]");
 
 	await expect(current).toHaveText("System");

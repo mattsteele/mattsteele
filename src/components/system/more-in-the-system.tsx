@@ -3,12 +3,6 @@ import { SystemSection } from "@/components/system/system-section";
 
 const CARDS = [
 	{
-		href: "/system/icons/",
-		label: "/system/icons",
-		title: "Icons",
-		text: "24 icons on one grid, with construction rules and usage.",
-	},
-	{
 		href: "/system/agents/",
 		label: "/system/agents",
 		title: "Steering files",

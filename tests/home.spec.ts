@@ -10,18 +10,7 @@ test("headings are in order", async ({ page }) => {
 		elements.map(({ tagName }) => tagName),
 	);
 
-	expect(levels).toEqual([
-		"H1",
-		"H2",
-		"H3",
-		"H3",
-		"H3",
-		"H2",
-		"H3",
-		"H3",
-		"H3",
-		"H2",
-	]);
+	expect(levels).toEqual(["H1", "H2", "H3", "H3", "H3", "H2"]);
 	await expect(headings.first()).toHaveText("Matt Steele");
 });
 
@@ -29,7 +18,6 @@ test("links lead to the right pages", async ({ page }) => {
 	const links = [
 		["See how I work", "/work/"],
 		["About me", "/about/"],
-		["The full story", "/about/"],
 		["All work", "/work/"],
 		["How I steer AI across a design system case study", "/work/steering-ai/"],
 		["The design system behind this site design system", "/system/"],

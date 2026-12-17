@@ -11,9 +11,8 @@ Ideas for later, not decided. Nothing here is planned until Matt picks it. Each 
 ## New pages, little upkeep
 
 - **A prototyping case study (2017–2020).** The method only: idea, prototype, test.
-- **A steering-files starter.** A download of the North Star and steering-file templates, like the icon zip on /system/icons.
+- **A steering-files starter.** A download of the North Star and steering-file templates.
 - **A /uses page.** Editor, AI setup, hardware and tools.
-- **Diagrams instead of the sketchbook.** Drawn by Matt and refined with AI. Retitle the section from "Design, by hand".
 
 ## Need upkeep or a decision
 
@@ -28,3 +27,4 @@ Ideas for later, not decided. Nothing here is planned until Matt picks it. Each 
 - Testimonials: all are old.
 - Screenshots of old agency work.
 - Numbers or details about an employer's design system.
+- More pages before launch (2026-12-16): the site stays lean. Anything here waits until after launch, and only if it helps get an interview.

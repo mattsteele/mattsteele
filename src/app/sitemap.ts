@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		"/",
 		...PAGES.map(({ href }) => href),
 		"/work/steering-ai/",
-		"/system/icons/",
 		...STEERING_FILES.map(({ href }) => href),
 	];
 

@@ -1,7 +1,7 @@
 /**
- * Every icon on the site, as one path each. The rules are on /system/icons and
- * checked by tests/icons.spec.ts: a 24 px grid, 2 px of padding, points on
- * whole and half pixels, a 1.5 px round stroke and no fills.
+ * Every icon on the site, as one path each. tests/icons.spec.ts checks the
+ * rules: a 24 px grid, 2 px of padding, points on whole and half pixels, a
+ * 1.5 px round stroke and no fills.
  */
 export const ICONS = {
 	terminal: "M3.5 5.5h17v13h-17z M7 10l3 2-3 2 M12.5 15h4",
@@ -35,8 +35,3 @@ export const ICONS = {
 export type IconName = keyof typeof ICONS;
 
 export const ICON_NAMES = Object.keys(ICONS) as IconName[];
-
-/** One icon as a standalone SVG file. */
-export function toSvg(name: IconName) {
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="${ICONS[name]}"/></svg>\n`;
-}

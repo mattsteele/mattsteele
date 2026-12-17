@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const SITE_URL = "https://mattsteele.dev";
 
-/** The address of every exported page, such as "/system/icons/". */
+/** The address of every exported page, such as "/system/agents/". */
 const PATHS = readdirSync("dist", { recursive: true, encoding: "utf8" })
 	.filter((file) => /(?:^|\/)index\.html$/.test(file))
 	.filter((file) => !/^(?:404|_not-found)\//.test(file))

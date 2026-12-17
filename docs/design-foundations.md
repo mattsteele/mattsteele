@@ -72,7 +72,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - Contact band above the footer on every page: "Let's talk", Email me (mattsteele@outlook.com) + LinkedIn. No availability signal.
 - Ladder text is 14 px, and 13 px on phones (the boards mix the two).
 - Footer ladder links: GitHub github.com/mattsteele, LinkedIn linkedin.com/in/mattwsteele.
-- Lab folded into System; Work links to it as "Built in public", plus Source on GitHub ↗.
+- Lab folded into System; Home and the case study link to it.
 
 ## Positioning and copy decisions
 - Title is "Senior Software Engineer" (on the design systems team), and the site leads with it (decided 2026-12-15). "Design engineer" is a second label; the job title is also on /resume and in the structured data.
@@ -88,20 +88,20 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 
 ## Page decisions (2026-12-12)
 - No stats bar, no colleague quotes. Credibility lives in the headline, career copy, the case study, the public repo and published quality numbers.
+- Lean on purpose (decided 2026-12-16): enough to earn an interview, with the details saved for it. Cut /system/icons, the Home timeline, the About sketchbook and people section, and Built in public on Work.
 - No Notes section, posts or RSS feed (decided 2026-12-14): the site shows finished work and has nothing that needs regular writing. The boards still show Notes.
-- Home: hero (system stack as an outlined, stepped diagram) · what I work on · the short version (timeline) · how the work gets done (links to the case study, /system and /system/agents) · contact.
+- Home: hero (system stack as an outlined, stepped diagram) · what I work on · how the work gets done (links to the case study, /system and /system/agents) · contact.
 - Phones show the same copy as desktop (decided 2026-12-13). The phone boards have shorter text in places; the desktop boards win.
 - Section labels are bare mono words (no numbers). AI is named in the Home headline, the case study and /system/agents; not in the contact band.
-- Work: featured case study (steering AI, at `/work/steering-ai/`), How I work (three principles, no links), Built in public (2×2, incl. GitHub source), Earlier work (Clover Partners 2016–2017; old URLs 301 here).
+- Work: featured case study (steering AI, at `/work/steering-ai/`), How I work (three principles, no links), Earlier work (Clover Partners 2016–2017; old URLs 301 here).
 - About differs from the boards: the h1 uses the `h1` token (56, not 48), the first three career cards share one gray top edge, and on phones the text comes before the portrait, so the page starts with its heading.
-- About: intro, sketchbook (Design, by hand), career chapters, How I work with people, What I bring (9 items).
+- About: intro with the portrait, career chapters, What I bring.
 - /system/agents differs from its board: it shows the real files in full and the real North Star rules, and each file has its own address. On phones the file list sits above the file.
-- /system/icons differs from its board: five icons were corrected to follow the construction rules, the stroke really is 1.5 px at every size, the intro says Claude drew the set, and the construction drawing is "shown enlarged" because it shrinks on phones (384 px at most, the `icon-grid` width token). There is no phone board: tiles sit two per row and the other sections stack.
-- /work/steering-ai was designed in code (2026-12-14, no board yet): problem, approach, method diagram, outcome, and links to the same method in public. The diagram differs from its board: review comes before anything ships, to match the copy.
+- /work/steering-ai was designed in code (2026-12-14, no board yet): problem, approach (four titles), method diagram, outcome, and links to the same method in public. The diagram differs from its board: review comes before anything ships, to match the copy.
 - The 404 was designed in code (2026-12-14, no board yet): the page heading and links to Home and the four main pages.
 - /resume was designed in code (2026-12-13, no board yet): section titles on the left, content beside them, dates next to each role. On phones everything stacks. The PDF is the same page printed: US Letter, light, text at 80%.
 - /system differs from the boards: it shows only the shades in the token file (the boards show all 22), counts the theme tokens during the build, says "in both themes" instead of "each with usage notes" until the component pages exist, and its motion samples are working links.
-- /system: the site's own design system, versioned (v10.0.0: the tenth version of the site; one History timeline from 2012, with screenshots of v5–v9; it replaces the board's separate changelog and Earlier versions strip), with Quality, measured + accessibility statement, /system/icons (24 icons, 24 px grid, 1.5 px stroke) and /system/agents (AGENTS.md + .steering/, North Star).
+- /system: the site's own design system, versioned (v10.0.0: the tenth version of the site; one History timeline from 2012, with screenshots of v5–v9; it replaces the board's separate changelog and Earlier versions strip), with Quality, measured + accessibility statement and /system/agents (AGENTS.md + .steering/, North Star).
 - Every page mockup exists in both light and dark; Home, Work, About and System also have phone layouts.
 
 See also: `.steering/north-star.md`, `docs/launch-checklist.md`.

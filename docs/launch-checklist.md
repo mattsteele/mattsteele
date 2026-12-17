@@ -40,9 +40,9 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Fresh pass at all copy, on every page (decided 2026-12-13)
 - [ ] Design-background chapter: one or two sentences (About card 01). Possible material: the move from TV/video to the web ("A note to those making a career change", spring 2013; the 2012 site said "I work in video and Web")
 - [x] Work page built (2026-12-13), except the items below
-- [ ] Work: the case study's outcome line (`src/components/work/featured-case-study.tsx`)
+- [x] Work: the case study's outcome line (2026-12-16)
 - [x] Steering-AI case study page built with placeholders (2026-12-14)
-- [ ] Steering-AI case study: fill every bracket (one real example, four approach lines, a verifiable outcome) in `src/app/work/steering-ai/page.tsx` and `src/components/case-study/approach.tsx`
+- [x] Steering-AI case study: outcome filled; the example and approach sentences cut (2026-12-16)
 - [x] Method diagram matches the real setup (confirmed 2026-12-14): the team reviews every change; the docs site is built and run by Matt; no icon box.
 - [x] Home page built (2026-12-13)
 - [ ] Designs still to mock up (both themes): case study page, /resume/, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
@@ -51,7 +51,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
 - [ ] Copy pass, Work: two "How I work" cards still read like teasers for posts ("What three years of prototyping taught me…", "Why a component change…")
 - [ ] Remove Notes from the boards: header, ladder, Home, Work and sitemap
-- [ ] Update the Icons and About boards: corrected `sun`, `link`, `rss`, `tag` and `agent`, who drew the icons, and no "I drew" claim on About
+- [ ] Update the boards to the leaner site (2026-12-16): no /system/icons, no Home timeline, no About sketchbook or people section, no Built in public on Work, and no "I drew" claim on About
 - [ ] Update the boards with the tokens added in the build: white focus ring on the footer ladder, the darker primary button hover in dark and the new color names (see `docs/design-foundations.md`)
 - [x] Accessibility check: axe runs on every page in both themes (`npm test`, done 2026-12-13)
 - [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
@@ -61,11 +61,11 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] After launch: confirm that visits show up in Google Analytics. v9's script probably sent nothing, because it passed plain arrays to `gtag`
 - [ ] Decide on Cloudflare's managed `robots.txt` rules, which block AI training crawlers such as ClaudeBot and GPTBot
 - [x] Social sharing tags (Open Graph) on every page, with one shared image (2026-12-14). Descriptions are part of the copy pass
-- [ ] Site repo public on GitHub ("The code is public" on Work isn't true until then); point the "Source on GitHub" links (Work, /system) at the repo, not just the profile
+- [ ] Site repo public on GitHub ; point the "Source on GitHub" link on /system at the repo, not just the profile
 - [x] Every bare page replaced with the real one (2026-12-14)
 - [x] Icon set approved, five icons corrected, SVG zip built (2026-12-13)
 - [x] Portrait for About: the illustrated portrait from v9 (400 px, the largest copy). Never credited: a former employer made one for each employee.
-- [ ] 2–4 of your own sketches or process images for the About sketchbook. Then delete `src/components/image-placeholder.tsx`
+- [x] About sketchbook cut, with `ImagePlaceholder` (2026-12-16)
 - [x] /system/agents built (2026-12-13) from the real files
 - [x] /system built (2026-12-13), except the items below
 - [ ] Release date filled in on /system: intro, quality and History
@@ -140,7 +140,7 @@ Old versions live in git history only. No archive subdomain: the old site is not
 - Handoff package built 2026-12-13: `CLAUDE.md`, `docs/`, `design/` (unzip at the repo root on the `v10` branch).
 
 ## Home sections (launch)
-Hero · what I work on · the short version (timeline) · how the work gets done · contact
+Hero · what I work on · how the work gets done · contact
 
 ## After launch
 - LinkedIn rewritten to match the site (the site is the source of truth): headline, About, current roles, Brand Iron trimmed. LinkedIn still names the employer.

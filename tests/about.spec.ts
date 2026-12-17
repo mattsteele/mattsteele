@@ -12,7 +12,7 @@ test("headings are in order", async ({ page }) => {
 			elements.map(({ tagName }) => tagName).join(" "),
 		);
 
-	expect(levels).toBe("H1 H2 H2 H3 H3 H3 H3 H2 H3 H3 H3 H2");
+	expect(levels).toBe("H1 H2 H3 H3 H3 H3 H2");
 });
 
 test("links lead to the right places", async ({ page }) => {

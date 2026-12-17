@@ -13,7 +13,7 @@ const FACTS = [
 	},
 	{
 		term: "Outcome",
-		text: "[What changed, in terms you can verify.]",
+		text: "This site is the proof: built with AI agents under these rules, it passes accessibility checks in both themes and scores 100 in Lighthouse on every page, and every change is reviewed before release.",
 	},
 ];
 

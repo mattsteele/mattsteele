@@ -17,18 +17,19 @@ export default function SteeringAiPage() {
 		<>
 			<CaseStudyIntro />
 			<SplitSection id="problem" title="The problem">
-				<div className="flex flex-col gap-4">
-					<p>
-						Agents write plausible code that ignores tokens, conventions and the
-						docs that go with them.
-					</p>
-					<p>[One real example.]</p>
-				</div>
+				<p>
+					Agents write plausible code that ignores tokens, conventions and the
+					docs that go with them.
+				</p>
 			</SplitSection>
 			<Approach />
 			<MethodDiagram />
 			<SplitSection id="outcome" title="The outcome">
-				<p>[What changed, in terms you can verify.]</p>
+				<p>
+					This site is the proof: built with AI agents under these rules, it
+					passes accessibility checks in both themes and scores 100 in
+					Lighthouse on every page, and every change is reviewed before release.
+				</p>
 			</SplitSection>
 			<InPublic />
 		</>

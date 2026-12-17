@@ -17,32 +17,14 @@ test("headings are in order", async ({ page }) => {
 			elements.map(({ tagName }) => tagName).join(" "),
 		);
 
-	expect(levels).toBe("H1 H2 H2 H3 H3 H3 H2 H3 H3 H3 H3 H2");
+	expect(levels).toBe("H1 H2 H2 H3 H3 H3 H2");
 });
 
-test("links lead to the right pages", async ({ page }) => {
+test("the case study link leads to it", async ({ page }) => {
 	await page.goto("/work/");
-	const links = [
-		["Read the case study", "/work/steering-ai/"],
-		["The system", "/system/"],
-		["Icons", "/system/icons/"],
-		["Steering files", "/system/agents/"],
-		["Source on GitHub", "https://github.com/mattsteele"],
-	] as const;
-
-	for (const [name, href] of links) {
-		await expect(
-			page.getByRole("main").getByRole("link", { name, exact: true }),
-		).toHaveAttribute("href", href);
-	}
-});
-
-test("the whole card can be clicked", async ({ page }) => {
-	await page.goto("/work/");
-	await page
-		.getByText("24 icons on one grid, with construction rules.")
-		.click({ force: true });
-	await expect(page).toHaveURL(/\/system\/icons\/$/);
+	await expect(
+		page.getByRole("main").getByRole("link", { name: "Read the case study" }),
+	).toHaveAttribute("href", "/work/steering-ai/");
 });
 
 test("the diagram is one described image", async ({ page }) => {

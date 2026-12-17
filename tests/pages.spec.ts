@@ -8,7 +8,6 @@ const PAGES = [
 	{ name: "about", path: "/about/", status: 200 },
 	{ name: "system", path: "/system/", status: 200 },
 	{ name: "case study", path: "/work/steering-ai/", status: 200 },
-	{ name: "icons", path: "/system/icons/", status: 200 },
 	{ name: "steering files", path: "/system/agents/", status: 200 },
 	...["north-star", "tokens", "components", "content", "release"].map(
 		(file) => ({

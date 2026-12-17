@@ -31,8 +31,7 @@
 
 - Every icon is in `src/lib/icons.ts`. Show one with `<Icon name="moon" />`; never draw an SVG icon in a component.
 - The stroke is 1.5 px at every size. Set the size with a class such as `size-6`.
-- A new icon is one path that follows the rules on /system/icons. `tests/icons.spec.ts` checks its grid and padding. Name it for what it shows, not what it does.
-- The tiles, the count and the zip on /system/icons are made from that file during the build. Never edit them by hand.
+- A new icon is one path on a 24 px grid, with 2 px of padding and points on whole or half pixels. `tests/icons.spec.ts` checks it. Name it for what it shows, not what it does.
 - Anything that copies text uses `useCopy` (`src/lib/use-copy.ts`), which also gives the message for the `role="status"` element.
 
 ## Header and phone menu
@@ -55,7 +54,6 @@
 - Each page's sections are in `src/components/<page>/`, and its `page.tsx` lists them in order.
 - `SplitSection` puts a section's title on the left and its content beside it (case study, résumé).
 - `LinkCard` is a card that is one large link. Only its title is the link's name. Cards that aren't links get no hover effect.
-- `ImagePlaceholder` holds the space for an image that isn't ready. None may reach launch.
 - The system stack, the review loop and the method diagram are each one image to screen readers (`role="img"` with a label). If the steps change, change the label too.
 
 ## System page

@@ -12,8 +12,8 @@ export function WorkIntro() {
 				</h1>
 				<p className="max-w-lead text-lead text-text-secondary">
 					It lives in private company repositories, so I can&apos;t show the
-					code. Instead: one method in depth, a few principles, and the parts I
-					build in public.
+					code. Instead: one method in depth, a few principles, and earlier
+					work.
 				</p>
 			</Container>
 		</section>
