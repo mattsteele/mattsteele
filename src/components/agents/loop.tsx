@@ -35,7 +35,7 @@ export function Loop() {
 					</li>
 				))}
 			</ol>
-			<TextLink href="/work/steering-ai/" arrow>
+			<TextLink href="/work/" arrow>
 				How I use the same method at work
 			</TextLink>
 		</SystemSection>

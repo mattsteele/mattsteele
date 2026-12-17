@@ -1,12 +1,11 @@
 import { Container } from "@/components/container";
-import { TextLink } from "@/components/text-link";
 
 export function CaseStudyIntro() {
 	return (
 		<section>
 			<Container className="flex animate-fade-up flex-col gap-5 pt-12 pb-10 md:gap-6 md:pt-28 md:pb-16">
 				<p className="font-mono text-caption text-accent-text md:text-label">
-					<TextLink href="/work/">~/work</TextLink>/steering-ai
+					~/work
 				</p>
 				<h1 className="max-w-heading text-h1 text-text-strong">
 					How I steer AI across a design system

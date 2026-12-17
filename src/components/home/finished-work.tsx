@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
-import { TextLink } from "@/components/text-link";
 
 const WORK = [
 	{
-		href: "/work/steering-ai/",
+		href: "/work/",
 		title: "How I steer AI across a design system",
 		tag: "case study",
 	},
@@ -25,12 +24,7 @@ export function FinishedWork() {
 	return (
 		<section id="finished-work">
 			<Container className="flex flex-col gap-8 py-section">
-				<div className="flex flex-wrap items-end justify-between gap-4">
-					<SectionHeading label="work" title="How the work gets done" />
-					<TextLink href="/work/" arrow>
-						All work
-					</TextLink>
-				</div>
+				<SectionHeading label="work" title="How the work gets done" />
 				<ul className="border-t border-border">
 					{WORK.map(({ href, title, tag }) => (
 						<li key={href}>

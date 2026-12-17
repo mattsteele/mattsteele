@@ -88,16 +88,15 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 
 ## Page decisions (2026-12-12)
 - No stats bar, no colleague quotes. Credibility lives in the headline, career copy, the case study, the public repo and published quality numbers.
-- Lean on purpose (decided 2026-12-16): enough to earn an interview, with the details saved for it. Cut /system/icons, the Home timeline, the About sketchbook and people section, and Built in public on Work.
+- Lean on purpose (decided 2026-12-16): enough to earn an interview, with the details saved for it. Cut /system/icons, the Home timeline, the About sketchbook and people section, and Built in public on Work. Then the case study became /work/, How I work was cut, and the boards were retired.
 - No Notes section, posts or RSS feed (decided 2026-12-14): the site shows finished work and has nothing that needs regular writing. The boards still show Notes.
 - Home: hero (system stack as an outlined, stepped diagram) · what I work on · how the work gets done (links to the case study, /system and /system/agents) · contact.
 - Phones show the same copy as desktop (decided 2026-12-13). The phone boards have shorter text in places; the desktop boards win.
 - Section labels are bare mono words (no numbers). AI is named in the Home headline, the case study and /system/agents; not in the contact band.
-- Work: featured case study (steering AI, at `/work/steering-ai/`), How I work (three principles, no links), Earlier work (Clover Partners 2016–2017; old URLs 301 here).
+- Work is the case study (steering AI): problem, approach (four titles), method diagram, outcome, the same method in public, then Earlier work (Clover Partners 2016–2017; old URLs 301 here).
 - About differs from the boards: the h1 uses the `h1` token (56, not 48), the first three career cards share one gray top edge, and on phones the text comes before the portrait, so the page starts with its heading.
 - About: intro with the portrait, career chapters, What I bring.
 - /system/agents differs from its board: it shows the real files in full and the real North Star rules, and each file has its own address. On phones the file list sits above the file.
-- /work/steering-ai was designed in code (2026-12-14, no board yet): problem, approach (four titles), method diagram, outcome, and links to the same method in public. The diagram differs from its board: review comes before anything ships, to match the copy.
 - The 404 was designed in code (2026-12-14, no board yet): the page heading and links to Home and the four main pages.
 - /resume was designed in code (2026-12-13, no board yet): section titles on the left, content beside them, dates next to each role. On phones everything stacks. The PDF is the same page printed: US Letter, light, text at 80%.
 - /system differs from the boards: it shows only the shades in the token file (the boards show all 22), counts the theme tokens during the build, says "in both themes" instead of "each with usage notes" until the component pages exist, and its motion samples are working links.

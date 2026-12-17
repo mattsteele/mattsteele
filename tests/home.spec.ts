@@ -18,8 +18,7 @@ test("links lead to the right pages", async ({ page }) => {
 	const links = [
 		["See how I work", "/work/"],
 		["About me", "/about/"],
-		["All work", "/work/"],
-		["How I steer AI across a design system case study", "/work/steering-ai/"],
+		["How I steer AI across a design system case study", "/work/"],
 		["The design system behind this site design system", "/system/"],
 		["How this site is steered steering files", "/system/agents/"],
 	] as const;

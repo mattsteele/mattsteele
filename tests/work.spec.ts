@@ -8,8 +8,11 @@ const OLD_PROJECTS = [
 	"white-weddle",
 ];
 
-test("headings are in order", async ({ page }) => {
+test.beforeEach(async ({ page }) => {
 	await page.goto("/work/");
+});
+
+test("headings are in order", async ({ page }) => {
 	const levels = await page
 		.getByRole("main")
 		.getByRole("heading")
@@ -17,19 +20,43 @@ test("headings are in order", async ({ page }) => {
 			elements.map(({ tagName }) => tagName).join(" "),
 		);
 
-	expect(levels).toBe("H1 H2 H2 H3 H3 H3 H2");
+	expect(levels).toBe("H1 H2 H2 H3 H3 H3 H3 H2 H2 H2 H3 H3 H2");
 });
 
-test("the case study link leads to it", async ({ page }) => {
-	await page.goto("/work/");
-	await expect(
-		page.getByRole("main").getByRole("link", { name: "Read the case study" }),
-	).toHaveAttribute("href", "/work/steering-ai/");
+test("the whole card can be clicked", async ({ page }) => {
+	await page
+		.getByText("The AGENTS.md and conventions behind this site.")
+		.click({ force: true });
+	await expect(page).toHaveURL(/\/system\/agents\/$/);
 });
 
-test("the diagram is one described image", async ({ page }) => {
-	await page.goto("/work/");
-	await expect(page.getByRole("img", { name: /^The loop:/ })).toBeVisible();
+test("links lead to the right pages", async ({ page }) => {
+	const links = [
+		["Steering files", "/system/agents/"],
+		["The system", "/system/"],
+	] as const;
+
+	for (const [name, href] of links) {
+		await expect(
+			page.getByRole("main").getByRole("link", { name, exact: true }),
+		).toHaveAttribute("href", href);
+	}
+});
+
+test("the diagram is one described image, in order at every size", async ({
+	page,
+}) => {
+	const diagram = page.getByRole("img", { name: /^The method:/ });
+	const review = diagram.getByText("Team review");
+	const release = diagram.getByText("Monthly release");
+
+	await expect(diagram).toBeVisible();
+	const wide = [await review.boundingBox(), await release.boundingBox()];
+	expect(wide[0]!.x).toBeLessThan(wide[1]!.x);
+
+	await page.setViewportSize({ width: 390, height: 844 });
+	const phone = [await review.boundingBox(), await release.boundingBox()];
+	expect(phone[0]!.y).toBeLessThan(phone[1]!.y);
 });
 
 test("old project pages redirect to earlier work", async ({
