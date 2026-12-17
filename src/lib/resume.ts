@@ -70,10 +70,8 @@ export const ROLES: Role[] = [
 		start: "2016-05",
 		end: "2017-10",
 		points: [
-			"Developed custom client-facing web applications using JavaScript and PHP, integrated with Craft and Statamic CMS platforms.",
-			"Translated client requirements and designs into functional, user-centric solutions.",
-			"Delivered tailored eCommerce platforms, optimizing payment systems and improving user experience to increase engagement and conversions.",
-			"Collaborated with clients and internal teams to ensure project success and satisfaction.",
+			"Built custom websites and web applications for clients in JavaScript and PHP on Craft and Statamic, including eCommerce.",
+			"Worked side by side with designers, and improved the agency's development workflow.",
 		],
 	},
 	{
