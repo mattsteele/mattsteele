@@ -57,10 +57,10 @@ export const ROLES: Role[] = [
 		start: "2017-10",
 		end: "2020-10",
 		points: [
-			"Designed and implemented prototypes and proof-of-concept (POC) projects using Vue and Angular to validate new product ideas.",
-			"Worked with cross-functional teams to gather requirements, conduct research, and deliver functional prototypes.",
-			"Focused on user experience (UX) and accessibility, ensuring solutions met performance and usability standards.",
-			"Optimized applications for speed and scalability across multiple devices and platforms.",
+			"Turned designers' ideas into working applications fast, so they could be tested before anything was built for real.",
+			"Built prototypes and proofs of concept in Vue and Angular, with controls to switch features on and off and realistic data loaded in.",
+			"Prototypes were tested for usability and accessibility with professional testers and accessibility architects.",
+			"Senior leaders used them to decide which design ideas shipped to customers.",
 		],
 	},
 	{
