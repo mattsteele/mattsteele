@@ -49,6 +49,7 @@ GitHub Actions runs `npm run check` and `npm test` on every push. The first time
 - One change per commit, in Conventional Commits style: `type(scope): Short, terse message`.
   - Type is usually `feat`, `fix` or `chore`. Other conventional types (`docs`, `refactor`, `style`, `test`, `perf`, `build`, `ci`, `revert`) are fine when they fit better.
   - The scope is required. The message starts with a capital letter, has no period, and the whole line is 72 characters at most.
+  - Keep the message short and terse: a few words that name the change, never why or how. `refactor(site): Trim pages`, not `refactor(site): Trim pages to what earns an interview`.
   - Subject line only. Never a commit body, and no trailers such as `Co-Authored-By`.
   - Example: `feat(footer): Add stepped ladder`
 - Agents commit, and push `v10` only when Matt asks for that push. Never push another branch, and never force-push. Matt merges, tags and releases.
