@@ -15,7 +15,7 @@ test("the contact band is on every page, after the content", async ({
 		).toHaveAttribute("href", "mailto:mattsteele@outlook.com");
 		await expect(
 			contact.getByRole("link", { name: "LinkedIn", exact: true }),
-		).toHaveAttribute("href", "https://www.linkedin.com/in/mattwsteele");
+		).toHaveAttribute("href", "https://www.linkedin.com/in/mattsteeledev");
 	}
 });
 

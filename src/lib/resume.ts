@@ -16,7 +16,7 @@ export const UPDATED = "2026-12";
 export const CONTACT = [
 	{ href: `mailto:${EMAIL}`, label: EMAIL },
 	{ href: SITE_URL, label: "mattsteele.dev" },
-	{ href: LINKEDIN_URL, label: "linkedin.com/in/mattwsteele" },
+	{ href: LINKEDIN_URL, label: "linkedin.com/in/mattsteeledev" },
 ];
 
 export const SUMMARY = [

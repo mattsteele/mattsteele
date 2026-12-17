@@ -38,7 +38,10 @@ test("contact links lead to the right places", async ({ page }) => {
 	const links = [
 		["mattsteele@outlook.com", "mailto:mattsteele@outlook.com"],
 		["mattsteele.dev", "https://mattsteele.dev"],
-		["linkedin.com/in/mattwsteele", "https://www.linkedin.com/in/mattwsteele"],
+		[
+			"linkedin.com/in/mattsteeledev",
+			"https://www.linkedin.com/in/mattsteeledev",
+		],
 	] as const;
 
 	for (const [name, href] of links) {

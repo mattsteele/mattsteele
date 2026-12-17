@@ -71,7 +71,7 @@ Skip link to #main · :focus-visible 2 px focus-ring outline, 2 px offset · pre
 - Differs from the boards: the home link is named "mattsteele.dev home" so it matches its visible text (WCAG 2.5.3), and the current page's underline uses `accent-text`.
 - Contact band above the footer on every page: "Let's talk", Email me (mattsteele@outlook.com) + LinkedIn. No availability signal.
 - Ladder text is 14 px, and 13 px on phones (the boards mix the two).
-- Footer ladder links: GitHub github.com/mattsteele, LinkedIn linkedin.com/in/mattwsteele.
+- Footer ladder links: GitHub github.com/mattsteele, LinkedIn linkedin.com/in/mattsteeledev.
 - Lab folded into System; Home and the case study link to it.
 
 ## Positioning and copy decisions
