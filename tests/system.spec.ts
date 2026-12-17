@@ -22,13 +22,6 @@ test("headings never skip a level", async ({ page }) => {
 	});
 });
 
-test("the whole card can be clicked", async ({ page }) => {
-	await page
-		.getByText("The AGENTS.md and conventions that steer")
-		.click({ force: true });
-	await expect(page).toHaveURL(/\/system\/agents\/$/);
-});
-
 test("shows every color in the token file", async ({ page }) => {
 	const color = page.locator("#color");
 
@@ -126,4 +119,10 @@ test("the history runs from newest to oldest", async ({ page }) => {
 		"href",
 		"#history",
 	);
+});
+
+test("the intro links to the steering files", async ({ page }) => {
+	await expect(
+		page.getByRole("link", { name: "Steering files", exact: true }),
+	).toHaveAttribute("href", "/system/agents/");
 });

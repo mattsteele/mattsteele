@@ -27,6 +27,9 @@ export function SystemIntro() {
 						<TextLink href="#history">History</TextLink>
 					</li>
 					<li>
+						<TextLink href="/system/agents/">Steering files</TextLink>
+					</li>
+					<li>
 						<TextLink href={GITHUB_URL}>
 							Source on GitHub
 							<ExternalArrow />

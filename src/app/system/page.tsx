@@ -1,7 +1,6 @@
 import { Color } from "@/components/system/color";
 import { ComponentList } from "@/components/system/component-list";
 import { History } from "@/components/system/history";
-import { MoreInTheSystem } from "@/components/system/more-in-the-system";
 import { Motion } from "@/components/system/motion";
 import { Quality } from "@/components/system/quality";
 import { SystemIntro } from "@/components/system/system-intro";
@@ -22,7 +21,6 @@ export default function SystemPage() {
 			<Color />
 			<TypeAndSpacing />
 			<ComponentList />
-			<MoreInTheSystem />
 			<Motion />
 			<Quality />
 			<History />
