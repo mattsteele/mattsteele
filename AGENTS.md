@@ -34,6 +34,7 @@ npm run format:check    # Prettier, check only (npm run format writes changes)
 npm run build           # static export to dist/, then the script hashes and a placeholder check
 npm test                # browser tests against the last build
 npm run resume:pdf      # remake the résumé PDF from the last build
+npm run resume:linkedin # remake the LinkedIn Experience text from the résumé
 npm run share:image     # remake the share image from the last build
 npx serve dist          # check the exported build locally
 ```

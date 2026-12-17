@@ -13,6 +13,7 @@
 		"check:contrast": "node scripts/check-contrast.mjs",
 		"check:placeholders": "node scripts/check-placeholders.mjs",
 		"check:tokens": "node scripts/check-tokens.mjs",
+		"resume:linkedin": "playwright test tests/linkedin.spec.ts --project=chromium --update-snapshots",
 		"resume:pdf": "node scripts/make-resume-pdf.mjs",
 		"share:image": "node scripts/make-share-image.mjs",
 		"test": "playwright test",

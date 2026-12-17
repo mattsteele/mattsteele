@@ -7,6 +7,8 @@ const isCI = Boolean(process.env.CI);
 // public/_headers and public/_redirects apply. Run `npm run build` first.
 export default defineConfig({
 	testDir: "./tests",
+	// The only snapshot is the LinkedIn text (tests/linkedin.spec.ts).
+	snapshotPathTemplate: "docs/{arg}{ext}",
 	fullyParallel: true,
 	forbidOnly: isCI,
 	retries: isCI ? 1 : 0,

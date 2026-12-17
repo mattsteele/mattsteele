@@ -24,13 +24,11 @@ export function Experience() {
 									{company} · {location}
 								</p>
 							</div>
-							{points && (
-								<ul className="flex list-disc flex-col gap-2 pl-5 text-ui marker:text-text-muted print:gap-1">
-									{points.map((point) => (
-										<li key={point}>{point}</li>
-									))}
-								</ul>
-							)}
+							<ul className="flex list-disc flex-col gap-2 pl-5 text-ui marker:text-text-muted print:gap-1">
+								{points.map((point) => (
+									<li key={point}>{point}</li>
+								))}
+							</ul>
 						</div>
 					</li>
 				))}

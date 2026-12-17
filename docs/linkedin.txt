@@ -1,0 +1,43 @@
+LinkedIn Experience text, made from src/lib/resume.ts by `npm run resume:linkedin`.
+Paste each role's lines into its description. Don't edit this file by hand.
+
+---
+
+Senior Software Engineer, Design Systems
+
+- Rebuilt the design system's documentation application by hand, migrating it from Vue to Next.js, React and TypeScript: live component demos, code examples, search, a token browser and versioned docs.
+- Set up the application's first automated tests, unit and end-to-end with Playwright, and build checks that fail when content or links break, so defects can't ship silently.
+- Keep it current and fast: monthly releases, the latest Next.js, a rebuilt search pipeline, faster page loads and builds, and a move to CSS Modules.
+- Fixed long-standing production issues (redirects, 404s, broken links and layout), working with DevOps.
+- Modernized the workflow that lets designers publish through merge requests: templates, automated checks, previews and scripts. Publishing got faster, more designers contribute, and support questions dropped.
+- Set up and maintain the AI steering files and skills that I and other contributors use to draft, refactor and document within the system's rules.
+- Test for accessibility (automated checks, screen readers and audits) with the team's accessibility specialists.
+- Handle the technical side of the monthly icon release.
+
+---
+
+Senior Software Engineer, Prototyping
+
+- Turned designers' ideas into working applications fast, so they could be tested before anything was built for real.
+- Built prototypes and proofs of concept in Vue and Angular, with controls to switch features on and off and realistic data loaded in.
+- Prototypes were tested for usability and accessibility with professional testers and accessibility architects.
+- Senior leaders used them to decide which design ideas shipped to customers.
+
+---
+
+Senior Web Developer
+
+- Built custom websites and web applications for clients in JavaScript and PHP on Craft and Statamic, including eCommerce.
+- Worked side by side with designers, and improved the agency's development workflow.
+
+---
+
+Lead Web Developer/UX Designer
+
+- Designed and built client websites from first wireframes to launch, handling both the UX and the development.
+
+---
+
+Software Engineer
+
+- Built websites with HTML, CSS and jQuery on ExpressionEngine and Statamic.

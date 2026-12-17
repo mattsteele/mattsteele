@@ -1,8 +1,9 @@
 import { EMAIL, LINKEDIN_URL, SITE_URL } from "@/lib/site";
 
 /**
- * Everything on /resume. After a change, update UPDATED and run
- * `npm run build && npm run resume:pdf`.
+ * Everything on /resume, and the source for the LinkedIn experience text. After
+ * a change, update UPDATED, run `npm run build && npm run resume:pdf`, then
+ * `npm run resume:linkedin`, and paste the new text into LinkedIn.
  *
  * This is the only source file that may name the current employer. Import it
  * on /resume only. tests/resume.spec.ts checks every other page.
@@ -30,7 +31,8 @@ type Role = {
 	start: string;
 	/** Leave out for the current role. */
 	end?: string;
-	points?: string[];
+	/** Also the role's description on LinkedIn. */
+	points: string[];
 };
 
 export const ROLES: Role[] = [
@@ -80,6 +82,9 @@ export const ROLES: Role[] = [
 		location: "Denver, CO",
 		start: "2015-01",
 		end: "2016-02",
+		points: [
+			"Designed and built client websites from first wireframes to launch, handling both the UX and the development.",
+		],
 	},
 	{
 		title: "Software Engineer",
