@@ -5,7 +5,10 @@ import { ROLES } from "../src/lib/resume";
 // section is kept in docs/linkedin.txt, made from src/lib/resume.ts.
 const descriptions = ROLES.map(({ title, points }) => ({
 	title,
-	text: points.map((point) => `- ${point}`).join("\n"),
+	// One point is a sentence; more are a list.
+	text: points
+		.map((point) => (points.length > 1 ? `- ${point}` : point))
+		.join("\n"),
 }));
 
 test("the LinkedIn text matches the résumé", () => {

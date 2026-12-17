@@ -34,10 +34,10 @@ Senior Web Developer
 
 Lead Web Developer/UX Designer
 
-- Designed and built client websites from first wireframes to launch, handling both the UX and the development.
+Designed and built client websites from first wireframes to launch, handling both the UX and the development.
 
 ---
 
 Software Engineer
 
-- Built websites with HTML, CSS and jQuery on ExpressionEngine and Statamic.
+Built websites with HTML, CSS and jQuery on ExpressionEngine and Statamic.
