@@ -45,14 +45,10 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Steering-AI case study: outcome filled; the example and approach sentences cut (2026-12-16)
 - [x] Method diagram matches the real setup (confirmed 2026-12-14): the team reviews every change; the docs site is built and run by Matt; no icon box.
 - [x] Home page built (2026-12-13)
-- [ ] Designs still to mock up (both themes): case study page, /resume/, one component page (the open phone menu was designed in code 2026-12-13; add it to the boards)
+- [x] Boards retired (2026-12-16): the built site is the design source, and `design/` is a historical record
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
-- [ ] Update the /system/agents board to match the real files: North Star (now eight rules, performance added, accessibility first, best practices added), `AGENTS.md` text (it still says Astro 7)
 - [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
-- [ ] Copy pass, Work: two "How I work" cards still read like teasers for posts ("What three years of prototyping taught me…", "Why a component change…")
-- [ ] Remove Notes from the boards: header, ladder, Home, Work and sitemap
-- [ ] Update the boards to the leaner site (2026-12-16): no /system/icons, no Home timeline, no About sketchbook or people section, no Built in public on Work, and no "I drew" claim on About
-- [ ] Update the boards with the tokens added in the build: white focus ring on the footer ladder, the darker primary button hover in dark and the new color names (see `docs/design-foundations.md`)
+- [x] Copy pass, Work: the "How I work" cards were cut (2026-12-16)
 - [x] Accessibility check: axe runs on every page in both themes (`npm test`, done 2026-12-13)
 - [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
 - [x] v9's `public/robots.txt` replaced with `app/robots.ts` and `app/sitemap.ts` (2026-12-14)
@@ -125,7 +121,7 @@ Old versions live in git history only. No archive subdomain: the old site is not
   - README on `main`: an "Earlier versions" table (version, years, branch).
 
 ## Working in VS Code (Claude Code)
-- Move into the repo, so Claude Code can read them: `docs/` (design-foundations, this checklist, exported from the claude.ai project) and `design/` (the canvas boards as HTML + assets, read-only reference). The claude.ai canvas stays the design source; re-export after design changes.
+- Move into the repo, so Claude Code can read them: `docs/` (design-foundations, this checklist, exported from the claude.ai project) and `design/` (the canvas boards as HTML + assets, read-only reference). The boards were retired on 2026-12-16; the built site is the design source.
 - `AGENTS.md` is the briefing and `.steering/` holds the detail. `CLAUDE.md` imports them all, so they load in every session.
 - Commit directly to `v10`; no task branches or pull requests (decided 2026-12-13). Plan mode for anything bigger than a small fix.
 - Branches during the build:

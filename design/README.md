@@ -1,13 +1,13 @@
 # Design reference (read-only)
 
-Exported 2026-12-13 from the claude.ai design canvas "mattsteele.dev redesign" (https://claude.ai/artifact/GAjUtksb9NQY8nFQ3jKWRu). The canvas is the design source of truth; this folder is a snapshot for building against. Don't edit these files; if the design changes, Matt re-exports.
+Exported 2026-12-13 from the claude.ai design canvas "mattsteele.dev redesign" (https://claude.ai/artifact/GAjUtksb9NQY8nFQ3jKWRu). Since 2026-12-16 the built site is the design source: these boards are a historical record of the first designs and are no longer updated. Don't edit these files.
 
 ## How to use
 - Open any `.dc.html` file in a browser. Fonts (Geist, Geist Mono) load from Google Fonts; ignore the missing `support.js` (canvas-only runtime).
 - Every page has a dark board and a `…Light` twin. Desktop boards are 1440 px wide; phone boards (`…Phone`, `Mobile`) are 390 px.
 - Build from tokens, not from the hex values in these files: the token table is in `docs/design-foundations.md`. The boards inline raw hex because they're mockups.
 - `assets/` holds the screenshots used on /system (earlier versions v5–v9).
-- Copy in the boards is final unless `docs/launch-checklist.md` lists it as open.
+- The site has moved on from the boards: copy, pages and tokens differ. Follow the code.
 
 ## Site pages
 

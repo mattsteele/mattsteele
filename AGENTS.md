@@ -10,7 +10,7 @@ Personal site of Matt Steele, Senior Software Engineer. Version 10 is a full red
   - `.steering/components.md`: building blocks and accessibility
   - `.steering/content.md`: voice and claims
   - `.steering/release.md`: definition of done, hosting, shipping
-- Find the matching board in `design/` (see `design/README.md`). Boards are read-only.
+- The built site is the design source. The boards in `design/` are a read-only record of the first designs and are no longer updated (decided 2026-12-16).
 - `docs/design-foundations.md` holds the token values and page decisions. `docs/launch-checklist.md` holds what's done and what's open.
 - For anything bigger than a small fix, show Matt a plan and get an OK before writing code.
 
