@@ -27,6 +27,7 @@ test("blocks an inline script that isn't ours", async ({ page }) => {
 	await page.goto("/", { waitUntil: "networkidle" });
 
 	await expect(page.locator("html")).not.toHaveAttribute("data-injected");
+	await page.unrouteAll({ behavior: "ignoreErrors" });
 });
 
 test("analytics stays off everywhere but the live site", async ({ page }) => {
