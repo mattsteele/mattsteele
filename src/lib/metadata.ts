@@ -31,7 +31,7 @@ export function pageMetadata({ title, description, path }: PageInfo): Metadata {
 				url: shareImage.src,
 				width: shareImage.width,
 				height: shareImage.height,
-				alt: "The rose terminal tile and Matt Steele, Senior Software Engineer, above a ladder of steps from rose to slate",
+				alt: "Matt Steele, Senior Software Engineer, above a ladder of steps from rose to slate",
 			},
 		},
 		twitter: { card: "summary_large_image" },
