@@ -76,6 +76,10 @@
 - /system/agents shows the real `AGENTS.md` and `.steering/` files, read during the build by `src/lib/steering.ts`. They are public, so keep private notes out of them.
 - A new steering file needs a row in that list. North Star rules keep the form `1. **Title.** Text`, because the cards are made from it. The cards are left off /system/agents/north-star, which shows the file itself.
 
+## Favicon
+
+- `public/favicon/icon.svg` is the source: a white `>_` on a rose tile, from the header's terminal icon. The PNGs, the Apple icon and `public/favicon.ico` are made from it. The Apple icon is a full square, because iOS rounds the corners itself. Western Code's tile is its cousin.
+
 ## Images
 
 - Import images from `src/assets/` and show them with `next/image`. Nothing resizes them, so save them as WebP at twice the size they are shown.

@@ -28,7 +28,7 @@ Report what was checked and what wasn't. Never call something done that wasn't t
 - Cloudflare Pages runs `npm run build` and serves `dist/`. Each pushed branch gets a preview at `<branch>.mattsteele.pages.dev`, except `archive/*`. Agents never change Cloudflare settings.
 - No vinext (beta) and no OpenNext adapter (only for server features).
 - `public/_redirects`: paths on this site only. The old `/work/<slug>/` pages to `/work/` (aces-editors, fly-brothers, orea, united-slings, white-weddle) with a 301. www to the apex and HTTP to HTTPS are redirect rules in the Cloudflare dashboard, which only Matt changes.
-- `public/_headers`: keep X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS with preload and `frame-ancestors 'none'`. HTML is `max-age=0, must-revalidate`; hashed assets (`/_next/static/*`, fonts, images) are `max-age=31536000, immutable`.
+- `public/_headers`: keep X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS with preload and `frame-ancestors 'none'`. HTML is `max-age=0, must-revalidate`; hashed assets (`/_next/static/*`, where Next.js puts every font and image) are `max-age=31536000, immutable`. The favicons (`/favicon.ico`, `/favicon/*`) are not hashed, so they are `max-age=86400`. Give each path one cache rule only: Cloudflare joins every rule that matches.
 - Sitemap: `app/sitemap.ts` with `dynamic = 'force-static'`, listing every public page, /work/ and /resume/ included. Leave out anything under "Hide until ready" in the checklist. `app/robots.ts` points to it.
 
 ## Analytics

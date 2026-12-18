@@ -95,3 +95,23 @@ test("an address without its trailing slash still works", async ({
 		expect(response.headers().location, path).toBe(path);
 	}
 });
+
+test("the favicon files are linked and exist", async ({ page, request }) => {
+	await page.goto("/");
+	await expect(
+		page.locator('link[rel="icon"][type="image/svg+xml"]'),
+	).toHaveAttribute("href", "/favicon/icon.svg");
+	const manifest = await page
+		.locator('link[rel="manifest"]')
+		.getAttribute("href");
+	const { icons } = await (await request.get(manifest!)).json();
+	const files = [
+		"/favicon.ico",
+		"/favicon/icon.svg",
+		"/favicon/apple-touch-icon.png",
+		...icons.map((icon: { src: string }) => icon.src),
+	];
+	for (const file of files) {
+		expect((await request.get(file)).ok(), file).toBe(true);
+	}
+});
