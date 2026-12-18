@@ -10,7 +10,7 @@
 
 - Every page sets its `metadata` with `pageMetadata()` (`src/lib/metadata.ts`): a title, a description of 50 to 160 characters taken from the page's own copy, and its address.
 - A new page goes in `src/app/sitemap.ts`. `tests/seo.spec.ts` checks every page for both.
-- The share image is `src/assets/share.png`. `npm run share:image` makes it again from the built site's fonts and colors.
+- The share image is `src/assets/share.png`: the favicon tile beside the name, the title and the six ladder steps, in the dark theme. `npm run share:image` makes it again from the built site's fonts and colors, so run `npm run build` first. Western Code's share image is its cousin.
 
 ## Every component
 
