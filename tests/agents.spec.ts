@@ -37,6 +37,14 @@ test("every North Star rule has a card", async ({ page }) => {
 	await expect(section).toContainText(`${rules.length} rules`);
 });
 
+test("the North Star page shows the rules once", async ({ page }) => {
+	await page.goto("/system/agents/north-star/");
+	await expect(page.locator("#north-star")).toHaveCount(0);
+
+	await page.goto("/system/agents/tokens/");
+	await expect(page.locator("#north-star")).toHaveCount(1);
+});
+
 test("choosing a file keeps the reader's place", async ({ page }) => {
 	await page.goto("/system/agents/");
 	const link = page.getByRole("link", { name: ".steering/tokens.md" });

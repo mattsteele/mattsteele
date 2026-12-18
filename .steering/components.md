@@ -73,7 +73,7 @@
 ## Steering files page
 
 - /system/agents shows the real `AGENTS.md` and `.steering/` files, read during the build by `src/lib/steering.ts`. They are public, so keep private notes out of them.
-- A new steering file needs a row in that list. North Star rules keep the form `1. **Title.** Text`, because the cards are made from it.
+- A new steering file needs a row in that list. North Star rules keep the form `1. **Title.** Text`, because the cards are made from it. The cards are left off /system/agents/north-star, which shows the file itself.
 
 ## Images
 

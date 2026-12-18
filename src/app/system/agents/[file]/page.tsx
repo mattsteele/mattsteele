@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FileViewer } from "@/components/agents/file-viewer";
+import { NorthStar } from "@/components/agents/north-star";
 import { pageMetadata } from "@/lib/metadata";
 import { getSteeringFile, STEERING_FILES } from "@/lib/steering";
 
@@ -24,5 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SteeringFilePage({ params }: Props) {
-	return <FileViewer file={getSteeringFile((await params).file)} />;
+	const { file } = await params;
+	return (
+		<>
+			<FileViewer file={getSteeringFile(file)} />
+			{/* That page already shows the rules, as the file itself. */}
+			{file !== "north-star" && <NorthStar />}
+		</>
+	);
 }
