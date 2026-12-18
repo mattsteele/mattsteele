@@ -5,6 +5,7 @@
 - Plain and non-technical. One story for every audience.
 - Phones and desktop show the same copy.
 - Headlines stay broad. Specifics belong further down the page.
+- Keep facts high level. Not every detail needs to be on the site; specifics can wait for a conversation.
 
 ## Claims
 
