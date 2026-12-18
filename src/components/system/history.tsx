@@ -12,8 +12,7 @@ import { GITHUB_URL } from "@/lib/site";
 
 type Entry = {
 	date: string;
-	/** Only for an entry that starts a new version. */
-	version?: string;
+	version: string;
 	text: string;
 	screenshot?: {
 		image: StaticImageData;
@@ -33,14 +32,6 @@ const ENTRIES: Entry[] = [
 		text: "Redesigned in Next.js, in the open, with its own design system and the rules AI agents follow.",
 	},
 	{
-		date: "July 2026",
-		text: "First steering files for AI agents, and a stricter security policy.",
-	},
-	{
-		date: "October 2025",
-		text: "New footer colors and favicon, and a round of performance work.",
-	},
-	{
 		date: "April 2025",
 		version: "v9",
 		text: "Rebuilt in Astro and Tailwind on Cloudflare, with a dark mode, monospace type and the footer in rose and slate.",
@@ -55,14 +46,6 @@ const ENTRIES: Entry[] = [
 		},
 	},
 	{
-		date: "Early 2021",
-		text: "Added a résumé. “Web Developer” became “Software Engineer.”",
-	},
-	{
-		date: "March 2019",
-		text: "Moved from matt-steele.com to mattsteele.dev, and from Statamic to Eleventy on Netlify.",
-	},
-	{
 		date: "January 2019",
 		version: "v8",
 		text: "Back to Statamic, with a shorter site and no more freelance work.",
@@ -70,10 +53,6 @@ const ENTRIES: Entry[] = [
 			image: siteV8,
 			alt: "Version 8 of the site: MATT STEELE, Software Engineer, above a footer menu stepping from red to navy",
 		},
-	},
-	{
-		date: "October 2017",
-		text: "Rebuilt the WordPress theme and kept the design.",
 	},
 	{
 		date: "By October 2015",
@@ -101,10 +80,6 @@ const ENTRIES: Entry[] = [
 			image: siteV5,
 			alt: "Version 5 of the site: a blue header with MATT STEELE in bold condensed type above a blog post",
 		},
-	},
-	{
-		date: "May 2012",
-		text: "Relaunched as a one-page WordPress blog, built to learn responsive design.",
 	},
 ];
 
@@ -152,7 +127,7 @@ export function History() {
 					>
 						<div className="flex max-w-lead flex-col items-start gap-2 sm:col-span-2 lg:col-span-3">
 							<h3 className="font-mono text-caption text-accent-text">
-								{version ? `${date} · ${version}` : date}
+								{date} · {version}
 							</h3>
 							<p className="text-ui">{text}</p>
 							{source && (

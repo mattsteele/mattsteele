@@ -62,7 +62,7 @@
 - `src/lib/tokens.ts` reads the token file during the build, so the swatches, the token count and the durations on /system are always right. The spacing bars and the component list are written by hand.
 - The motion samples are the real components.
 - A new shared component gets a row in `src/components/system/component-list.tsx`.
-- History (`src/components/system/history.tsx`) is a personal record, not a changelog. Add a line only for a change worth remembering, such as a new version or platform. Releases don't need one. An entry that starts a new version can have a screenshot.
+- History (`src/components/system/history.tsx`) is a personal record, not a changelog. It lists versions only, each with a screenshot where one exists. Releases and smaller changes don't get a line.
 
 ## Résumé page
 
