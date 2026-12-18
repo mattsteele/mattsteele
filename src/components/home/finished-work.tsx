@@ -30,7 +30,7 @@ export function FinishedWork() {
 						<li key={href}>
 							<Link
 								href={href}
-								className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-border py-4 text-body text-text-strong transition-colors hover:border-accent-text md:py-6 md:text-lead"
+								className="flex flex-col items-start gap-2 border-b border-border py-4 text-body text-text-strong transition-colors hover:border-accent-text md:flex-row md:items-baseline md:justify-between md:gap-6 md:py-6 md:text-lead"
 							>
 								{title}
 								<span className="rounded-pill border border-border-strong px-2 py-1 font-mono text-caption text-text-secondary">
