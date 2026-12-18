@@ -265,7 +265,7 @@
 	}
 }
 
-/* For the footer ladder and inverse areas, where the rose ring can't be seen. */
+/* For the footer ladder and inverse areas, where the accent ring can't be seen. */
 @utility focus-ring-inverse {
 	--focus-ring: var(--color-focus-ring-inverse);
 }
