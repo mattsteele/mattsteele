@@ -27,7 +27,6 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Tenure copy: "10+ years in software engineering" (history starts 2013)
 - [x] Earlier work dated: all five sites are from Clover Partners, 2016–2017 (stated once in the section intro)
 - [x] Western Code kept as a low-key link in the colophon line (westerncode.com)
-- [x] Company scale described as "enterprise", not "Fortune 100"
 - [x] Current employer not named anywhere on the site except /resume/
 - [x] Kind words (colleague quotes) section removed from Home
 - [x] Version set to v10.0.0 (tenth version of the site, confirmed by theme folders matt-steele-v6 and matt-steele-v7 in the Wayback Machine)
@@ -86,16 +85,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
   - v10: 2027. This redesign.
 
 ## Copy rules confirmed
-- Title: "Senior Software Engineer" (team: design systems) leads everywhere. "Design engineer" is a second label.
-- Employer: never named on the site, only on /resume/. Use "a large enterprise", "private company repositories", "my current company", "In-house, at enterprise scale".
-- Tenure: "10+ years in software", "with my current company since 2017" (never "~10 years" or "15+").
-- Scale: "enterprise" ("an enterprise design system", "product teams across the company"); never "Fortune 100".
-- Ownership: the team collectively owns every part of the system. Never say "I own". Components are built with the team; much of his work goes into documentation and icons.
-- AI: named in the Home headline, the case study and /system/agents; not repeated in every section.
-- Brand Iron: listed, never featured. No role description on the site.
-- Prototyping (design → prototype → test → repeat) is a core strength in the story.
-- One story for every audience; keep the site non-technical.
-- Western Code was a side business alongside employment, not a career chapter.
+See `.steering/content.md`. Rules about private details stay out of the repository.
 
 ## Code archive (git)
 Old versions live in git history only. No archive subdomain: the old site is not served anywhere after launch. Its look is kept as screenshots (offline archive, /system) and a Wayback Machine "Save Page Now" capture taken just before launch.
