@@ -32,6 +32,28 @@ test("the home link's name includes its visible text", async ({ page }) => {
 	await expect(page).toHaveURL(/:\d+\/$/);
 });
 
+test("the logo icon turns to the accent on hover and focus", async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto("/work/");
+	const link = page.getByRole("link", { name: "mattsteele.dev home" });
+	const icon = link.locator("svg");
+	const accent = await page
+		.getByText("~/work", { exact: true })
+		.evaluate((element) => getComputedStyle(element).color);
+
+	await expect(icon).not.toHaveCSS("color", accent);
+	await link.hover();
+	await expect(icon).toHaveCSS("color", accent);
+	await page.mouse.move(0, 400);
+	await expect(icon).not.toHaveCSS("color", accent);
+	// A key press first, so the focus counts as keyboard focus in every browser.
+	await page.keyboard.press("Shift");
+	await link.focus();
+	await expect(icon).toHaveCSS("color", accent);
+});
+
 test("marks the current page, and only that one", async ({ page }) => {
 	await page.goto("/about/");
 	const current = mainNav(page).locator("[aria-current]");

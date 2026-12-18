@@ -25,6 +25,10 @@ const RULES = [
 		value: duration("duration-sm"),
 	},
 	{
+		name: "Header logo: the icon turns to the accent",
+		value: duration("duration-sm"),
+	},
+	{
 		name: "Cards: the edge turns to the accent",
 		value: duration("duration-sm"),
 	},
