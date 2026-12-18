@@ -25,7 +25,6 @@ export function ResumeIntro() {
 					<ButtonLink
 						variant="primary"
 						href="/resume/matt-steele-resume.pdf"
-						prefetch={false}
 						download
 					>
 						Download PDF

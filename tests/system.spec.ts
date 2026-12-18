@@ -121,6 +121,16 @@ test("the history runs from newest to oldest", async ({ page }) => {
 	);
 });
 
+test("the History link scrolls on every click", async ({ page }) => {
+	const link = page.getByRole("link", { name: "History" });
+	const history = page.locator("#history");
+	for (let click = 0; click < 2; click++) {
+		await page.evaluate(() => window.scrollTo(0, 0));
+		await link.click();
+		await expect(history).toBeInViewport();
+	}
+});
+
 test("the intro links to the steering files", async ({ page }) => {
 	await expect(
 		page.getByRole("link", { name: "Steering files", exact: true }),

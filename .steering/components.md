@@ -46,6 +46,7 @@
 
 - The root layout adds the contact band (`src/components/contact-band.tsx`) after `<main>`.
 - `ButtonLink` is a link that looks like a button: `primary` (one per group) or `secondary`, 48 px tall.
+- `ButtonLink` and `TextLink` use Next.js `Link` only for other pages on the site. Same-page (`#section`), email, outside and download links are plain `<a>`, so the browser handles them and `#section` scrolls on every click.
 - Links to another site end with `ExternalArrow`, which screen readers skip. They open in the same tab.
 
 ## Page sections
