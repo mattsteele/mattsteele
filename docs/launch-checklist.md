@@ -67,7 +67,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] Release date filled in on /system: intro, quality and History
 - [ ] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release
 - [x] Résumé (built 2026-12-13, text still to review in the copy pass): keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
-- [x] 301 redirects from `/work/<old-project>/` to `/work#earlier-work`
+- [x] 301 redirects from `/work/<old-project>/` to `/work/`
 - [x] v9 card on /system links to `archive/v9` (works for visitors once the repo is public)
 - [ ] Employer's social media / outside-publication policy checked for the case study and About copy
 - [ ] North Star pass: tokens only, both themes, WCAG 2.2 AA, latest stable deps, docs updated

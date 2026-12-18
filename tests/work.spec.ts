@@ -20,7 +20,7 @@ test("headings are in order", async ({ page }) => {
 			elements.map(({ tagName }) => tagName).join(" "),
 		);
 
-	expect(levels).toBe("H1 H2 H2 H3 H3 H3 H3 H2 H2 H2 H3 H3 H2");
+	expect(levels).toBe("H1 H2 H2 H3 H3 H3 H3 H2 H2 H3 H3 H2 H2 H3 H3");
 });
 
 test("the whole card can be clicked", async ({ page }) => {
@@ -59,7 +59,7 @@ test("the diagram is one described image, in order at every size", async ({
 	expect(phone[0]!.y).toBeLessThan(phone[1]!.y);
 });
 
-test("old project pages redirect to earlier work", async ({
+test("old project pages redirect to the work page", async ({
 	page,
 	request,
 }) => {
@@ -67,13 +67,10 @@ test("old project pages redirect to earlier work", async ({
 		for (const path of [`/work/${project}`, `/work/${project}/`]) {
 			const response = await request.get(path, { maxRedirects: 0 });
 			expect(response.status(), path).toBe(301);
-			expect(response.headers().location, path).toBe("/work/#earlier-work");
+			expect(response.headers().location, path).toBe("/work/");
 		}
 	}
 
 	await page.goto("/work/orea/");
-	await expect(page).toHaveURL(/\/work\/#earlier-work$/);
-	await expect(
-		page.getByRole("heading", { name: "Earlier work" }),
-	).toBeInViewport();
+	await expect(page).toHaveURL(/\/work\/$/);
 });

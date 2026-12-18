@@ -2,8 +2,8 @@ import { Approach } from "@/components/case-study/approach";
 import { CaseStudyIntro } from "@/components/case-study/case-study-intro";
 import { InPublic } from "@/components/case-study/in-public";
 import { MethodDiagram } from "@/components/case-study/method-diagram";
+import { TheApplication } from "@/components/case-study/the-application";
 import { SplitSection } from "@/components/split-section";
-import { EarlierWork } from "@/components/work/earlier-work";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -25,15 +25,17 @@ export default function WorkPage() {
 			</SplitSection>
 			<Approach />
 			<MethodDiagram />
+			<TheApplication />
 			<SplitSection id="outcome" title="The outcome">
 				<p>
-					This site is the proof: built with AI agents under these rules, it
-					passes accessibility checks in both themes and scores 100 in
-					Lighthouse on every page, and every change is reviewed before release.
+					At work, the contributor workflow means designers publish faster, more
+					of them contribute, and support questions dropped. In public, this
+					site is built with AI agents under the same rules: it passes
+					accessibility checks in both themes, is built to score 100 in
+					Lighthouse, and every change is reviewed before release.
 				</p>
 			</SplitSection>
 			<InPublic />
-			<EarlierWork />
 		</>
 	);
 }

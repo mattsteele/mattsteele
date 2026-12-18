@@ -3,17 +3,17 @@
 
 # Missing trailing slashes need no rule: Cloudflare Pages adds them.
 
-# v9's project pages
-/work/aces-editors /work/#earlier-work 301
-/work/aces-editors/ /work/#earlier-work 301
-/work/fly-brothers /work/#earlier-work 301
-/work/fly-brothers/ /work/#earlier-work 301
-/work/orea /work/#earlier-work 301
-/work/orea/ /work/#earlier-work 301
-/work/united-slings /work/#earlier-work 301
-/work/united-slings/ /work/#earlier-work 301
-/work/white-weddle /work/#earlier-work 301
-/work/white-weddle/ /work/#earlier-work 301
+# v9's project pages (Earlier work was removed 2026-12-17)
+/work/aces-editors /work/ 301
+/work/aces-editors/ /work/ 301
+/work/fly-brothers /work/ 301
+/work/fly-brothers/ /work/ 301
+/work/orea /work/ 301
+/work/orea/ /work/ 301
+/work/united-slings /work/ 301
+/work/united-slings/ /work/ 301
+/work/white-weddle /work/ 301
+/work/white-weddle/ /work/ 301
 
 # v9's sitemaps
 /sitemap-index.xml /sitemap.xml 301
