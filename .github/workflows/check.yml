@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 15
     # Comes with the browsers, so nothing is installed here. Keep the version
     # the same as @playwright/test in package-lock.json.
-    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
     strategy:
       fail-fast: false
       matrix:
