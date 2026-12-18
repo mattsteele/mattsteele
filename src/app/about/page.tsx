@@ -1,6 +1,5 @@
 import { AboutIntro } from "@/components/about/about-intro";
 import { Career } from "@/components/about/career";
-import { Skills } from "@/components/about/skills";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -15,7 +14,6 @@ export default function AboutPage() {
 		<>
 			<AboutIntro />
 			<Career />
-			<Skills />
 		</>
 	);
 }
