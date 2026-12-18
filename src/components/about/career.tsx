@@ -6,7 +6,7 @@ const CHAPTERS = [
 		when: "BFA",
 		title: "Design background",
 		role: "BFA · design history, theory and practice",
-		text: "Broad design training, from history and theory to practice. It was a long time ago, but it still shapes how I see the work.",
+		text: "Broad design training, from history and theory to practice. It still shapes how I see the work.",
 	},
 	{
 		when: "2013–2017",
@@ -24,7 +24,7 @@ const CHAPTERS = [
 		when: "2020–now",
 		title: "The system’s application, with the team",
 		role: "Senior Software Engineer · design systems team",
-		text: "I rebuilt the system’s documentation application and keep it modern, tested and released every month. I help designers contribute to it, and set up the AI workflows that I and other contributors use.",
+		text: "From prototypes to the system itself: its documentation application, the way designers contribute, and the AI rules around it.",
 		isCurrent: true,
 	},
 ];

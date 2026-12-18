@@ -24,11 +24,11 @@ export function AboutIntro() {
 							built.
 						</p>
 						<p>
-							The team builds the components. My part is the application where
-							people learn to use them: I rebuilt it by hand, moving it from Vue
-							to Next.js and React, and I keep it modern, tested and released
-							every month. I also help designers contribute to it, and set up
-							the AI workflows that I and other contributors use.
+							My part is the application where people learn to use the design
+							system. I rebuilt it in Next.js and React and release it every
+							month. I also modernized the workflow designers contribute
+							through, and set up the AI rules that I and other contributors
+							work within. The team builds the components.
 						</p>
 						<p>
 							10+ years in software engineering, with my current company since
