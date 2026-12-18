@@ -6,10 +6,8 @@ export function TheApplication() {
 		<SplitSection id="application" title="The application">
 			<p>
 				The documentation application is where designers and developers learn
-				the system. I rebuilt it by hand, moving it from Vue to Next.js, React
-				and TypeScript, then made it safe to change: its first automated tests,
-				build checks that fail when content or links break, and a faster search
-				and build pipeline.
+				the system. It was rebuilt in Next.js, React and TypeScript, then made
+				safe to change, with automated tests and build checks.
 			</p>
 		</SplitSection>
 	);
