@@ -87,7 +87,7 @@ Copy rules are in `.steering/content.md`. Rules about private details stay out o
 - Work is the case study (steering AI): problem, method diagram, the application, outcome. Old project URLs 301 here.
 - About differs from the boards: the h1 uses the `h1` token (56, not 48), the first three career cards share one gray top edge, and on phones the text comes before the portrait, so the page starts with its heading.
 - About: intro with the portrait, career chapters.
-- /system/agents differs from its board: it shows the real files in full and the real North Star rules, and each file has its own address. On phones the file list sits above the file.
+- /system/agents differs from its board: it lists the real files, each linked to GitHub, and shows the real North Star rules.
 - The 404 was designed in code (2026-12-14, no board yet): the page heading and links to Home and the four main pages.
 - /resume was designed in code (2026-12-13, no board yet): section titles on the left, content beside them, dates next to each role. On phones everything stacks. The PDF is the same page printed: US Letter, light, text at 80%.
 - /system differs from the boards: it shows only the shades in the token file (the boards show all 22), counts the theme tokens during the build, says "in both themes" instead of "each with usage notes" until the component pages exist, and its motion samples are working links.

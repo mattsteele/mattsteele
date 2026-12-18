@@ -32,7 +32,6 @@
 - Every icon is in `src/lib/icons.ts`. Show one with `<Icon name="moon" />`; never draw an SVG icon in a component.
 - The stroke is 1.5 px at every size. Set the size with a class such as `size-6`.
 - A new icon is one path on a 24 px grid, with 2 px of padding and points on whole or half pixels. `tests/icons.spec.ts` checks it. Name it for what it shows, not what it does.
-- Anything that copies text uses `useCopy` (`src/lib/use-copy.ts`), which also gives the message for the `role="status"` element.
 
 ## Header and phone menu
 
@@ -73,8 +72,8 @@
 
 ## Steering files page
 
-- /system/agents shows the real `AGENTS.md` and `.steering/` files, read during the build by `src/lib/steering.ts`. They are public, so keep private notes out of them.
-- A new steering file needs a row in that list. North Star rules keep the form `1. **Title.** Text`, because the cards are made from it. The cards are left off /system/agents/north-star, which shows the file itself.
+- /system/agents lists `AGENTS.md` and the `.steering/` files from `src/lib/steering.ts`, each linked to its source on GitHub. They are public, so keep private notes out of them.
+- A new steering file needs a row in that list; a test fails without one. North Star rules keep the form `1. **Title.** Text`, because the cards are read from the file during the build.
 
 ## Favicon
 

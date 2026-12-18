@@ -1,6 +1,7 @@
-import { FileViewer } from "@/components/agents/file-viewer";
+import { AgentsIntro } from "@/components/agents/agents-intro";
+import { Files } from "@/components/agents/files";
+import { Loop } from "@/components/agents/loop";
 import { NorthStar } from "@/components/agents/north-star";
-import { getSteeringFile } from "@/lib/steering";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -13,8 +14,10 @@ export const metadata = pageMetadata({
 export default function AgentsPage() {
 	return (
 		<>
-			<FileViewer file={getSteeringFile("")} />
+			<AgentsIntro />
+			<Files />
 			<NorthStar />
+			<Loop />
 		</>
 	);
 }

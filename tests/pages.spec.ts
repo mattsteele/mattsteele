@@ -8,13 +8,6 @@ const PAGES = [
 	{ name: "about", path: "/about/", status: 200 },
 	{ name: "system", path: "/system/", status: 200 },
 	{ name: "steering files", path: "/system/agents/", status: 200 },
-	...["north-star", "tokens", "components", "content", "release"].map(
-		(file) => ({
-			name: `steering file ${file}`,
-			path: `/system/agents/${file}/`,
-			status: 200,
-		}),
-	),
 	{ name: "resume", path: "/resume/", status: 200 },
 	{ name: "404", path: "/no-such-page/", status: 404 },
 ];
