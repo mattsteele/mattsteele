@@ -1,4 +1,4 @@
-# Matt Steele: Portfolio
+# mattsteele.dev
 
 My [personal site](https://mattsteele.dev), built with [Next.js](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/). Exported as static files and hosted on [Cloudflare Pages](https://pages.cloudflare.com/).
 
