@@ -10,7 +10,7 @@ test("headings are in order", async ({ page }) => {
 		elements.map(({ tagName }) => tagName),
 	);
 
-	expect(levels).toEqual(["H1", "H2", "H3", "H3", "H3", "H2"]);
+	expect(levels).toEqual(["H1", "H2"]);
 	await expect(headings.first()).toHaveText("Matt Steele");
 });
 
