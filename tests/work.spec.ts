@@ -20,27 +20,7 @@ test("headings are in order", async ({ page }) => {
 			elements.map(({ tagName }) => tagName).join(" "),
 		);
 
-	expect(levels).toBe("H1 H2 H2 H3 H3 H3 H3 H2 H2 H3 H3 H2 H2 H3 H3");
-});
-
-test("the whole card can be clicked", async ({ page }) => {
-	await page
-		.getByText("The AGENTS.md and conventions behind this site.")
-		.click({ force: true });
-	await expect(page).toHaveURL(/\/system\/agents\/$/);
-});
-
-test("links lead to the right pages", async ({ page }) => {
-	const links = [
-		["Steering files", "/system/agents/"],
-		["The system", "/system/"],
-	] as const;
-
-	for (const [name, href] of links) {
-		await expect(
-			page.getByRole("main").getByRole("link", { name, exact: true }),
-		).toHaveAttribute("href", href);
-	}
+	expect(levels).toBe("H1 H2 H2 H2 H2");
 });
 
 test("the diagram is one described image, in order at every size", async ({

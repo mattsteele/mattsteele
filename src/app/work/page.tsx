@@ -1,6 +1,4 @@
-import { Approach } from "@/components/case-study/approach";
 import { CaseStudyIntro } from "@/components/case-study/case-study-intro";
-import { InPublic } from "@/components/case-study/in-public";
 import { MethodDiagram } from "@/components/case-study/method-diagram";
 import { TheApplication } from "@/components/case-study/the-application";
 import { SplitSection } from "@/components/split-section";
@@ -23,7 +21,6 @@ export default function WorkPage() {
 					docs that go with them.
 				</p>
 			</SplitSection>
-			<Approach />
 			<MethodDiagram />
 			<TheApplication />
 			<SplitSection id="outcome" title="The outcome">
@@ -33,7 +30,6 @@ export default function WorkPage() {
 					Lighthouse, and every change is reviewed before release.
 				</p>
 			</SplitSection>
-			<InPublic />
 		</>
 	);
 }
