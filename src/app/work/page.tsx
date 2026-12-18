@@ -28,9 +28,7 @@ export default function WorkPage() {
 			<TheApplication />
 			<SplitSection id="outcome" title="The outcome">
 				<p>
-					At work, the contributor workflow means designers publish faster, more
-					of them contribute, and support questions dropped. In public, this
-					site is built with AI agents under the same rules: it passes
+					This site is built with AI agents under the same rules: it passes
 					accessibility checks in both themes, is built to score 100 in
 					Lighthouse, and every change is reviewed before release.
 				</p>
