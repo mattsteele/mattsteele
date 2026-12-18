@@ -20,8 +20,8 @@ export function Hero() {
 						up that work, with guardrails that keep the quality high.
 					</p>
 					<p className="max-w-lead font-mono text-caption text-text-muted md:text-label">
-						Senior software engineer · design engineer · 10+ years in software
-						engineering · trained in design · Denver area
+						Design engineer · 10+ years in software engineering · trained in
+						design · Denver area
 					</p>
 					<div className="flex flex-col gap-3 pt-1 sm:flex-row md:pt-2">
 						<ButtonLink variant="primary" href="/work/">

@@ -5,7 +5,7 @@ const AREAS = [
 	{
 		path: "docs-app/",
 		title: "The system’s application",
-		text: "I rebuilt it by hand, moving it from Vue to Next.js and React, then made it safe to change: tests, build checks and a faster pipeline. It’s where designers and developers learn how every component and token is meant to be used.",
+		text: "Where designers and developers learn how every component and token is meant to be used. I rebuilt it in Next.js and React, and keep it tested, fast and current.",
 	},
 	{
 		path: "contributing/",
@@ -24,8 +24,9 @@ export function WorkAreas() {
 		<section className="border-t border-border md:border-t-0">
 			<Container className="flex flex-col gap-content pt-14 md:pt-16">
 				<SectionHeading label="what I work on" title="My part of the system">
-					I&apos;m one engineer on a design systems team. The team builds the
-					tokens and components. Here&apos;s my part.
+					I work on everything around the design system: the application people
+					learn it from, the way designers contribute, and the AI rules that
+					keep changes on-system. The team builds the tokens and components.
 				</SectionHeading>
 				<ul className="grid gap-grid md:grid-cols-3">
 					{AREAS.map(({ path, title, text }) => (
