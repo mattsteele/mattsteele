@@ -11,20 +11,20 @@ const CHAPTERS = [
 	{
 		when: "2013–2017",
 		title: "Agency and client work",
-		role: "Q Digital Studio · Brand Iron · Clover Partners",
-		text: "Websites and web applications for agency clients, built side by side with designers, from first designs to launch.",
+		role: "Agencies and studios",
+		text: "Websites and web applications for clients, built side by side with designers.",
 	},
 	{
 		when: "2017–2020",
 		title: "Ideas into working prototypes",
 		role: "Senior Software Engineer · Prototyping",
-		text: "Designers brought ideas; I turned them into working applications fast, in Vue or Angular, with controls to switch features on and off and data loaded in. They were tested for usability and accessibility with professional testers and accessibility architects, and senior leaders used them to decide what shipped.",
+		text: "Designers brought ideas; I turned them into working prototypes, fast, that were used to decide what shipped.",
 	},
 	{
 		when: "2020–now",
 		title: "The system’s application, with the team",
 		role: "Senior Software Engineer · design systems team",
-		text: "From prototypes to the system itself: its documentation application, the way designers contribute, and the AI rules around it.",
+		text: "From prototypes to the design system itself, and the AI rules around it.",
 		isCurrent: true,
 	},
 ];
