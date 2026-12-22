@@ -1,22 +1,22 @@
-import { SpecList } from "@/components/system/spec-list";
 import { SystemSection } from "@/components/system/system-section";
 import { VERSION } from "@/lib/version";
 
 // [—] is filled in at release. Contrast is checked on every commit.
 const RESULTS = [
 	{
-		name: "Lighthouse, mobile, every page",
-		value: "performance [—] · accessibility [—] · best practices [—] · SEO [—]",
+		value: "[—]",
+		name: "Lighthouse",
+		detail: "every score, mobile, every page",
 	},
-	{ name: "axe-core, every page, both themes", value: "[—] issues" },
-	{ name: "Home page weight, fonts included", value: "[—] KB" },
-	{ name: "Text contrast, both themes", value: "every pair ≥ 4.5:1" },
+	{ value: "[—]", name: "axe-core issues", detail: "every page, both themes" },
+	{ value: "[—] KB", name: "Home page weight", detail: "fonts included" },
+	{ value: "4.5:1+", name: "Text contrast", detail: "every pair, both themes" },
 ];
 
 export function Quality() {
 	return (
-		<SystemSection id="quality" className="grid gap-8 lg:grid-cols-3 lg:gap-12">
-			<div className="flex flex-col gap-6 lg:col-span-2">
+		<SystemSection id="quality" className="flex flex-col gap-8">
+			<div className="flex max-w-lead flex-col gap-3">
 				<div className="flex flex-col gap-2">
 					<h2 className="text-h2-compact text-text-strong">
 						Quality, measured
@@ -25,17 +25,29 @@ export function Quality() {
 						measured on {VERSION} · [DATE] · rerun on every release
 					</p>
 				</div>
-				<SpecList rows={RESULTS} />
-			</div>
-			<div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-surface p-card">
-				<h3 className="font-mono text-caption text-accent-text">
-					accessibility statement
-				</h3>
 				<p className="text-ui text-text-secondary">
 					This site aims for WCAG 2.2 AA in both themes: semantic HTML, full
 					keyboard support, visible focus and reduced motion respected.
 				</p>
 			</div>
+			<dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+				{RESULTS.map(({ value, name, detail }) => (
+					<div
+						key={name}
+						className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-card"
+					>
+						<dt className="text-ui text-text-strong">
+							{name}
+							<span className="block font-mono text-caption text-text-muted">
+								{detail}
+							</span>
+						</dt>
+						<dd className="order-first pb-3 font-mono text-h2 text-accent-text">
+							{value}
+						</dd>
+					</div>
+				))}
+			</dl>
 		</SystemSection>
 	);
 }
