@@ -91,7 +91,7 @@ Copy rules are in `.steering/content.md`. Rules about private details stay out o
 - The 404 was designed in code (2026-12-14, no board yet): the page heading and links to Home and the four main pages.
 - /resume was designed in code (2026-12-13, no board yet): section titles on the left, content beside them, dates next to each role. On phones everything stacks. The PDF is the same page printed: US Letter, light, text at 80%.
 - /system differs from the boards: it shows only the shades in the token file (the boards show all 22), counts the theme tokens during the build, says "in both themes" instead of "each with usage notes" until the component pages exist, and its motion samples are working links.
-- /system: the site's own design system, versioned (v10.0.0: the tenth version of the site; one History timeline of versions v5–v10, with screenshots of v5–v9; it replaces the board's separate changelog and Earlier versions strip), with Quality, measured + accessibility statement and /system/agents (AGENTS.md + .steering/, North Star).
+- /system: the site's own design system, versioned (v10.0.0: the tenth version of the site; one History timeline of versions v5–v10, with screenshots of v5–v9; it replaces the board's separate changelog and Earlier versions strip), with Quality, measured + accessibility statement first after the intro, and /system/agents (AGENTS.md + .steering/, North Star).
 - Every page mockup exists in both light and dark; Home, Work, About and System also have phone layouts.
 
 See also: `.steering/north-star.md`, `docs/launch-checklist.md`.

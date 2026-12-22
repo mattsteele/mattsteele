@@ -18,11 +18,11 @@ export default function SystemPage() {
 	return (
 		<>
 			<SystemIntro />
+			<Quality />
 			<Color />
 			<TypeAndSpacing />
 			<ComponentList />
 			<Motion />
-			<Quality />
 			<History />
 		</>
 	);
