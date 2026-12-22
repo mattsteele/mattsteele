@@ -15,7 +15,7 @@ const STEPS: { boxes: Box[]; isPerson?: boolean }[] = [
 			{ name: "Documentation site", detail: "where the system is learned" },
 		],
 	},
-	{ boxes: [{ name: "Monthly release", detail: "with the whole system" }] },
+	{ boxes: [{ name: "Release", detail: "with the whole system" }] },
 ];
 
 /** One picture to screen readers: the label says what the steps show. */
@@ -26,7 +26,7 @@ export function MethodDiagram() {
 				<h2 className="text-h2-compact text-text-strong">The method</h2>
 				<div
 					role="img"
-					aria-label="The method: steering files and North Star conventions guide AI agents, which draft, refactor and document. The team reviews every change before it reaches the documentation site, and then the monthly release. Review also updates the conventions."
+					aria-label="The method: steering files and North Star conventions guide AI agents, which draft, refactor and document. The team reviews every change before it reaches the documentation site, and then the release. Review also updates the conventions."
 				>
 					<div className="grid gap-y-10 lg:grid-cols-5 lg:gap-x-10">
 						{STEPS.map(({ boxes, isPerson }, index) => (

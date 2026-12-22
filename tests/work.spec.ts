@@ -28,7 +28,7 @@ test("the diagram is one described image, in order at every size", async ({
 }) => {
 	const diagram = page.getByRole("img", { name: /^The method:/ });
 	const review = diagram.getByText("Team review");
-	const release = diagram.getByText("Monthly release");
+	const release = diagram.getByText("Release", { exact: true });
 
 	await expect(diagram).toBeVisible();
 	const wide = [await review.boundingBox(), await release.boundingBox()];
