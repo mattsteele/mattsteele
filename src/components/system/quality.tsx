@@ -1,7 +1,5 @@
 import { SpecList } from "@/components/system/spec-list";
 import { SystemSection } from "@/components/system/system-section";
-import { TextLink } from "@/components/text-link";
-import { EMAIL } from "@/lib/site";
 import { VERSION } from "@/lib/version";
 
 // [—] is filled in at release. Contrast is checked on every commit.
@@ -35,12 +33,8 @@ export function Quality() {
 				</h3>
 				<p className="text-ui text-text-secondary">
 					This site aims for WCAG 2.2 AA in both themes: semantic HTML, full
-					keyboard support, visible focus and reduced motion respected. If
-					something doesn&apos;t work for you, please tell me.
+					keyboard support, visible focus and reduced motion respected.
 				</p>
-				<TextLink href={`mailto:${EMAIL}`} arrow>
-					Email me
-				</TextLink>
 			</div>
 		</SystemSection>
 	);
