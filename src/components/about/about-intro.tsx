@@ -24,13 +24,6 @@ export function AboutIntro() {
 							built.
 						</p>
 						<p>
-							My part is the application where people learn to use the design
-							system. I rebuilt it in Next.js and React and release it every
-							month. I also modernized the workflow designers contribute
-							through, and set up the AI rules that I and other contributors
-							work within. The team builds the components.
-						</p>
-						<p>
 							10+ years in software engineering, with my current company since
 							2017.
 						</p>
