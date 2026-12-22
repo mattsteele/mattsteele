@@ -13,16 +13,12 @@ export function Hero() {
 					<h1 className="font-mono text-display text-text-strong uppercase word-spacing-display">
 						Matt Steele
 					</h1>
-					<div className="flex max-w-lead flex-col gap-3 text-intro text-pretty md:gap-4">
-						<p>
-							I&apos;m a software engineer on an enterprise design systems team.
-						</p>
-						<p>
-							I build the tools and workflows that help designers and developers
-							ship consistent, accessible products, using AI with guardrails
-							that keep the quality high.
-						</p>
-					</div>
+					<p className="max-w-lead text-intro text-pretty">
+						I&apos;m a software engineer on an enterprise design systems team. I
+						build the tools and workflows that help designers and developers
+						ship consistent, accessible products, using AI with guardrails that
+						keep the quality high.
+					</p>
 					<p className="max-w-lead font-mono text-caption text-text-muted md:text-label">
 						Design engineer · 10+ years in software engineering · trained in
 						design · Denver area
