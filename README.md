@@ -1,18 +1,34 @@
-# Matt Steele: Portfolio
+# mattsteele.dev
 
-My [personal site](https://mattsteele.dev) built with [Astro](https://astro.build/) &amp; [TailwindCSS](https://tailwindcss.com/). Hosted on [Cloudflare](https://www.cloudflare.com/).
+My [personal site](https://mattsteele.dev), built with [Next.js](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/). Exported as static files and hosted on [Cloudflare Pages](https://pages.cloudflare.com/).
 
-[![Astro](https://img.shields.io/badge/Astro-0C1222?style=for-the-badge&logo=astro&logoColor=FDFDFE)](https://astro.build/) [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/) [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F38020?style=for-the-badge&logo=Cloudflare%20Pages&logoColor=white)](https://www.cloudflare.com/)
+[![Check status](https://github.com/mattsteele/mattsteele/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/mattsteele/mattsteele/actions/workflows/check.yml) [![Built with Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/) [![Styled with Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/) [![Hosted on Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com/)
 
-## 🧞 Commands
+Its sibling is [Western Code](https://westerncode.com), which shares its stack, tokens and rules.
 
-All commands are run from the root of the project, from a terminal:
+## Commands
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Run from the root of the project:
+
+| Command                   | Action                                                  |
+| :------------------------ | :------------------------------------------------------ |
+| `npm install`             | Install dependencies                                    |
+| `npm run dev`             | Start the dev server at `localhost:3000`                |
+| `npm run build`           | Build the static site to `./dist/`                      |
+| `npx serve dist`          | Preview the build locally                               |
+| `npm run check`           | Run every check and the build; must pass before commits |
+| `npm test`                | Run the browser tests on the last build                 |
+| `npm run lint`            | Check the code with ESLint                              |
+| `npm run check:tokens`    | Check for raw colors and sizes outside the token file   |
+| `npm run check:contrast`  | Check WCAG AA contrast for every color pair             |
+| `npm run format`          | Format files with Prettier                              |
+| `npm run format:check`    | Check formatting without changing files                 |
+| `npm run resume:pdf`      | Make the résumé PDF from the last build                 |
+| `npm run resume:linkedin` | Make the LinkedIn Experience text from the résumé       |
+| `npm run share:image`     | Make the share image from the last build                |
+
+The first time, run `npx playwright install` to download the test browsers.
+
+## How it's built
+
+The rules for this project live in [`AGENTS.md`](AGENTS.md) and [`.steering/`](.steering/): accessibility, both themes, tokens, speed, content and release. They are also shown on the site, at [/system/agents](https://mattsteele.dev/system/agents/).

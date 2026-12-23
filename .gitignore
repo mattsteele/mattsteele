@@ -1,7 +1,10 @@
 # build output
 dist/
+.next/
+
 # generated types
-.astro/
+next-env.d.ts
+*.tsbuildinfo
 
 # dependencies
 node_modules/
@@ -28,3 +31,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# private notes for Claude
+*.local.md
+
+# test output
+test-results/
+playwright-report/

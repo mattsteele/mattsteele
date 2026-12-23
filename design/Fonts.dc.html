@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Font options — mattsteele.dev</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Inter:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=Martian+Mono:wght@400;600&amp;family=Space+Mono:wght@400;700&amp;family=Space+Grotesk:wght@400;600&amp;family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1600px; box-sizing: border-box; padding: 80px; background: #1e293b; color: #e2e8f0; font-family: -apple-system, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; display: flex; flex-direction: column; gap: 48px">
+<header style="display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #334155; padding-bottom: 40px">
+<p style="margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: #fb7185">foundations · type</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.1; color: #ffffff; font-weight: 600">Six mono fonts, each with a sans partner</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #cbd5e1; max-width: 1000px">Your mono does the branding: the uppercase name, labels, dates and the ladder. Each card shows it doing those jobs, plus the sans it pairs with for reading. All are free on Google Fonts and can be self-hosted in Astro.</p>
+</header>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{fonts}}" as="f" hint-placeholder-count="7">
+<div style="border-radius: 12px; border: 1px solid #334155; background: #0f172a; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 20px; font-weight: 600; color: #ffffff">{{f.name}}</span>
+<span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #94a3b8">{{f.pair}}</span>
+</div>
+<div style="font-family: {{f.mono}}; font-size: 64px; line-height: 1; text-transform: uppercase; color: #ffffff; letter-spacing: -0.02em">Matt Steele</div>
+<div style="font-family: {{f.sans}}; font-size: 22px; color: #e2e8f0">Senior Software Engineer, Design Systems</div>
+<div style="font-family: {{f.mono}}; font-size: 14px; color: #fb7185">what I work on · [2026-12-12] · v4.2.0</div>
+<p style="margin: 0; font-family: {{f.sans}}; font-size: 17px; line-height: 1.65; color: #cbd5e1">Helping build the libraries and documentation that product teams across the company depend on.</p>
+<div style="font-family: {{f.mono}}; font-size: 15px; color: #94a3b8">0123456789 {} [] =&gt; &lt;Button /&gt; Il1| O0</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #94a3b8">{{f.note}}</p>
+</div>
+<div style="display: flex; flex-direction: column; text-align: center; font-family: {{f.mono}}; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin-top: auto">
+<span style="padding: 12px; background: #e11d48; color: #ffffff">Home</span>
+<span style="padding: 12px; background: #be123c; color: #ffffff">About</span>
+<span style="padding: 12px; background: #64748b; color: #ffffff">Work</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":3100}}'>
+class Component extends DCLogic {
+renderVals() {
+const f = (name, pair, mono, sans, note) => ({ name, pair, mono, sans, note });
+return {
+fonts: [
+f('Today: system mono', 'with system sans', "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", "-apple-system, system-ui, 'Segoe UI', Roboto, Arial, sans-serif", 'For reference. Loads nothing, but looks different on every device: SF Mono on a Mac, Consolas on Windows, something else on Android.'),
+f('Geist Mono · chosen', '+ Geist', "'Geist Mono', monospace", "'Geist', sans-serif", 'Clean and current, made by Vercel for developer tools. Neutral enough to sit under a lot of content; the most "modern engineering" of the set.'),
+f('JetBrains Mono', '+ Inter', "'JetBrains Mono', monospace", "'Inter', sans-serif", 'Built for code: tall letters, very clear 0/O and 1/l/I. Inter is the most widely used UI sans. Safe, readable, a little familiar.'),
+f('IBM Plex Mono', '+ IBM Plex Sans', "'IBM Plex Mono', monospace", "'IBM Plex Sans', sans-serif", 'The type of IBM’s Carbon design system. Signals enterprise design systems directly, with more personality than most monos in the caps.'),
+f('Martian Mono', '+ Inter', "'Martian Mono', monospace", "'Inter', sans-serif", 'Wide and geometric. Gives the uppercase name the most presence and feels closest to your current terminal look, refreshed.'),
+f('Space Mono', '+ Space Grotesk', "'Space Mono', monospace", "'Space Grotesk', sans-serif", 'Retro and quirky, with a lot of character. Great for the display name, but busy for long labels and dates.'),
+f('DM Mono', '+ DM Sans', "'DM Mono', monospace", "'DM Sans', sans-serif", 'Soft and friendly, with rounded details. The calmest option; the name feels less like a terminal and more like a brand.')
+]
+};
+}
+}
+</script>
+</body>
+</html>

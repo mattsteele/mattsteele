@@ -1,38 +1,46 @@
 {
-	"name": "@mattsteele/portfolio",
+	"name": "@mattsteele/website",
 	"type": "module",
-	"version": "0.0.1",
+	"version": "10.0.0",
 	"private": true,
+	"engines": {
+		"node": ">=24"
+	},
 	"scripts": {
-		"dev": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview",
-		"astro": "astro",
-		"check": "astro check",
+		"dev": "next dev",
+		"build": "next build && node scripts/add-csp.mjs && npm run check:placeholders",
+		"check": "npm run lint && npm run check:tokens && npm run check:contrast && npm run format:check && npm run build",
+		"check:contrast": "node scripts/check-contrast.mjs",
+		"check:placeholders": "node scripts/check-placeholders.mjs",
+		"check:tokens": "node scripts/check-tokens.mjs",
+		"resume:linkedin": "playwright test tests/linkedin.spec.ts --project=chromium --update-snapshots",
+		"resume:pdf": "node scripts/make-resume-pdf.mjs",
+		"share:image": "node scripts/make-share-image.mjs",
+		"test": "playwright test",
 		"lint": "eslint .",
 		"format": "prettier --write .",
 		"format:check": "prettier --check ."
 	},
+	"dependencies": {
+		"geist": "^1.10.0",
+		"next": "^16.5.3",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
 	"devDependencies": {
-		"@astrojs/check": "^0.9.12",
-		"@astrojs/sitemap": "^3.7.8",
-		"@tailwindcss/vite": "^4.3.5",
-		"astro": "^7.5.2",
+		"@axe-core/playwright": "^4.14.1",
+		"@playwright/test": "^1.66.1",
+		"@tailwindcss/turbopack": "^4.3.5",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
 		"eslint": "^10.17.0",
+		"eslint-config-next": "^16.5.3",
 		"eslint-config-prettier": "^10.2.0",
-		"eslint-plugin-astro": "^3.2.3",
 		"prettier": "^3.10.3",
-		"prettier-plugin-astro": "^1.1.2",
 		"prettier-plugin-tailwindcss": "^0.8.1",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.76.0"
-	},
-	"allowScripts": {
-		"fsevents@2.3.3": true
-	},
-	"overrides": {
-		"minimatch": "^11.0.10",
-		"cross-spawn": "^7.1.2"
+		"wrangler": "^4.177.0"
 	}
 }

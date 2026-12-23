@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /resume/
-Disallow: /work/
-
-Sitemap: https://mattsteele.dev/sitemap-index.xml

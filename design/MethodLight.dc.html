@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How I steer AI, light theme — method diagram</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.mono{font-family:'Geist Mono', ui-monospace, monospace}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 760px; background: #ffffff; font-family: 'Geist', system-ui, sans-serif">
+<svg role="img" aria-label="From Steering files and North Star conventions to AI agents" width="95" height="8" viewBox="0 0 95 8" preserveAspectRatio="none" style="position: absolute; left: 320px; top: 364px; width: 95px; height: 8px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#475569" stroke="none" style="stroke: none; fill: #475569; fill: context-stroke"/></marker></defs><path d="M 0 4 L 91 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg aria-hidden="true" width="48" height="8" viewBox="0 0 48 8" preserveAspectRatio="none" style="position: absolute; left: 672px; top: 364px; width: 48px; height: 8px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 48 4"></path></svg>
+<svg aria-hidden="true" width="8" height="208" viewBox="0 0 8 208" preserveAspectRatio="none" style="position: absolute; left: 716px; top: 264px; width: 8px; height: 208px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 208"></path></svg>
+<svg role="img" aria-label="From AI agents to the documentation site" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 720px; top: 260px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#475569" stroke="none" style="stroke: none; fill: #475569; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="From AI agents to the icon library" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 720px; top: 468px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#475569" stroke="none" style="stroke: none; fill: #475569; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg aria-hidden="true" width="48" height="8" viewBox="0 0 48 8" preserveAspectRatio="none" style="position: absolute; left: 1008px; top: 260px; width: 48px; height: 8px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 48 4"></path></svg>
+<svg aria-hidden="true" width="48" height="8" viewBox="0 0 48 8" preserveAspectRatio="none" style="position: absolute; left: 1008px; top: 468px; width: 48px; height: 8px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 48 4"></path></svg>
+<svg aria-hidden="true" width="8" height="208" viewBox="0 0 8 208" preserveAspectRatio="none" style="position: absolute; left: 1052px; top: 264px; width: 8px; height: 208px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 208"></path></svg>
+<svg role="img" aria-label="From the documentation site and icon library to the monthly release" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 1056px; top: 364px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#475569" stroke="none" style="stroke: none; fill: #475569; fill: context-stroke"/></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg role="img" aria-label="From AI agents to human review, when agents propose changes" width="8" height="175" viewBox="0 0 8 175" preserveAspectRatio="none" style="position: absolute; left: 540px; top: 424px; width: 8px; height: 175px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#475569" stroke="none" style="stroke: none; fill: #475569; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 171" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg aria-hidden="true" width="232" height="8" viewBox="0 0 232 8" preserveAspectRatio="none" style="position: absolute; left: 192px; top: 644px; width: 232px; height: 8px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 232 4 L 0 4"></path></svg>
+<svg role="img" aria-label="From human review back to steering files and conventions, to update them" width="8" height="223" viewBox="0 0 8 223" preserveAspectRatio="none" style="position: absolute; left: 188px; top: 425px; width: 8px; height: 223px; overflow: visible; fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#475569" stroke="none" style="stroke: none; fill: #475569; fill: context-stroke"/></marker></defs><path d="M 4 223 L 4 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<div style="position: absolute; left: 64px; top: 56px; font-size: 28px; line-height: 36px; font-weight: 600; color: #0f172a">How I steer AI across the docs and icon libraries</div>
+<div class="mono" style="position: absolute; left: 64px; top: 108px; font-size: 14px; line-height: 20px; color: #be123c">first draft · generic labels, replace with your real setup</div>
+<div style="position: absolute; left: 64px; top: 312px; width: 256px; height: 112px; box-sizing: border-box; padding: 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: #f1f5f9; border: 1px solid #be123c; border-radius: 12px; color: #1e293b; font-size: 16px; line-height: 24px"><span><b>Steering files</b><br>+ North Star conventions</span></div>
+<div style="position: absolute; left: 416px; top: 312px; width: 256px; height: 112px; box-sizing: border-box; padding: 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; color: #1e293b; font-size: 16px; line-height: 24px"><span><b>AI agents</b><br>draft · refactor · document</span></div>
+<div style="position: absolute; left: 768px; top: 216px; width: 240px; height: 96px; box-sizing: border-box; padding: 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; color: #1e293b; font-size: 16px; line-height: 24px"><span><b>Documentation site</b><br>with the team</span></div>
+<div style="position: absolute; left: 768px; top: 424px; width: 240px; height: 96px; box-sizing: border-box; padding: 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; color: #1e293b; font-size: 16px; line-height: 24px"><span><b>Icon library</b><br>with the team</span></div>
+<div style="position: absolute; left: 1104px; top: 312px; width: 240px; height: 112px; box-sizing: border-box; padding: 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; color: #1e293b; font-size: 16px; line-height: 24px"><span><b>Monthly release</b><br>with the whole system</span></div>
+<div style="position: absolute; left: 424px; top: 600px; width: 240px; height: 96px; box-sizing: border-box; padding: 12px; display: flex; align-items: center; justify-content: center; text-align: center; background: #f1f5f9; border: 1px solid #64748b; border-radius: 12px; color: #1e293b; font-size: 16px; line-height: 24px"><span><b>Human review</b><br>me + the design team</span></div>
+<div class="mono" style="position: absolute; left: 556px; top: 504px; width: 140px; text-align: center; font-size: 13px; line-height: 16px; color: #475569">proposes changes</div>
+<div class="mono" style="position: absolute; left: 204px; top: 528px; width: 190px; text-align: center; font-size: 13px; line-height: 16px; color: #475569">updates the conventions</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

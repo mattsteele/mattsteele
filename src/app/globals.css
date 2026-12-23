@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* The class on <html> wins. Without one, the system setting decides. */
+@custom-variant dark {
+	&:where(.dark, .dark *) {
+		@slot;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		&:where(:root:not(.light), :root:not(.light) *) {
+			@slot;
+		}
+	}
+}
+
+/*
+ * The token file: the only place raw values are allowed.
+ * Reference: docs/design-foundations.md. Rules: .steering/tokens.md.
+ */
+
+/* Palette. Components never use these; they use the semantic tokens below. */
+:root {
+	--white: #ffffff;
+	--slate-100: #f1f5f9;
+	--slate-200: #e2e8f0;
+	--slate-300: #cbd5e1;
+	--slate-400: #94a3b8;
+	--slate-500: #64748b;
+	--slate-600: #475569;
+	--slate-700: #334155;
+	--slate-800: #1e293b;
+	--slate-900: #0f172a;
+	--slate-950: #020617;
+	--rose-300: #fda4af;
+	--rose-400: #fb7185;
+	--rose-600: #e11d48;
+	--rose-700: #be123c;
+	--rose-800: #9f1239;
+}
+
+/* "initial" removes Tailwind's defaults, so only these tokens make classes. */
+@theme static {
+	/* Color: light-dark(light value, dark value) */
+	--color-*: initial;
+	--color-transparent: transparent;
+	--color-current: currentColor;
+
+	--color-bg: light-dark(var(--white), var(--slate-800));
+	--color-surface: light-dark(var(--slate-100), var(--slate-900));
+	--color-surface-inverse: light-dark(var(--slate-800), var(--slate-950));
+
+	--color-border: light-dark(var(--slate-200), var(--slate-700));
+	--color-border-medium: light-dark(var(--slate-300), var(--slate-600));
+	--color-border-strong: light-dark(var(--slate-600), var(--slate-400));
+
+	--color-text: light-dark(var(--slate-800), var(--slate-200));
+	--color-text-strong: light-dark(var(--slate-900), var(--white));
+	--color-text-secondary: light-dark(var(--slate-700), var(--slate-300));
+	--color-text-muted: light-dark(var(--slate-600), var(--slate-400));
+	--color-on-inverse: var(--slate-200);
+
+	--color-accent-text: light-dark(var(--rose-700), var(--rose-400));
+	--color-accent-text-hover: light-dark(var(--rose-800), var(--rose-300));
+	--color-accent-fill: light-dark(var(--rose-700), var(--rose-600));
+	--color-on-accent: var(--white);
+
+	/* Darker in dark: a lighter fill drops the label below 4.5:1. */
+	--color-hover-on-accent: light-dark(
+		rgb(255 255 255 / 0.18),
+		rgb(0 0 0 / 0.18)
+	);
+	--color-hover-on-bg: rgb(148 163 184 / 0.2);
+
+	--color-focus-ring: light-dark(var(--rose-700), var(--rose-400));
+	--color-focus-ring-inverse: var(--white);
+
+	--color-ladder-1: var(--rose-600);
+	--color-ladder-2: var(--rose-700);
+	--color-ladder-3: var(--slate-500);
+	--color-ladder-4: var(--slate-600);
+	--color-ladder-5: light-dark(var(--slate-700), var(--slate-900));
+	--color-ladder-6: light-dark(var(--slate-800), var(--slate-950));
+	--color-on-ladder: var(--white);
+	--color-ladder-bar: rgb(255 255 255 / 0.55);
+
+	/*
+	 * Type. Sizes are in rem, so they follow the reader's font size setting.
+	 * Phone sizes here, wider screens below.
+	 */
+	--font-*: initial;
+	--font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+	--font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+	--font-weight-*: initial;
+	--font-weight-normal: 400;
+	--font-weight-semibold: 600;
+
+	--text-*: initial;
+	--text-display: 3rem;
+	--text-display--line-height: 1;
+	--text-display--letter-spacing: -0.04em;
+	--text-display--font-weight: 400;
+	--text-h1: 2.5rem;
+	--text-h1--line-height: 1.1;
+	--text-h1--font-weight: 600;
+	--text-h2: 1.75rem;
+	--text-h2--line-height: 1.15;
+	--text-h2--font-weight: 600;
+	--text-h2-compact: 1.75rem;
+	--text-h2-compact--line-height: 1.2;
+	--text-h2-compact--font-weight: 600;
+	--text-h3: 1.25rem;
+	--text-h3--line-height: 1.3;
+	--text-h3--font-weight: 600;
+	--text-intro: 1.25rem;
+	--text-intro--line-height: 1.5;
+	--text-lead: 1.25rem;
+	--text-lead--line-height: 1.6;
+	--text-body: 1.0625rem;
+	--text-body--line-height: 1.65;
+	--text-ui: 1rem;
+	--text-ui--line-height: 1.5;
+	--text-small: 0.9375rem;
+	--text-small--line-height: 1.6;
+	--text-label: 0.875rem;
+	--text-label--line-height: 1.5;
+	--text-caption: 0.8125rem;
+	--text-caption--line-height: 1.5;
+
+	--leading-*: initial;
+	--tracking-*: initial;
+	--tracking-caps: 0.06em;
+	--word-spacing-display: -0.3em;
+
+	/* Space: 4 px scale. The number times 4 is the size in px. */
+	--spacing-*: initial;
+	--spacing-0: 0;
+	--spacing-1: 0.25rem;
+	--spacing-2: 0.5rem;
+	--spacing-3: 0.75rem;
+	--spacing-4: 1rem;
+	--spacing-5: 1.25rem;
+	--spacing-6: 1.5rem;
+	--spacing-7: 1.75rem;
+	--spacing-8: 2rem;
+	--spacing-10: 2.5rem;
+	--spacing-12: 3rem;
+	--spacing-14: 3.5rem;
+	--spacing-16: 4rem;
+	--spacing-20: 5rem;
+	--spacing-24: 6rem;
+	--spacing-28: 7rem;
+
+	/* Space by purpose: phone values here, wider screens below. */
+	--spacing-section: 3.5rem;
+	--spacing-gutter: 1.25rem;
+	--spacing-content: 2rem;
+	--spacing-grid: 1rem;
+	--spacing-card: 1.5rem;
+	--spacing-card-gap: 0.75rem;
+	--spacing-target: 2.75rem;
+	--spacing-icon: 1.125rem;
+
+	/* Widths. Never reuse a --spacing name: max-w-* would pick the space. */
+	--container-*: initial;
+	--container-page: 75rem;
+	--container-heading: 56.25rem;
+	--container-lead: 47.5rem;
+	/* The portrait's largest file is 400 px, so it is never shown wider than this. */
+	--container-portrait: 16rem;
+
+	/* Shape: 1 px borders, no shadows */
+	--radius-*: initial;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
+	--radius-pill: 999px;
+	--shadow-*: initial;
+	--inset-shadow-*: initial;
+	--drop-shadow-*: initial;
+	--text-shadow-*: initial;
+
+	/* Motion */
+	--duration-sm: 250ms;
+	--duration-md: 400ms;
+	--duration-lg: 750ms;
+	--ease-*: initial;
+	--ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--default-transition-duration: var(--duration-sm);
+	--default-transition-timing-function: var(--ease-standard);
+	--animate-*: initial;
+	--animate-fade-up: fade-up var(--duration-lg) var(--ease-standard) both;
+
+	@keyframes fade-up {
+		from {
+			opacity: 0;
+			transform: translateY(1.25rem);
+		}
+	}
+}
+
+@layer theme {
+	@media (width >= 48rem) {
+		:root {
+			--text-display: 6rem;
+			--text-h1: 3.5rem;
+			--text-h2: 2.5rem;
+			--text-h3: 1.375rem;
+			--text-intro: 1.75rem;
+			--text-intro--line-height: 1.4;
+			--spacing-section: 7rem;
+			--spacing-gutter: 2rem;
+			--spacing-content: 2.5rem;
+			--spacing-grid: 1.5rem;
+			--spacing-card: 2rem;
+			--spacing-card-gap: 1rem;
+		}
+	}
+}
+
+@utility duration-md {
+	transition-duration: var(--duration-md);
+}
+
+@utility duration-lg {
+	transition-duration: var(--duration-lg);
+}
+
+@utility word-spacing-display {
+	word-spacing: var(--word-spacing-display);
+}
+
+/*
+ * A color that wipes in from the left on hover, such as wipe-hover-on-bg.
+ * It slides the element's own background. Scaling a layer behind the label
+ * gives the label its own layer too, and the text jumps in Chromium.
+ */
+@utility wipe-* {
+	--wipe: --value(--color-*);
+	background-image: linear-gradient(to right, var(--wipe) 50%, transparent 50%);
+	/* Over 200%, so the hidden half never shows at the edge. */
+	background-size: 205% 100%;
+	background-position: 100% 0;
+	transition-property: background-position;
+	transition-duration: var(--default-transition-duration);
+	transition-timing-function: var(--default-transition-timing-function);
+
+	@variant hover {
+		background-position: 0 0;
+	}
+}
+
+/* A thin underline at rest. On hover a 2 px one grows in from the left. */
+@utility underline-grow {
+	text-decoration: underline 1px;
+	text-underline-offset: 4px;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0 2px;
+	transition-property: background-size, color, text-decoration-color;
+	transition-duration: var(--default-transition-duration);
+	transition-timing-function: var(--default-transition-timing-function);
+
+	@variant hover {
+		text-decoration-color: transparent;
+		background-size: 100% 2px;
+	}
+}
+
+/* For the footer ladder and inverse areas, where the accent ring can't be seen. */
+@utility focus-ring-inverse {
+	--focus-ring: var(--color-focus-ring-inverse);
+}
+
+@page {
+	size: letter;
+	margin: 0.6in;
+}
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+	}
+
+	:root.light {
+		color-scheme: light;
+	}
+
+	:root.dark {
+		color-scheme: dark;
+	}
+
+	/* On paper: always light, smaller, and no padding beyond the margins. */
+	@media print {
+		:root,
+		:root.dark {
+			color-scheme: light;
+			font-size: 80%;
+			--spacing-gutter: 0;
+		}
+	}
+
+	body {
+		background-color: var(--color-bg);
+		color: var(--color-text);
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+	}
+
+	/* Always set, so a color transition can't fade the ring in. */
+	* {
+		outline-color: var(--focus-ring, var(--color-focus-ring));
+	}
+
+	:focus-visible {
+		outline-width: 2px;
+		outline-style: solid;
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after,
+		::backdrop {
+			animation: none !important;
+			transition: none !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}

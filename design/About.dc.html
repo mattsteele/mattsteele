@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About and career — Matt Steele</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Geist+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#1e293b}
+a{color:#fb7185}a:hover{color:#fda4af}
+.mono{font-family:'Geist Mono', ui-monospace, monospace}
+:focus-visible{outline: 2px solid #fb7185; outline-offset: 2px}
+.skip{position: absolute; left: -9999px; top: 16px; z-index: 10; padding: 12px 16px; border-radius: 8px; background: #e11d48; color: #ffffff; font-weight: 600; text-decoration: none}
+.skip:focus{left: 16px}
+/* motion: tokens */
+:root{--dur-sm:250ms;--dur-md:400ms;--dur-lg:750ms;--ease:cubic-bezier(0.2, 0.7, 0.2, 1)}
+/* footer steps + demo: a 4px bar grows left to right */
+footer nav a,.m-bar{position:relative}
+footer nav a::after,.m-bar::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:rgba(255,255,255,0.55);transition:width var(--dur-md) var(--ease)}
+footer nav a:hover::after,footer nav a:focus-visible::after,.m-bar:hover::after{width:100%}
+/* header nav + demo: the same bar, in the accent */
+nav[aria-label="Main"] a:not([aria-current]),.m-nav{position:relative}
+nav[aria-label="Main"] a:not([aria-current])::after,.m-nav::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#fb7185;transition:width var(--dur-md) var(--ease)}
+nav[aria-label="Main"] a:not([aria-current]):hover::after,nav[aria-label="Main"] a:not([aria-current]):focus-visible::after,.m-nav:hover::after{width:100%}
+/* buttons: the fill wipes in from the left */
+a[style*="min-height: 48px"]{background-image:linear-gradient(to right, rgba(255,255,255,0.18) 50%, transparent 50%) !important;background-size:205% 100% !important;background-position:100% 0 !important;transition:background-position var(--dur-sm) var(--ease)}
+a[style*="min-height: 48px"]:not([style*="font-weight: 600"]){background-image:linear-gradient(to right, rgba(148,163,184,0.2) 50%, transparent 50%) !important}
+a[style*="min-height: 48px"]:hover{background-position:0 0 !important}
+/* text links: a thin underline at rest, a 2px underline grows in on hover */
+section a:not([style*="padding"]):not([style*="min-height"]),.m-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background-image:linear-gradient(currentColor, currentColor);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size var(--dur-sm) var(--ease), color var(--dur-sm) var(--ease)}
+section a:not([style*="padding"]):not([style*="min-height"]):hover,.m-link:hover{background-size:100% 2px;text-decoration-color:transparent}
+/* cards: the edge turns to the accent */
+a[style*="border-radius: 12px"]{transition:border-color var(--dur-sm) var(--ease)}
+a[style*="border-radius: 12px"]:hover{border-color:#fb7185 !important}
+/* page load: the first section fades up */
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#main{animation:fade-up var(--dur-lg) var(--ease) both}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior: auto !important; transition: none !important; animation: none !important}}
+</style>
+</helmet>
+<div style="background: #1e293b; color: #e2e8f0; font-family: 'Geist', system-ui, sans-serif; min-height: 100vh">
+<a class="skip" href="#main">Skip to content</a>
+
+<header style="border-bottom: 1px solid #334155">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" aria-label="Home" style="display: flex; align-items: center; gap: 12px; color: #e2e8f0; text-decoration: none">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"></rect><path d="M7 9l3 3-3 3M12 15h5"></path></svg>
+<span class="mono" style="font-size: 15px">mattsteele.dev</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; font-size: 15px">
+<a href="Work.dc.html" style="color: #e2e8f0; text-decoration: none">Work</a>
+<a href="About.dc.html" aria-current="page" style="color: #ffffff; text-decoration: none; border-bottom: 2px solid #f43f5e; padding-bottom: 4px">About</a>
+<a href="Main.dc.html#notes" style="color: #e2e8f0; text-decoration: none">Notes</a>
+<a href="System.dc.html" style="color: #e2e8f0; text-decoration: none">System</a>
+<a href="#" style="color: #e2e8f0; text-decoration: none">Résumé</a>
+<button aria-label="Switch to light theme" style="width: 44px; height: 44px; border: 1px solid #94a3b8; border-radius: 8px; background: transparent; color: #e2e8f0; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</button>
+</nav>
+</div>
+</header>
+
+<section id="main" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 0 1 360px; display: flex; flex-direction: column; gap: 20px">
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 14px">[Self-portrait, drawn by me]</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="mono" style="font-size: 20px; text-transform: uppercase; color: #ffffff">Matt Steele</span>
+<span style="font-size: 15px; color: #cbd5e1">Senior Software Engineer</span>
+<span class="mono" style="font-size: 13px; color: #94a3b8">Design systems · Denver area</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="#" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; background: #e11d48; color: #ffffff; font-weight: 600">Résumé</a><a href="mailto:mattsteele@outlook.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; border: 1px solid #94a3b8; color: #e2e8f0">Email me</a></div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p class="mono" style="margin: 0; font-size: 14px; color: #fb7185">~/about</p>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.15; color: #ffffff; font-weight: 600">Engineer by trade, designer by training.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #e2e8f0">I'm a senior software engineer on the design systems team at a large enterprise, building for product teams across the company. Most of my career has been engineering, and I came to it from a traditional design background. That mix is why I describe myself as a design engineer: I care how the system looks and reads as much as how it's built.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #e2e8f0">Our team is small and highly collaborative across design and development, and what we ship reaches product teams across the company. We build what other designers and engineers build with, so developer experience matters to me as much as the components themselves, including the tooling and automation that make the system easier to adopt. I help build and grow the system with the team.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #e2e8f0">My work goes past the front end, too. I’m comfortable in AWS and handle most of my own infrastructure.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #e2e8f0">10+ years in software, with my current company since 2017.</p>
+</div>
+</section>
+
+<section id="sketchbook" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p class="mono" style="margin: 0; font-size: 14px; color: #fb7185">sketchbook</p>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.2; color: #ffffff; font-weight: 600">Design, by hand</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #94a3b8">The design training still shows up in the work. I drew the self-portrait above and the icon set on this site.</p>
+</div>
+<a href="SystemIcons.dc.html" style="font-size: 16px">See the icons →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div data-picture-slot style="aspect-ratio: 4 / 3; background: #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #94a3b8; font-size: 14px">[Sketch or process work]</div><div data-picture-slot style="aspect-ratio: 4 / 3; background: #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #94a3b8; font-size: 14px">[Sketch or process work]</div><div data-picture-slot style="aspect-ratio: 4 / 3; background: #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #94a3b8; font-size: 14px">[Sketch or process work]</div><div data-picture-slot style="aspect-ratio: 4 / 3; background: #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #94a3b8; font-size: 14px">[Sketch or process work]</div>
+</div>
+</section>
+
+<section id="career" style="background: #0f172a; border-top: 1px solid #334155">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p class="mono" style="margin: 0; font-size: 14px; color: #fb7185">career</p>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.15; color: #ffffff; font-weight: 600">From design to design systems</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div style="padding: 32px; border-radius: 12px; background: #1e293b; border: 1px solid #334155; border-top: 4px solid #cbd5e1; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #94a3b8">01 · BFA</span><span style="font-size: 20px; color: #ffffff; font-weight: 600">Design background</span><span style="font-size: 14px; color: #cbd5e1">Traditional design training · BFA</span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #cbd5e1">[One or two sentences on the design training that still shapes how you work.]</p></div>
+<div style="padding: 32px; border-radius: 12px; background: #1e293b; border: 1px solid #334155; border-top: 4px solid #94a3b8; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #94a3b8">02 · 2013–2017</span><span style="font-size: 20px; color: #ffffff; font-weight: 600">Agency and client work</span><span style="font-size: 14px; color: #cbd5e1">Q Digital Studio · Brand Iron · Clover Partners</span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #cbd5e1">Web development for agencies and their clients: client sites, custom web applications and eCommerce, from requirements and designs to working products.</p></div>
+<div style="padding: 32px; border-radius: 12px; background: #1e293b; border: 1px solid #334155; border-top: 4px solid #64748b; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #94a3b8">03 · 2017–2020</span><span style="font-size: 20px; color: #ffffff; font-weight: 600">Design, prototype, test, repeat</span><span style="font-size: 14px; color: #cbd5e1">Senior Software Engineer · Prototyping</span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #cbd5e1">Three years in a tight loop: design an idea, build a working prototype in Vue or Angular, test it, learn, and go again, with UX and accessibility built in from the start. That loop still shapes how I work on the system.</p></div>
+<div style="padding: 32px; border-radius: 12px; background: #1e293b; border: 1px solid #fb7185; border-top: 4px solid #f43f5e; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #fb7185">04 · 2020–now</span><span style="font-size: 20px; color: #ffffff; font-weight: 600">Building the system, with the team</span><span style="font-size: 14px; color: #cbd5e1">Senior Software Engineer · design systems team</span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #cbd5e1">Helping build and grow the design system with the team: components, documentation, icons, and AI agents steered by conventions.</p></div>
+</div>
+</div>
+</section>
+
+<section id="people" style="background: #0f172a; border-top: 1px solid #334155; border-bottom: 1px solid #334155">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p class="mono" style="margin: 0; font-size: 14px; color: #fb7185">people</p>
+<h2 style="margin: 0; font-size: 28px; line-height: 1.2; color: #ffffff; font-weight: 600">How I work with people</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #94a3b8">A design system only works if people want to use it. A lot of my work is making that easy.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div style="padding: 32px; border: 1px solid #334155; border-radius: 12px; background: #0f172a; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #fb7185">onboarding</span><h3 style="margin: 0; font-size: 20px; line-height: 1.3; color: #ffffff; font-weight: 600">Helping teams adopt the system</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #cbd5e1">The documentation and onboarding materials that help product teams start with the system and use it well.</p></div>
+<div style="padding: 32px; border: 1px solid #334155; border-radius: 12px; background: #0f172a; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #fb7185">across disciplines</span><h3 style="margin: 0; font-size: 20px; line-height: 1.3; color: #ffffff; font-weight: 600">Product, design and engineering</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #cbd5e1">Working across all three so what we ship fits real product goals and accessibility standards.</p></div>
+<div style="padding: 32px; border: 1px solid #334155; border-radius: 12px; background: #0f172a; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 13px; color: #fb7185">developer experience</span><h3 style="margin: 0; font-size: 20px; line-height: 1.3; color: #ffffff; font-weight: 600">Listening to the people who build with it</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #cbd5e1">Designers and engineers are the system’s users. I pay attention to where they get stuck and smooth the path.</p></div>
+</div>
+</div>
+</section>
+
+<section id="skills" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 28px; line-height: 1.2; color: #ffffff; font-weight: 600">What I bring</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #94a3b8">The short version, for hiring managers and the engineers they'll ask.</p>
+</div>
+<ul style="flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">Design systems at enterprise scale</li><li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">Design-to-code judgment</li><li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">Design → prototype → test</li><li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">Angular · React · Vue</li><li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">Documentation + icon systems</li><li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">Accessibility · WCAG 2.2 AA</li><li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">Developer experience + tooling</li><li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">AI agents, steered by conventions</li><li class="mono" style="padding: 16px 20px; border: 1px solid #334155; border-radius: 8px; font-size: 14px; color: #e2e8f0">AWS, hands-on</li>
+</ul>
+</section>
+
+<section aria-label="Contact" style="border-top: 1px solid #334155; background: #0f172a">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 28px; line-height: 1.2; color: #ffffff; font-weight: 600">Let's talk</h2><p style="margin: 0; font-size: 17px; line-height: 1.65; color: #cbd5e1">Working on a design system? I'm glad to hear from you.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="mailto:mattsteele@outlook.com" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; background: #e11d48; color: #ffffff; font-weight: 600">Email me</a><a href="https://www.linkedin.com/in/mattwsteele" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; text-decoration: none; border: 1px solid #94a3b8; color: #e2e8f0">LinkedIn ↗</a></div>
+</div>
+</section>
+<footer>
+<nav aria-label="Footer" class="mono" style="display: flex; flex-direction: column; text-align: center; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em">
+<a href="Work.dc.html" style="padding: 16px; background: #e11d48; color: #ffffff; text-decoration: none">Work</a>
+<a href="About.dc.html" style="padding: 16px; background: #be123c; color: #ffffff; text-decoration: none">About</a>
+<a href="Main.dc.html#notes" style="padding: 16px; background: #64748b; color: #ffffff; text-decoration: none">Notes</a>
+<a href="System.dc.html" style="padding: 16px; background: #475569; color: #ffffff; text-decoration: none">System</a>
+<a href="https://github.com/mattsteele" style="padding: 16px; background: #0f172a; color: #ffffff; text-decoration: none">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/mattwsteele" style="padding: 16px; background: #020617; color: #ffffff; text-decoration: none">LinkedIn ↗</a>
+</nav>
+<p class="mono" style="margin: 0; padding: 20px; text-align: center; font-size: 13px; background: #1e293b; color: #94a3b8"><a href="System.dc.html" style="color: #fb7185">v10.0.0</a> · Built with Next.js + Tailwind · hosted on Cloudflare · <a href="https://westerncode.com/" style="color: inherit">Western Code ↗</a></p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

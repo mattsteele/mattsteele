@@ -4,49 +4,17 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-NlZ3f6RTmMERNZCeLBiP7Z68Kx+8+r/Gw3h7ayK9FB0=' 'sha256-aP003+IPByaCW3OXyRZcOLNUla2JOFKPWPOdMuFs4io=' 'sha256-zcxkiBVSOOUzMPstWvY2U4WexCu2d5Zrc4FgwSVPSs4=' 'sha256-MoDo4Fon7vuFO/nSz8zlDDKFzHSzFTVgysyiE5FQkcM=' 'sha256-h7fyyJbgEcafnCG5I2PrIyxWzBVih/+mgSqumkKDteg=' 'sha256-9tUCK4mMOSF9lNMmdqCZxwTxP4PMfDFYcdGD8jXWZx4=' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://www.google.com https://cloudflareinsights.com; font-src 'self'; frame-ancestors 'none'
+  # script-src is added to each page by scripts/add-csp.mjs, because the hashes differ per page
+  Content-Security-Policy: style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://cloudflareinsights.com; font-src 'self'; manifest-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.css
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.woff2
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.woff
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.jpg
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.png
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.svg
+/_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
 /favicon.ico
   Cache-Control: public, max-age=86400
 
-/*.ico
-  Cache-Control: public, max-age=86400
-
-/site.webmanifest
-  Cache-Control: public, max-age=86400
-
-/android-chrome-*.png
-  Cache-Control: public, max-age=86400
-
-/apple-touch-icon.png
-  Cache-Control: public, max-age=86400
-
-/favicon-*.png
+/favicon/*
   Cache-Control: public, max-age=86400

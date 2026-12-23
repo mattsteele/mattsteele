@@ -1,19 +1,17 @@
-import { defineConfig } from "eslint/config";
-import eslintPluginAstro from "eslint-plugin-astro";
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 import eslintConfigPrettier from "eslint-config-prettier";
-import tseslint from "typescript-eslint";
 
 export default defineConfig([
-	tseslint.configs.recommended,
-	eslintPluginAstro.configs.recommended,
+	...nextVitals,
+	...nextTs,
 	eslintConfigPrettier,
-	{
-		ignores: ["dist/**", ".astro/**", ".wrangler/**"],
-	},
-	{
-		files: ["**/env.d.ts"],
-		rules: {
-			"@typescript-eslint/triple-slash-reference": "off",
-		},
-	},
+	globalIgnores([
+		".next/**",
+		"dist/**",
+		".wrangler/**",
+		"design/**",
+		"next-env.d.ts",
+	]),
 ]);
