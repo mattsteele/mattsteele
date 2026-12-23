@@ -36,7 +36,8 @@ Report what was checked and what wasn't. Never call something done that wasn't t
 - `.github/workflows/update.yml` runs every Monday, or by hand from the Actions tab. It runs `scripts/update-packages.mjs`, then `npm run check` and `npm test` in every browser, and pushes `chore(deps): Update packages` to `main` only if all of them pass. That push deploys like any other (North Star rule 8 allows it).
 - The script keeps the holds by itself: TypeScript stays within the range `typescript-eslint` supports, and `@types/node` stays on the Node major version in `.nvmrc`. Each hold lifts by itself once the newer version is supported.
 - If a run fails, nothing is pushed and GitHub emails Matt. Fix the cause in its own commit; the next run picks up the updates.
-- Scheduled workflows only run from `main`. Node itself (`.nvmrc`) is updated by hand.
+- The script also moves `.nvmrc` to the newest Node release of the same major version. A new major (the next LTS) is a manual change to `.nvmrc`; then `@types/node` follows by itself.
+- Scheduled workflows only run from `main`.
 
 ## Analytics
 

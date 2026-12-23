@@ -1,10 +1,12 @@
-// Updates every package to its latest stable release, for the weekly update
-// workflow (.github/workflows/update.yml). Two holds apply by themselves:
+// Updates every package to its latest stable release, and Node to the newest
+// release of its major version, for the weekly update workflow
+// (.github/workflows/update.yml). A new Node major is a manual change to
+// .nvmrc. Two holds apply by themselves:
 // - TypeScript stays within the range typescript-eslint supports.
 // - @types/node stays on the Node major version in .nvmrc.
 // Run `npm run check` and `npm test` afterwards; this script only installs.
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const npm = (...args) => execFileSync("npm", args, { encoding: "utf8" }).trim();
 
@@ -17,6 +19,17 @@ function newest(name, range = "latest") {
 }
 
 const nodeMajor = readFileSync(".nvmrc", "utf8").trim().split(".")[0];
+
+// Node: the newest release with the same major version, from nodejs.org.
+const releases = await (
+	await fetch("https://nodejs.org/dist/index.json")
+).json();
+const node = releases.find(({ version }) =>
+	version.startsWith(`v${nodeMajor}.`),
+);
+if (!node) throw new Error(`No Node ${nodeMajor} release found`);
+writeFileSync(".nvmrc", `${node.version.slice(1)}\n`);
+console.log(`node: ${node.version.slice(1)}`);
 const HOLDS = {
 	typescript: () =>
 		newest(
