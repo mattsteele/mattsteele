@@ -20,7 +20,7 @@ Personal site of Matt Steele, Senior Software Engineer. Version 10 is a full red
 - Static export to `dist/` with trailing slashes. Nothing runs on a server. Dynamic routes use `generateStaticParams`.
 - Fonts: Geist and Geist Mono from the `geist` package, self-hosted. Nothing else.
 - npm, with `package-lock.json` committed. Keep dependencies few. From launch, the weekly update workflow takes package updates by itself (see `.steering/release.md`). Until then, run `npm outdated` at the start of a task and take safe updates in their own commit (North Star rule 5).
-- On hold, kept by `scripts/update-packages.mjs`: TypeScript 7, until `typescript-eslint` supports it (it needs a version below 6.1). `@types/node` follows the installed Node major version (24), not the newest release.
+- On hold, kept by `scripts/update-packages.mjs`: TypeScript 7, until `typescript-eslint` supports it (it needs a version below 6.1). `@types/node` follows the Node major version in `.nvmrc` (26), not the newest release.
 
 ## Commands
 
