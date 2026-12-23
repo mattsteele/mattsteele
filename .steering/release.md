@@ -31,6 +31,13 @@ Report what was checked and what wasn't. Never call something done that wasn't t
 - `public/_headers`: keep X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, HSTS with preload and `frame-ancestors 'none'`. HTML is `max-age=0, must-revalidate`; hashed assets (`/_next/static/*`, where Next.js puts every font and image) are `max-age=31536000, immutable`. The favicons (`/favicon.ico`, `/favicon/*`) are not hashed, so they are `max-age=86400`. Give each path one cache rule only: Cloudflare joins every rule that matches.
 - Sitemap: `app/sitemap.ts` with `dynamic = 'force-static'`, listing every public page, /work/ and /resume/ included. Leave out anything under "Hide until ready" in the checklist. `app/robots.ts` points to it.
 
+## Package updates
+
+- `.github/workflows/update.yml` runs every Monday, or by hand from the Actions tab. It runs `scripts/update-packages.mjs`, then `npm run check` and `npm test` in every browser, and pushes `chore(deps): Update packages` to `main` only if all of them pass. That push deploys like any other (North Star rule 8 allows it).
+- The script keeps the holds by itself: TypeScript stays within the range `typescript-eslint` supports, and `@types/node` stays on the Node major version in `.nvmrc`. Each hold lifts by itself once the newer version is supported.
+- If a run fails, nothing is pushed and GitHub emails Matt. Fix the cause in its own commit; the next run picks up the updates.
+- Scheduled workflows only run from `main`. Node itself (`.nvmrc`) is updated by hand.
+
 ## Analytics
 
 - Google Analytics 4 and Cloudflare Web Analytics. The GA4 ID comes from `NEXT_PUBLIC_GA_ID`, never hard-coded, and stays out of inline script text.

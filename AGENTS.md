@@ -19,8 +19,8 @@ Personal site of Matt Steele, Senior Software Engineer. Version 10 is a full red
 - Next.js 16 (App Router), React, TypeScript (strict), Tailwind CSS v4.
 - Static export to `dist/` with trailing slashes. Nothing runs on a server. Dynamic routes use `generateStaticParams`.
 - Fonts: Geist and Geist Mono from the `geist` package, self-hosted. Nothing else.
-- npm, with `package-lock.json` committed. Keep dependencies few. Run `npm outdated` at the start of a task and take safe updates in their own commit (North Star rule 5).
-- On hold: TypeScript 7, until `typescript-eslint` supports it (it needs a version below 6.1). `@types/node` follows the installed Node major version (24), not the newest release.
+- npm, with `package-lock.json` committed. Keep dependencies few. From launch, the weekly update workflow takes package updates by itself (see `.steering/release.md`). Until then, run `npm outdated` at the start of a task and take safe updates in their own commit (North Star rule 5).
+- On hold, kept by `scripts/update-packages.mjs`: TypeScript 7, until `typescript-eslint` supports it (it needs a version below 6.1). `@types/node` follows the installed Node major version (24), not the newest release.
 
 ## Commands
 
@@ -39,7 +39,7 @@ npm run share:image     # remake the share image from the last build
 npx serve dist          # check the exported build locally
 ```
 
-GitHub Actions runs `npm run check` and `npm test` on every push. The first time, run `npx playwright install` to download the test browsers. When you update `@playwright/test`, change the image version in `.github/workflows/check.yml` to match.
+GitHub Actions runs `npm run check` and `npm test` on every push. The first time, run `npx playwright install` to download the test browsers. The test jobs install the browsers that match `@playwright/test`, so the two never drift.
 
 `npm run dev` also writes to `dist/`, so run a fresh `npm run build` before checking the export.
 
@@ -54,5 +54,6 @@ GitHub Actions runs `npm run check` and `npm test` on every push. The first time
   - Subject line only. Never a commit body, and no trailers such as `Co-Authored-By`.
   - Example: `feat(footer): Add stepped ladder`
 - Agents commit, and push `v10` only when Matt asks for that push. Never push another branch, and never force-push. Matt merges, tags and releases.
+- The update workflow is the one exception: it pushes package updates to `main` by itself once every check and test passes.
 - After a push, check that GitHub Actions passed and the preview works.
 - Never touch `archive/*` branches or the `*-final` tags.

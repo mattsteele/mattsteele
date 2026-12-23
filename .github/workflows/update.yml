@@ -1,0 +1,55 @@
+name: Update packages
+
+# Every Monday, updates every package to its latest stable release, runs every
+# check and test, and pushes to main if they all pass. A push to main is a
+# release (North Star rule 8 allows this for package updates). If anything
+# fails, nothing is pushed and GitHub emails Matt. Runs only from main.
+on:
+  schedule:
+    - cron: "0 15 * * 1" # Mondays, 15:00 UTC (8 am in Denver)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/update-packages.mjs
+      - id: changes
+        run: |
+          if git diff --quiet; then
+            echo "Already up to date."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.found == 'true'
+        run: npm ci
+      - if: steps.changes.outputs.found == 'true'
+        run: npm run check
+      - if: steps.changes.outputs.found == 'true'
+        run: npx playwright install --with-deps
+      - if: steps.changes.outputs.found == 'true'
+        run: npm test
+      - if: steps.changes.outputs.found == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --all --message "chore(deps): Update packages"
+          git push

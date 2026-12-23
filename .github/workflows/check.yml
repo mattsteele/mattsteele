@@ -31,17 +31,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Comes with the browsers, so nothing is installed here. Keep the version
-    # the same as @playwright/test in package-lock.json.
-    container: mcr.microsoft.com/playwright:v1.66.1-noble
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
     env:
       NEXT_TELEMETRY_DISABLED: 1
-      # Firefox only starts in a container when the user owns the home folder.
-      HOME: /root
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -49,5 +44,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The browsers that match the installed @playwright/test.
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - run: npm test -- --project=${{ matrix.browser }}
