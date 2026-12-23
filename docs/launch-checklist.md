@@ -65,7 +65,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] /system/agents built (2026-12-13) from the real files
 - [x] /system built (2026-12-13), except the items below
 - [x] Release date filled in on /system: intro, quality and History (2026-12-22)
-- [x] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release (2026-12-22)
+- [x] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release (2026-12-22). Measure the live site, so analytics are counted
 - [x] Résumé (built 2026-12-13, text still to review in the copy pass): keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
 - [x] 301 redirects from `/work/<old-project>/` to `/work/`
 - [x] v9 card on /system links to `archive/v9` (works for visitors once the repo is public)

@@ -10,7 +10,11 @@ const RESULTS = [
 		detail: "every score, mobile, every page",
 	},
 	{ value: "0", name: "axe-core issues", detail: "every page, both themes" },
-	{ value: "403 KB", name: "Home page weight", detail: "fonts included" },
+	{
+		value: "537 KB",
+		name: "Home page weight",
+		detail: "fonts and analytics included",
+	},
 	{ value: "4.5:1+", name: "Text contrast", detail: "every pair, both themes" },
 ];
 
