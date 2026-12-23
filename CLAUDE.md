@@ -12,6 +12,6 @@ The project rules live in the files below, which load with this one. Follow them
 ## For Claude
 
 - If a request conflicts with a steering file, say so and ask before going ahead.
-- `.claude/settings.json` runs `npm run check` before every commit and blocks merge, rebase and tag. Never work around either one.
+- `.claude/settings.json` runs `npm run check` before every commit and blocks merge, rebase, and deleting or moving tags. Never work around either one.
 - If Matt changes a rule in conversation, update its steering file in the same change.
 - Private notes are in `CLAUDE.local.md`, which is not in git. Never copy them into tracked files, commit messages or the site.

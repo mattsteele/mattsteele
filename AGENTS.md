@@ -53,7 +53,8 @@ GitHub Actions runs `npm run check` and `npm test` on every push. The first time
   - Keep the message short and terse: a few words that name the change, never why or how. `refactor(site): Trim pages`, not `refactor(site): Trim pages to what earns an interview`.
   - Subject line only. Never a commit body, and no trailers such as `Co-Authored-By`.
   - Example: `feat(footer): Add stepped ladder`
-- Agents commit, and push `main` only when Matt asks for that push, because that push is the release. Never create or push another branch, and never force-push. Matt tags releases.
+- Agents commit, and push `main` only when Matt asks for that push, because that push is the release. Never create or push another branch, and never force-push.
+- After a push Matt asked for, and once GitHub Actions passes, the agent tags that commit `v` plus the version in `package.json` (such as `v10.0.1`) and pushes the tag. Never move or delete a tag.
 - The update workflow is the one exception: it pushes package updates to `main` by itself once every check and test passes.
 - After a push, check that GitHub Actions passed and mattsteele.dev works.
 - Never touch `archive/*` branches or the `*-final` tags.

@@ -15,8 +15,13 @@
       "Bash(git merge *)",
       "Bash(git rebase)",
       "Bash(git rebase *)",
-      "Bash(git tag)",
-      "Bash(git tag *)"
+      "Bash(git tag -d *)",
+      "Bash(git tag --delete *)",
+      "Bash(git tag -f *)",
+      "Bash(git tag --force *)",
+      "Bash(git push --delete *)",
+      "Bash(git push origin --delete *)",
+      "Bash(git push origin :*)"
     ]
   },
   "hooks": {
