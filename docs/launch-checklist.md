@@ -52,7 +52,8 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
 - [x] v9's `public/robots.txt` replaced with `app/robots.ts` and `app/sitemap.ts` (2026-12-14)
 - [x] 404 page (designed in code, no board), Google Analytics (live site only) and the launch guard for placeholders (2026-12-14)
-- [ ] Check in Cloudflare that `NEXT_PUBLIC_GA_ID` is set for production and that Web Analytics is on
+- [x] Check in Cloudflare that `NEXT_PUBLIC_GA_ID` is set for production and that Web Analytics is on (2026-12-22)
+- [ ] After launch: delete the old v9 `PUBLIC_GA_ID` variable in Cloudflare
 - [ ] After launch: confirm that visits show up in Google Analytics. v9's script probably sent nothing, because it passed plain arrays to `gtag`
 - [ ] Decide on Cloudflare's managed `robots.txt` rules, which block AI training crawlers such as ClaudeBot and GPTBot
 - [x] Social sharing tags (Open Graph) on every page, with one shared image (2026-12-14). Descriptions are part of the copy pass
