@@ -46,7 +46,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] Home page built (2026-12-13)
 - [x] Boards retired (2026-12-16): the built site is the design source, and `design/` is a historical record
 - [x] Real `AGENTS.md` + `.steering/` files in the repo (done 2026-12-13)
-- [ ] Before the repo goes public: decide how to handle private copy notes still in `docs/`, `design/` and git history
+- [x] Private copy notes: none left in `docs/` or `design/`; old notes in git history stay, since rewriting it would need a force-push (Matt, 2026-12-22)
 - [x] Copy pass, Work: the "How I work" cards were cut (2026-12-16)
 - [x] Accessibility check: axe runs on every page in both themes (`npm test`, done 2026-12-13)
 - [x] Redirect `www.mattsteele.dev` to the apex with a redirect rule in the Cloudflare dashboard (done 2026-12-13, live for v9 too)
