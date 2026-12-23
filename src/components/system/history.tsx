@@ -27,7 +27,7 @@ type Entry = {
 // first time a version was seen, not the day it launched.
 const ENTRIES: Entry[] = [
 	{
-		date: "[DATE]",
+		date: "December 2026",
 		version: "v10",
 		text: "Redesigned in Next.js, in the open, with its own design system and the rules AI agents follow.",
 	},

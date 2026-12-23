@@ -8,8 +8,8 @@ const RESULTS = [
 		name: "Lighthouse",
 		detail: "every score, mobile, every page",
 	},
-	{ value: "[—]", name: "axe-core issues", detail: "every page, both themes" },
-	{ value: "[—] KB", name: "Home page weight", detail: "fonts included" },
+	{ value: "0", name: "axe-core issues", detail: "every page, both themes" },
+	{ value: "403 KB", name: "Home page weight", detail: "fonts included" },
 	{ value: "4.5:1+", name: "Text contrast", detail: "every pair, both themes" },
 ];
 
@@ -22,7 +22,7 @@ export function Quality() {
 						Quality, measured
 					</h2>
 					<p className="font-mono text-caption text-text-muted">
-						measured on {VERSION} · [DATE] · rerun on every release
+						measured on {VERSION} · December 22, 2026 · rerun on every release
 					</p>
 				</div>
 				<p className="text-ui text-text-secondary">

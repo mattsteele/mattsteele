@@ -63,7 +63,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [x] About sketchbook cut, with `ImagePlaceholder` (2026-12-16)
 - [x] /system/agents built (2026-12-13) from the real files
 - [x] /system built (2026-12-13), except the items below
-- [ ] Release date filled in on /system: intro, quality and History
+- [x] Release date filled in on /system: intro, quality and History (2026-12-22)
 - [ ] Quality numbers filled in on /system#quality: Lighthouse (mobile, every page), axe-core (both themes), home page weight; rerun every release
 - [x] Résumé (built 2026-12-13, text still to review in the copy pass): keep `/resume/` as an HTML page (same URL as today) with a PDF download. The only place the current employer is named. Full role dates go here; Brand Iron as title and dates only
 - [x] 301 redirects from `/work/<old-project>/` to `/work/`

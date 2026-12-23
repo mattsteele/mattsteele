@@ -21,7 +21,7 @@ export function SystemIntro() {
 				</p>
 				<ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-label text-text-muted">
 					<li className="font-semibold text-text-strong">{VERSION}</li>
-					<li>released [DATE]</li>
+					<li>released December 22, 2026</li>
 					<li>Next.js + Tailwind v4</li>
 					<li>
 						<TextLink href="#history">History</TextLink>
