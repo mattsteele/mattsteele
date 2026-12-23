@@ -9,7 +9,8 @@ const IS_LIVE = process.env.CF_PAGES_BRANCH === "main";
 
 // Scripts aren't text, and <pre> shows the steering files as they are.
 const NOT_COPY = /<(script|style|pre)\b[\s\S]*?<\/\1>/g;
-const PLACEHOLDER = /\[[A-Z][^\]]*\]/g;
+// "[—]" marks a number still to be measured.
+const PLACEHOLDER = /\[(?:[A-Z][^\]]*|—)\]/g;
 
 const found = readdirSync(OUTPUT_DIR, { recursive: true })
 	.filter((file) => file.endsWith(".html"))
