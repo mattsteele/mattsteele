@@ -166,6 +166,8 @@
 	--container-page: 75rem;
 	--container-heading: 56.25rem;
 	--container-lead: 47.5rem;
+	/* The portrait's largest file is 400 px, so it is never shown wider than this. */
+	--container-portrait: 16rem;
 
 	/* Shape: 1 px borders, no shadows */
 	--radius-*: initial;

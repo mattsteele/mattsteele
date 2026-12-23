@@ -34,7 +34,7 @@ export function AboutIntro() {
 						src={portrait}
 						alt="Illustrated portrait of Matt Steele"
 						loading="eager"
-						className="aspect-square rounded-lg border border-border-medium bg-surface sm:w-1/2 lg:w-full"
+						className="aspect-square w-full max-w-portrait rounded-lg border border-border-medium bg-surface"
 					/>
 					<div className="flex flex-col gap-1">
 						<p className="font-mono text-lead text-text-strong uppercase">
