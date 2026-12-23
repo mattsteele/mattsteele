@@ -1,10 +1,11 @@
 import { SystemSection } from "@/components/system/system-section";
 import { VERSION } from "@/lib/version";
 
-// [—] is filled in at release. Contrast is checked on every commit.
+// Measured by hand at each release (see docs/launch-checklist.md). Use "[—]"
+// for a number not measured yet. Contrast is checked on every commit.
 const RESULTS = [
 	{
-		value: "[—]",
+		value: "100",
 		name: "Lighthouse",
 		detail: "every score, mobile, every page",
 	},
