@@ -45,15 +45,15 @@ GitHub Actions runs `npm run check` and `npm test` on every push. The first time
 
 ## Git
 
-- Until launch, commit directly to `v10`. No task branches or pull requests.
-- Never commit to `main`: it serves the live site until launch.
+- Commit directly to `main` (Matt, 2026-12-22). No task branches or pull requests.
+- `main` is the live site: every push to it goes live. Run `npm run check` and `npm test` before asking Matt to push.
 - One change per commit, in Conventional Commits style: `type(scope): Short, terse message`.
   - Type is usually `feat`, `fix` or `chore`. Other conventional types (`docs`, `refactor`, `style`, `test`, `perf`, `build`, `ci`, `revert`) are fine when they fit better.
   - The scope is required. The message starts with a capital letter, has no period, and the whole line is 72 characters at most.
   - Keep the message short and terse: a few words that name the change, never why or how. `refactor(site): Trim pages`, not `refactor(site): Trim pages to what earns an interview`.
   - Subject line only. Never a commit body, and no trailers such as `Co-Authored-By`.
   - Example: `feat(footer): Add stepped ladder`
-- Agents commit, and push `v10` only when Matt asks for that push. Never push another branch, and never force-push. Matt merges, tags and releases.
+- Agents commit, and push `main` only when Matt asks for that push, because that push is the release. Never create or push another branch, and never force-push. Matt tags releases.
 - The update workflow is the one exception: it pushes package updates to `main` by itself once every check and test passes.
-- After a push, check that GitHub Actions passed and the preview works.
+- After a push, check that GitHub Actions passed and mattsteele.dev works.
 - Never touch `archive/*` branches or the `*-final` tags.

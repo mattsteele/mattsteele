@@ -20,7 +20,7 @@ Report what was checked and what wasn't. Never call something done that wasn't t
 - The version lives in `package.json`, and the footer shows it.
 - Semantic versioning from 10.0.0: minor for new features or sections, patch for fixes, major for a redesign.
 - Milestones before launch: `v10.0.0-alpha.1` (scaffold and tokens), `v10.0.0-beta.1` (every page built), `v10.0.0-rc.1` (content final, quality numbers in).
-- Matt reviews in both themes, tags and releases. At launch, `v10` merges into `main`.
+- Matt reviews in both themes, tags and releases. v10 launched on 2026-12-22, when `v10` merged into `main`; work goes straight to `main` since then.
 
 ## Hosting
 
