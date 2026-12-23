@@ -57,7 +57,7 @@ Done first, so the new site starts with clean drawers and a clean repo.
 - [ ] After launch: confirm that visits show up in Google Analytics. v9's script probably sent nothing, because it passed plain arrays to `gtag`
 - [ ] Decide on Cloudflare's managed `robots.txt` rules, which block AI training crawlers such as ClaudeBot and GPTBot
 - [x] Social sharing tags (Open Graph) on every page, with one shared image (2026-12-14). Descriptions are part of the copy pass
-- [ ] Site repo public on GitHub ; point the "Source on GitHub" link on /system at the repo, not just the profile
+- [x] Site repo public on GitHub; the "Source on GitHub" link on /system points at the repo (2026-12-22)
 - [x] Every bare page replaced with the real one (2026-12-14)
 - [x] Icon set approved, five icons corrected, SVG zip built (2026-12-13)
 - [x] Portrait for About: the illustrated portrait from v9 (400 px, the largest copy). Never credited: a former employer made one for each employee.

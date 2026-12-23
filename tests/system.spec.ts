@@ -136,3 +136,9 @@ test("the intro links to the steering files", async ({ page }) => {
 		page.getByRole("link", { name: "Steering files", exact: true }),
 	).toHaveAttribute("href", "/system/agents/");
 });
+
+test("the source link points at the site's repo", async ({ page }) => {
+	await expect(
+		page.getByRole("link", { name: "Source on GitHub" }),
+	).toHaveAttribute("href", "https://github.com/mattsteele/mattsteele");
+});

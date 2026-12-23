@@ -30,7 +30,7 @@ export function SystemIntro() {
 						<TextLink href="/system/agents/">Steering files</TextLink>
 					</li>
 					<li>
-						<TextLink href={GITHUB_URL}>
+						<TextLink href={`${GITHUB_URL}/mattsteele`}>
 							Source on GitHub
 							<ExternalArrow />
 						</TextLink>
