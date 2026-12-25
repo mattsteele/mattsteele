@@ -4,6 +4,7 @@
 // Exit code 2 blocks the commit and shows the output to Claude.
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { resolve } from "node:path";
 
 const SUBJECT =
@@ -45,11 +46,16 @@ if (commit) {
 		command.match(/\bgit\s+-C\s+("[^"]+"|'[^']+'|\S+)/) ??
 		command.match(/^\s*cd\s+("[^"]+"|'[^']+'|\S+)\s*&&/);
 	const base = cwd ?? process.env.CLAUDE_PROJECT_DIR;
-	const dir = named ? resolve(base, named[1].replace(/^["']|["']$/g, "")) : base;
-	const root = spawnSync("git", ["rev-parse", "--show-toplevel"], {
+	const path = named?.[1]
+		.replace(/^["']|["']$/g, "")
+		.replace(/^~(?=\/|$)/, homedir());
+	const dir = path ? resolve(base, path) : base;
+	const found = spawnSync("git", ["rev-parse", "--show-toplevel"], {
 		cwd: dir,
 		encoding: "utf8",
-	}).stdout.trim();
+	});
+	if (found.status !== 0) block(`can't find the repository at ${dir}.`);
+	const root = found.stdout.trim();
 
 	const result = spawnSync("npm", ["run", "check"], {
 		cwd: root || dir,
