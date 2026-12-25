@@ -1,6 +1,14 @@
+import { Fragment } from "react";
 import { ButtonLink } from "@/components/button-link";
 import { Container } from "@/components/container";
 import { SystemStack } from "@/components/home/system-stack";
+
+const DETAILS = [
+	"Design engineer",
+	"10+ years in software engineering",
+	"trained in design",
+	"Denver area",
+];
 
 export function Hero() {
 	return (
@@ -19,9 +27,14 @@ export function Hero() {
 						ship consistent, accessible products, using AI with guardrails that
 						keep the quality high.
 					</p>
+					{/* Each detail stays on one line, so none breaks in the middle. */}
 					<p className="max-w-lead font-mono text-caption text-text-muted md:text-label">
-						Design engineer · 10+ years in software engineering · trained in
-						design · Denver area
+						{DETAILS.map((detail, index) => (
+							<Fragment key={detail}>
+								{index > 0 && " · "}
+								<span className="whitespace-nowrap">{detail}</span>
+							</Fragment>
+						))}
 					</p>
 					<div className="flex flex-col gap-3 pt-1 sm:flex-row md:pt-2">
 						<ButtonLink variant="primary" href="/work/">
