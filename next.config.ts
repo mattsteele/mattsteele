@@ -8,7 +8,10 @@ const nextConfig: NextConfig = {
 	// A static export has no server to resize images. Resize them by hand.
 	images: { unoptimized: true },
 	// AGENTS.md is written by hand, so Next.js must not add its own blocks.
-	// agentUpgrade is on by default; false opts out of it.
+	// agentUpgrade is on by default and only exists under experimental, so
+	// false is the only way to opt out. When on, it writes a block to
+	// AGENTS.md and stops builds run by agents to report upgrades. The weekly
+	// update workflow already takes every release.
 	agentRules: false,
 	experimental: { agentUpgrade: false },
 	turbopack: {
