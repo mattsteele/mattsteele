@@ -30,11 +30,20 @@ export function FinishedWork() {
 						<li key={href}>
 							<Link
 								href={href}
-								className="flex flex-col items-start gap-2 border-b border-border py-4 text-body text-text-strong transition-colors hover:border-accent-text md:flex-row md:items-baseline md:justify-between md:gap-6 md:py-6 md:text-lead"
+								className="group/row flex flex-col items-start gap-2 border-b border-border py-4 text-body text-text-strong transition-colors hover:border-accent-text md:flex-row md:items-baseline md:justify-between md:gap-6 md:py-6 md:text-lead"
 							>
 								{title}
-								<span className="rounded-pill border border-border-strong px-2 py-1 font-mono text-caption text-text-secondary">
-									{tag}
+								<span className="flex items-center gap-4">
+									<span className="rounded-pill border border-border-strong px-2 py-1 font-mono text-caption text-text-secondary">
+										{tag}
+									</span>
+									{/* Shows the row is a link before it's hovered. */}
+									<span
+										aria-hidden="true"
+										className="text-text-muted transition group-hover/row:translate-x-1 group-hover/row:text-accent-text group-focus-visible/row:translate-x-1 group-focus-visible/row:text-accent-text"
+									>
+										→
+									</span>
 								</span>
 							</Link>
 						</li>
