@@ -30,7 +30,7 @@ jobs:
   # One job per browser, side by side, because the tests take minutes in each.
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -44,7 +44,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # The browsers that match the installed @playwright/test.
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # The browsers that match the installed @playwright/test. A download
+      # sometimes stalls, so each try gets four minutes, and there are three.
+      - run: |
+          for try in 1 2 3; do
+            timeout 4m npx playwright install --with-deps ${{ matrix.browser }} && exit 0
+            echo "::warning::Browser install try $try failed or stalled."
+          done
+          exit 1
       - run: npm run build
       - run: npm test -- --project=${{ matrix.browser }}

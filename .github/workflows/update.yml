@@ -43,8 +43,15 @@ jobs:
         run: npm ci
       - if: steps.changes.outputs.found == 'true'
         run: npm run check
+      # A download sometimes stalls, so each try gets eight minutes, and
+      # there are three.
       - if: steps.changes.outputs.found == 'true'
-        run: npx playwright install --with-deps
+        run: |
+          for try in 1 2 3; do
+            timeout 8m npx playwright install --with-deps && exit 0
+            echo "::warning::Browser install try $try failed or stalled."
+          done
+          exit 1
       - if: steps.changes.outputs.found == 'true'
         run: npm test
       - if: steps.changes.outputs.found == 'true'
