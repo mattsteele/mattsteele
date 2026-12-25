@@ -37,7 +37,7 @@ Contrast (dark): muted on bg 5.7, text on bg 11.9, rose-400 on bg 5.4. (Light): 
 
 ## Stepped ladder — option F (chosen 2026-12-12)
 Two rose steps flowing into slate, both themes; dark is the same walk, deeper. One label color in both themes: white.
-- Dark: rose-600, rose-700, slate-500, slate-600, slate-900, slate-950 (GitHub step moved from slate-800 to slate-900 so it no longer matches the slate-800 page). Label ink: white on every step (changed 2026-12-12, top step was rose-500 with dark text).
+- Dark: rose-600, rose-700, slate-500, slate-600, slate-700, slate-900. No step is slate-800, so none matches the slate-800 page. (2026-12-12: GitHub moved from slate-800 to slate-900. 2026-12-24: the last two steps moved from slate-900 and slate-950 to slate-700 and slate-900, because the two had been too close to tell apart.) Label ink: white on every step (changed 2026-12-12, top step was rose-500 with dark text).
 - Light: rose-600, rose-700, slate-500, slate-600, slate-700, slate-800. Label ink: white on every step (changed 2026-12-12, was mixed dark/white). Contrast with white: 4.7, 6.3, 4.8, 7.6, 10.4, 14.6.
 - Used once per page: the footer, on every page. Six links, one per step: Work, About, System, Résumé, GitHub, LinkedIn.
 - Colophon under it: bg + text-muted, with the site version (links to /system) and a low-key Western Code ↗ link.

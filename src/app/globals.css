@@ -78,8 +78,8 @@
 	--color-ladder-2: var(--rose-700);
 	--color-ladder-3: var(--slate-500);
 	--color-ladder-4: var(--slate-600);
-	--color-ladder-5: light-dark(var(--slate-700), var(--slate-900));
-	--color-ladder-6: light-dark(var(--slate-800), var(--slate-950));
+	--color-ladder-5: var(--slate-700);
+	--color-ladder-6: light-dark(var(--slate-800), var(--slate-900));
 	--color-on-ladder: var(--white);
 	--color-ladder-bar: rgb(255 255 255 / 0.55);
 
