@@ -15,8 +15,11 @@ export function SystemSection({
 }: SystemSectionProps) {
 	return (
 		<section id={id}>
-			<Container className={`border-t border-border py-12 ${className}`}>
-				{children}
+			<Container>
+				{/* The line sits inside the padding, so it lines up with the text. */}
+				<div className={`border-t border-border py-12 ${className}`}>
+					{children}
+				</div>
 			</Container>
 		</section>
 	);
