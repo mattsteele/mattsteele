@@ -59,7 +59,7 @@
 
 ## System page
 
-- `src/lib/tokens.ts` reads the token file during the build, so the swatches, the token count and the durations on /system are always right. The spacing bars and the component list are written by hand.
+- `src/lib/tokens.ts` reads the token file during the build, so the swatches, the token count and the durations on /system are always right. `scripts/measure-weight.mjs` writes the home page weight into the Quality section on every build. The spacing bars and the component list are written by hand.
 - The motion samples are the real components.
 - A new shared component gets a row in `src/components/system/component-list.tsx`.
 - History (`src/components/system/history.tsx`) is a personal record, not a changelog. It lists versions only, each with a screenshot where one exists. Releases and smaller changes don't get a line.

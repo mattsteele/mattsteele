@@ -50,5 +50,6 @@ Report what was checked and what wasn't. Never call something done that wasn't t
 ## Content Security Policy
 
 - `npm run build` ends with `scripts/add-csp.mjs`, which adds a `script-src` policy to every page. It allows our own files, the two analytics hosts and that page's inline scripts by hash. Never add `'unsafe-inline'` to `script-src`.
+- Anything that changes a page after `next build`, such as `scripts/measure-weight.mjs`, runs before `add-csp.mjs`, or the hashes no longer match.
 - Every other directive is in `public/_headers`. `script-src` stays out of that file: Next.js puts different inline scripts on each page, and Cloudflare limits a header line to 2,000 characters.
 - `npm run dev` has no policy, so test anything that adds a script, host or embed against the built site with its headers: `npx wrangler pages dev dist`.

@@ -142,3 +142,21 @@ test("the source link points at the site's repo", async ({ page }) => {
 		page.getByRole("link", { name: "Source on GitHub" }),
 	).toHaveAttribute("href", "https://github.com/mattsteele/mattsteele");
 });
+
+test("shows the home page weight measured by the build", async ({ page }) => {
+	const errors: string[] = [];
+	page.on("console", (message) => {
+		if (message.type() === "error") errors.push(message.text());
+	});
+	const weight = page.locator("#quality dd").nth(2);
+
+	await expect(weight).toHaveText(/^\d+ KB$/);
+
+	// Moving between pages loads the page's data, which has to match.
+	const shown = await weight.textContent();
+	await page.goto("/");
+	await page.getByRole("link", { name: "System", exact: true }).first().click();
+	await expect(page).toHaveURL(/\/system\/$/);
+	await expect(weight).toHaveText(shown!);
+	expect(errors).toEqual([]);
+});

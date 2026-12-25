@@ -1,8 +1,9 @@
 import { SystemSection } from "@/components/system/system-section";
-import { VERSION } from "@/lib/version";
 
-// Measured by hand at each release (see docs/launch-checklist.md). Use "[—]"
-// for a number not measured yet. Contrast is checked on every commit.
+// Lighthouse and axe-core are checked at each release (.steering/release.md;
+// the tests run axe-core on every page). Contrast is checked on every commit.
+// The home page weight is measured by scripts/measure-weight.mjs on every
+// build, which replaces the marker below. Use "[—]" for a number not measured.
 const RESULTS = [
 	{
 		value: "100",
@@ -11,9 +12,9 @@ const RESULTS = [
 	},
 	{ value: "0", name: "axe-core issues", detail: "every page, both themes" },
 	{
-		value: "537 KB",
+		value: "[HOME PAGE WEIGHT]",
 		name: "Home page weight",
-		detail: "fonts and analytics included",
+		detail: "fonts included, before analytics",
 	},
 	{ value: "4.5:1+", name: "Text contrast", detail: "every pair, both themes" },
 ];
@@ -27,7 +28,7 @@ export function Quality() {
 						Quality, measured
 					</h2>
 					<p className="font-mono text-caption text-text-muted">
-						measured on {VERSION} · December 22, 2026 · rerun on every release
+						checked on every release
 					</p>
 				</div>
 				<p className="text-ui text-text-secondary">
