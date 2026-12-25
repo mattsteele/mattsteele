@@ -30,6 +30,7 @@ npm run check           # everything below, in order; must pass before a commit
 npm run lint            # ESLint
 npm run check:tokens    # no raw colors or sizes outside the token file
 npm run check:contrast  # WCAG AA contrast for every color pair, both themes
+npm run check:sibling   # warns when Western Code's copies of shared parts differ
 npm run format:check    # Prettier, check only (npm run format writes changes)
 npm run build           # static export to dist/, then the script hashes and a placeholder check
 npm test                # browser tests against the last build
