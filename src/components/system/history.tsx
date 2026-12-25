@@ -75,7 +75,7 @@ const ENTRIES: Entry[] = [
 	{
 		date: "By May 2013",
 		version: "v5",
-		text: "Moved to ExpressionEngine: a blog-first site set in Bebas Neue, with a post every month about what I’d been working on.",
+		text: "Moved to ExpressionEngine: a blog-first site set in Bebas Neue, with a post every month about what I'd been working on.",
 		screenshot: {
 			image: siteV5,
 			alt: "Version 5 of the site: a blue header with MATT STEELE in bold condensed type above a blog post",

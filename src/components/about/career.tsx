@@ -22,7 +22,7 @@ const CHAPTERS = [
 	},
 	{
 		when: "2020–now",
-		title: "The system’s application, with the team",
+		title: "The system's application, with the team",
 		role: "Senior Software Engineer · design systems team",
 		text: "From prototypes to the design system itself, and the AI rules around it.",
 		isCurrent: true,

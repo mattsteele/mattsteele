@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
 	title: "About",
 	description:
-		"Engineer by trade, designer by training. I’m a senior software engineer on the design systems team at a large enterprise.",
+		"Engineer by trade, designer by training. I'm a senior software engineer on the design systems team at a large enterprise.",
 	path: "/about/",
 });
 
