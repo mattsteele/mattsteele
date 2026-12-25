@@ -19,19 +19,24 @@ export function Loop() {
 			<div className="w-full">
 				<SystemHeading title="The loop" note="every change, every time" />
 			</div>
-			<ol className="flex flex-wrap gap-3 font-mono text-label">
+			{/* A row on wide screens, a column below. The arrows are decoration. */}
+			<ol className="grid w-full gap-y-10 font-mono text-label lg:grid-cols-5 lg:gap-x-10">
 				{STEPS.map(({ name, isPerson }, index) => (
-					<li key={name} className="flex items-center gap-3">
+					<li key={name} className="relative flex">
+						{index > 0 && (
+							<span
+								aria-hidden="true"
+								className="absolute inset-x-0 bottom-full flex h-10 items-center justify-center text-text-muted lg:inset-x-auto lg:inset-y-0 lg:right-full lg:h-auto lg:w-10"
+							>
+								<span className="lg:hidden">↓</span>
+								<span className="hidden lg:inline">→</span>
+							</span>
+						)}
 						<span
-							className={`rounded-md border p-4 ${isPerson ? "border-accent-text text-accent-text" : "border-border-medium"}`}
+							className={`flex grow items-center justify-center rounded-md border p-4 text-center ${isPerson ? "border-accent-text text-accent-text" : "border-border-medium"}`}
 						>
 							{name}
 						</span>
-						{index < STEPS.length - 1 && (
-							<span aria-hidden="true" className="text-text-muted">
-								→
-							</span>
-						)}
 					</li>
 				))}
 			</ol>

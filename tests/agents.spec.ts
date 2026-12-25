@@ -32,3 +32,31 @@ test("every North Star rule has a card", async ({ page }) => {
 	await expect(section.getByRole("heading", { level: 3 })).toHaveText(rules);
 	await expect(section).toContainText(`${rules.length} rules`);
 });
+
+test("the loop is a list, one row on wide screens and one column on phones", async ({
+	page,
+}) => {
+	const list = page.locator("#loop ol");
+
+	// Screen readers hear the steps in order, without the arrows.
+	await expect(list).toMatchAriaSnapshot(`
+		- list:
+		  - listitem: North Star + steering files
+		  - listitem: Agent drafts the change
+		  - listitem: "Checks run: tokens, contrast, build"
+		  - listitem: I review in both themes
+		  - listitem: Release
+	`);
+	for (const [width, rows] of [
+		[1280, 1],
+		[390, 5],
+	] as const) {
+		await page.setViewportSize({ width, height: 900 });
+		const tops = await list
+			.locator("> li")
+			.evaluateAll((items) =>
+				items.map((item) => Math.round(item.getBoundingClientRect().top)),
+			);
+		expect(new Set(tops).size).toBe(rows);
+	}
+});

@@ -55,7 +55,7 @@
 - Each page's sections are in `src/components/<page>/`, and its `page.tsx` lists them in order.
 - `SplitSection` puts a section's title on the left and its content beside it (case study, résumé).
 - `LinkCard` is a card that is one large link. Only its title is the link's name. Cards that aren't links get no hover effect.
-- The system stack, the review loop and the method diagram are each one image to screen readers (`role="img"` with a label). If the steps change, change the label too.
+- The system stack and the method diagram are each one image to screen readers (`role="img"` with a label). If the steps change, change the label too. The review loop on /system/agents is an ordered list, with its arrows hidden from screen readers: a row on wide screens, a column on phones, like the method diagram.
 
 ## System page
 
