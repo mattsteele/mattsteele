@@ -9,7 +9,7 @@ const LAYERS = [
 	{ name: "AI workflows", indent: "ml-16" },
 ];
 
-const LAYER_CLASS = "flex justify-between rounded-md border px-4 py-3";
+const LAYER_CLASS = "flex justify-between rounded-md border px-4 py-2 md:py-3";
 
 /** One picture to screen readers: the label says what the steps show. */
 export function SystemStack() {
@@ -17,7 +17,7 @@ export function SystemStack() {
 		<div
 			role="img"
 			aria-label="A design system stacks up from tokens to components, patterns, documentation and AI workflows, and reaches product teams"
-			className="flex flex-col gap-2 font-mono text-caption"
+			className="flex flex-col gap-1 font-mono text-caption md:gap-2"
 		>
 			<div className="flex justify-between pb-1 text-text-muted">
 				<span>system.stack</span>

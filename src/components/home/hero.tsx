@@ -5,7 +5,7 @@ import { SystemStack } from "@/components/home/system-stack";
 export function Hero() {
 	return (
 		<section>
-			<Container className="grid animate-fade-up items-center gap-10 pt-12 pb-14 md:pt-28 md:pb-16 lg:grid-cols-3 lg:gap-16">
+			<Container className="grid animate-fade-up items-center gap-10 pt-12 pb-2 md:pt-28 md:pb-16 lg:grid-cols-3 lg:gap-16">
 				<div className="flex flex-col gap-5 md:gap-8 lg:col-span-2">
 					<p className="font-mono text-caption text-accent-text md:text-label">
 						~/ software engineer · design systems
